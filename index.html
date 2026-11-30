@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>LifeCasts</title>
-<script>/*LC-OTA*/(function(){var B="0.8.0";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.8.1";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -161,7 +161,7 @@ select.ab{appearance:auto}
 .rd{position:fixed;inset:0;z-index:900;background:#050507;color:#fff;overflow:hidden;--e:cubic-bezier(.32,.72,0,1);border-radius:34px 34px 0 0;transform:translateY(100%);transition:transform .62s var(--e),border-radius .62s var(--e)}
 .rd.on{transform:none;border-radius:0}
 .amb{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.amb i{position:absolute;width:40vmin;height:40vmin;border-radius:50%;filter:blur(42px);opacity:.16;will-change:transform;background:hsl(340 60% 50%);
+.amb i{position:absolute;width:40vmin;height:40vmin;border-radius:50%;opacity:.16;background:radial-gradient(closest-side,hsl(340 60% 50%),transparent);
  transition:background 1.8s ease,translate 2.6s var(--e);animation:drift 21s ease-in-out infinite alternate}
 .amb i:nth-child(1){left:6%;top:12%}.amb i:nth-child(2){right:8%;top:46%;width:32vmin;height:32vmin;animation-duration:27s;animation-delay:-8s}.amb i:nth-child(3){left:30%;bottom:10%;width:26vmin;height:26vmin;animation-duration:24s;animation-delay:-14s}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(3vmin,-2.5vmin) scale(1.1)}100%{transform:translate(-3vmin,3vmin) scale(.92)}}
@@ -169,7 +169,7 @@ select.ab{appearance:auto}
 .rx{position:absolute;z-index:5;left:14px;top:calc(env(safe-area-inset-top) + 10px);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff}
 .rx svg,.sd svg,.rb svg,.rdb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rs{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}.rs::-webkit-scrollbar{display:none}
-.rs>section{min-height:100vh;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:calc(env(safe-area-inset-top) + 70px) 22px calc(env(safe-area-inset-bottom) + 110px)}
+.rs>section{min-height:100vh;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:calc(env(safe-area-inset-top) + 70px) 22px calc(env(safe-area-inset-bottom) + 110px)}
 .r0{align-items:flex-start;max-width:640px;margin:0 auto}
 .rc{width:min(54vw,230px);aspect-ratio:3/4;border-radius:26px;background:#222 center/cover no-repeat;box-shadow:0 24px 60px rgba(0,0,0,.5);margin-bottom:26px}
 .r0 h1{margin:0 0 14px;font-size:clamp(30px,8.4vw,42px);line-height:1.05;font-weight:700;letter-spacing:-.025em;overflow-wrap:anywhere}
@@ -218,7 +218,7 @@ select.ab{appearance:auto}
 </style>
 <style id="rd-light">/* Lecteur v0.8 : thème clair (maquette témoignages), police Instrument Serif, pastille POINT 01 */
 .rd{background:#f5f5f5;color:#1a1a1a}
-.amb i{opacity:.45;filter:blur(64px)}
+.amb i{opacity:.45}.rs>section{content-visibility:auto;contain-intrinsic-size:auto 100dvh}
 .rx,.sd button{background:rgba(0,0,0,.06);color:#1a1a1a}
 .rdb{color:#1a1a1a;background:rgba(255,255,255,.78);box-shadow:0 8px 30px rgba(0,0,0,.12),inset 0 0 0 .5px rgba(0,0,0,.08)}
 .rdbn button:active{background:rgba(0,0,0,.08)}

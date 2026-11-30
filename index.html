@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.8.5";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.8.6";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -185,6 +185,7 @@ select.ab{appearance:auto}
 .no{flex:none;width:34px;align-self:flex-start;margin-top:.5em;font-size:19px;font-weight:800;letter-spacing:-.02em;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
 .tx{margin:0;font-family:'Plus Jakarta Sans',Inter,-apple-system,sans-serif;font-size:clamp(29px,8.2vw,46px);line-height:1.28;font-weight:700;letter-spacing:-.02em;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-wrap:anywhere;opacity:.36;transform:translateY(14px) scale(.985);transition:opacity .7s var(--e),transform .8s var(--e)}
 .rp.cur .tx{opacity:1;transform:none}
+.tx .nt{opacity:.5}
 .rd.sel .tx{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .tx ::selection,.tx::selection{background:rgba(255,255,255,.32)}
 .tx mark{background:rgba(255,255,255,.9);color:#000;border-radius:6px;padding:0 2px}
@@ -491,10 +492,11 @@ function getSel(){const s=getSelection();if(!s||!s.rangeCount||s.isCollapsed)ret
 function hlSel(c,note){const g=curSel();if(!g)return toast("Sélectionnez d'abord du texte");
  S.hl=S.hl||{};let a=(S.hl[R.key]||[]).filter(h=>!(h.i===g.i&&h.s<g.e&&h.e>g.s));if(c>=0){const o={i:g.i,s:g.s,e:g.e,c};if(note)o.n=note;a.push(o)}
  S.hl[R.key]=a;save();clearSel();paintTx(g.i);if(c>=0&&!note)toast("Surligné")}
-function paintTx(i){const el=R.d.querySelector('.tx[data-i="'+i+'"]'),t=R.secs[i].t,n=t.length,f=new Array(n).fill(-1),m=new Uint8Array(n);
+function paintTx(i){const el=R.d.querySelector('.tx[data-i="'+i+'"]'),t=R.secs[i].t,n=t.length,f=new Array(n).fill(-1),m=new Uint8Array(n),q=new Uint8Array(n);
+ {const o=t.indexOf("["),c=t.indexOf("]");let on=c>=0&&(o<0||c<o);for(let k=0;k<n;k++){const ch=t[k];if(ch==="[")on=true;if(on)q[k]=1;if(ch==="]")on=false}}
  ((S.hl&&S.hl[R.key])||[]).filter(h=>h.i===i).forEach(h=>{for(let k=h.s;k<h.e&&k<n;k++)f[k]=h.c});
  if(R.q){const lo=t.toLowerCase(),qq=R.q.toLowerCase();let p=-1;while((p=lo.indexOf(qq,p+1))>=0)for(let k=p;k<p+qq.length&&k<n;k++)m[k]=1}
- let out="",k=0;while(k<n){let j=k;while(j<n&&f[j]===f[k]&&m[j]===m[k])j++;let s=esc(t.slice(k,j));if(f[k]>=0)s=`<span class="hl" style="--hc:${HC[f[k]]}">${s}</span>`;if(m[k])s=`<mark>${s}</mark>`;out+=s;k=j}el.innerHTML=out}
+ let out="",k=0;while(k<n){let j=k;while(j<n&&f[j]===f[k]&&m[j]===m[k]&&q[j]===q[k])j++;let s=esc(t.slice(k,j));if(f[k]>=0)s=`<span class="hl" style="--hc:${HC[f[k]]}">${s}</span>`;if(m[k])s=`<mark>${s}</mark>`;if(q[k])s=`<span class="nt">${s}</span>`;out+=s;k=j}el.innerHTML=out}
 function doSearch(v){R.q=v.trim();R.hit=[];R.secs.forEach((s,i)=>{if(R.q&&s.t.toLowerCase().includes(R.q.toLowerCase()))R.hit.push(i);paintTx(i)});R.hi=-1;stepHit(1,1)}
 function stepHit(dir,first){const n=R.hit.length,c=R.d.querySelector(".rcn");c.textContent=R.q?(n?"":"0"):"";
  R.d.querySelectorAll(".rdbu,.rdbd").forEach(b=>b.disabled=!n);if(!n)return;

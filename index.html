@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>LifeCasts</title>
-<script>/*LC-OTA*/(function(){var B="0.6.4";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.7.0";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -304,7 +304,7 @@ const BANDES=[
  {id:"seed",t:"The Spoken Word Is the Original Seed",sm:"Pourquoi la Parole prononcée porte en elle toute la semence.",d:"1962-03-18",p:"M",du:97,lieu:"Phoenix, AZ",a:1,img:"https://images.unsplash.com/photo-1692199336368-9f4ed1971c43?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["shp","https://images.unsplash.com/photo-1692199336368-9f4ed1971c43?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]},
  {id:"shalom",t:"Shalom",sm:"Une salutation de paix et ce qu'elle annonce.",d:"1964-01-05",p:"A",du:76,lieu:"Los Angeles, CA",a:1,img:"https://images.unsplash.com/photo-1659720679650-a4b7a7577afb?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1659720679650-a4b7a7577afb?fm=jpg&q=75&w=900&auto=format&fit=crop"]]},
  {id:"hear",t:"Hear Ye Him",sm:"Écouter la voix de Dieu plutôt que celle des hommes.",d:"1960-08-14",p:"M",du:88,lieu:"Shreveport, LA",a:0,img:"https://images.unsplash.com/photo-1686012216030-aa93a1283560?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1686012216030-aa93a1283560?fm=jpg&q=75&w=900&auto=format&fit=crop"],["shp","https://images.unsplash.com/photo-1686012216030-aa93a1283560?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]},
- {id:"faith",t:"Faith Is the Substance",sm:"La foi comme réalité déjà présente de ce qu'on espère.",d:"1957-01-29",p:"E",du:104,lieu:"Phoenix, AZ",a:1,img:"https://images.unsplash.com/photo-1686013097793-397fb2d6c612?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["shp","https://images.unsplash.com/photo-1686013097793-397fb2d6c612?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]}];
+ {id:"faith47",tx:"47-0412",t:"La foi est une ferme assurance",sm:"Or la foi est une ferme assurance des choses qu'on espère.",d:"1947-04-12",p:"",du:0,lieu:"Oakland, CA",a:0,img:"https://images.unsplash.com/photo-1686013097793-397fb2d6c612?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1686013097793-397fb2d6c612?fm=jpg&q=75&w=900&auto=format&fit=crop"],["shp","https://images.unsplash.com/photo-1686013097793-397fb2d6c612?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]}];
 const TR=ls.g("rd.tr",{});let vf="",SO=ls.g("rd.sort",{k:"d",r:0}),fmo=false;
 const trOf=b=>TR[b.id]&&b.tr.some(x=>x[0]===TR[b.id])?TR[b.id]:b.tr[0][0];
 const cover=b=>b.tr.length===1?b.tr[0][1]:(TR[b.id]&&b.tr.some(x=>x[0]===TR[b.id])?b.tr.find(x=>x[0]===TR[b.id])[1]:b.img);
@@ -409,20 +409,29 @@ function openBande(b){if(!b)return;if(b.tr.length>1)trSheet(b,h=>openReader(b,h)
 const POOL=["Il y a des moments où le silence en dit plus que les mots.","Ce que l'on reçoit dans le calme, on le garde pour les jours difficiles.","Une promesse n'est pas un souvenir : elle regarde devant.","La patience n'est pas une attente vide, c'est une confiance qui travaille.","Chaque lumière commence par un petit point dans la nuit.","Celui qui écoute vraiment entend aussi ce qui n'est pas dit.","On ne mesure pas la foi à la force de la voix, mais à la fidélité des pas.","Rien de ce qui est semé avec droiture ne reste sans moisson.","Le chemin paraît long, mais il se parcourt un pas après l'autre.","Ce qui semblait contradictoire se rejoint quand on prend du recul.","Il suffit parfois d'une seule phrase pour changer une journée entière.","La vérité n'a pas besoin d'être criée pour être entendue.","Nous avons tous besoin de revenir à l'essentiel.","Ce jour-là, tout fut simple, et c'est cela qui marqua les esprits."];
 function seed(s){let a=2166136261;for(const c of s)a=Math.imul(a^c.charCodeAt(0),16777619);return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function demoText(b,hs){const r=seed(b.id+hs),n=5+Math.floor(r()*4);return Array.from({length:n},()=>Array.from({length:2+Math.floor(r()*4)},()=>POOL[Math.floor(r()*POOL.length)]).join(" "))}
-// Une section = 2 phrases d'un paragraphe ; s'il n'en reste qu'une, c'est aussi une section.
-function sections(paras){const out=[];paras.forEach((p,i)=>{const s=(p.match(/[^.!?…]+[.!?…]+/g)||[p]).map(x=>x.trim()),m=s.length;for(let k=0;k<m;k+=2)out.push({n:i+1,t:s.slice(k,k+2).join(" ")})});return out}
+// Découpage façon paroles : une section = un paragraphe entier s'il est court (≤ MAXC car.) ; sinon morceaux équilibrés coupés aux fins de phrase (puis , ; : puis mots). N° affiché sur le 1er morceau seulement.
+const MAXC=210,sents=p=>p.match(/\S.*?(?:[.!?…]+["»”’)\]]*(?=\s|$)|$)/gs)||[p];
+function cut(s){const o=[];let r=s;while(r.length>MAXC){const tg=r.length/Math.ceil(r.length/MAXC),lo=tg*.6,hi=Math.min(MAXC,Math.floor(tg*1.25));let i=-1;for(let j=hi;j>=lo;j--)if(/[,;:]/.test(r[j-1])&&r[j]===" "){i=j;break}if(i<0)for(let j=hi;j>=lo;j--)if(r[j]===" "){i=j;break}if(i<0)i=hi;o.push(r.slice(0,i).trim());r=r.slice(i).trim()}o.push(r);return o}
+function chunk(p){if(p.length<=MAXC)return[p];const ss=[];sents(p).forEach(x=>x.length>MAXC?ss.push(...cut(x)):ss.push(x));const tg=p.length/Math.ceil(p.length/MAXC),o=[];let c="";ss.forEach(x=>{if(c&&((c+" "+x).length>MAXC||c.length>=tg*.8)){o.push(c);c=x}else c=c?c+" "+x:x});if(c)o.push(c);if(o.length>1&&o[o.length-1].length<60&&(o[o.length-2]+" "+o[o.length-1]).length<=MAXC*1.25)o.push(o.splice(-2).join(" "));return o}
+// units = [{n:n° affiché ("" = suite), pn:n° du paragraphe, t}]
+function sections(units){const out=[];units.forEach(u=>chunk(u.t).forEach((t,k)=>out.push({n:k?"":u.n,pn:u.pn,t})));return out}
+// Source des textes : textes/<tx>.<maison>.json = {c,t,l,p:[[n,[sous-paragraphes]]]} ; repli = démo fictive pour les bandes sans texte réel
+const TXC={};
+function getUnits(b,hs){if(!b.tx)return Promise.resolve(demoText(b,hs).map((t,i)=>({n:String(i+1),pn:String(i+1),t})));const k=b.tx+"."+hs;return(TXC[k]?Promise.resolve(TXC[k]):fetch("textes/"+k+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>TXC[k]=j.p.flatMap(([n,a])=>a.map((t,i)=>({n:i?"":n,pn:n,t}))))).catch(()=>null)}
 const RI={x:'<path d="m6 9 6 6 6-6"/>',heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/>',copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',tsel:'<path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1M7 22h1a4 4 0 0 0 4-4v-1M7 2h1a4 4 0 0 1 4 4v1"/>',note:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',cl:'<path d="M18 6 6 18M6 6l12 12"/>',up:'<path d="m18 15-6-6-6 6"/>',dn:'<path d="m6 9 6 6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',play:'<path d="M7 4.5v15l12-7.5z"/>'};
 const RS=n=>SV(RI[n]);
 const HC=["#FFD60A","#30D158","#0A84FF","#FF375F"];
 let R=null;
 function copyTxt(t){return(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()})}
-function openReader(b,hs){
- if(R)return;
- const tr=b.tr.find(x=>x[0]===hs)||b.tr[0],cv=tr[1],secs=sections(demoText(b,hs)),key=b.id+"."+hs,d=document.createElement("div");
+let RL=0;
+function openReader(b,hs,U){
+ if(R||RL)return;
+ if(!U){RL=1;return getUnits(b,hs).then(u=>{RL=0;if(u)openReader(b,hs,u);else toast("Texte indisponible")})}
+ const tr=b.tr.find(x=>x[0]===hs)||b.tr[0],cv=tr[1],secs=sections(U),key=b.id+"."+hs,d=document.createElement("div");
  R={b,hs,secs,key,d,q:"",hit:[],hi:-1,i:0,h:345};
  d.className="rd";d.dataset.b="c";
  d.innerHTML=`<div class="amb"><i></i><i></i><i></i></div><button class="rx" aria-label="Fermer">${RS("x")}</button>`
- +`<div class="rs"><section class="r0"><div class="rc" style="background-image:url(${esc(cv)})"></div><h1>${esc(b.t)}</h1><div class="rm"><i class="th logo" style="${logoCss(hs)}"></i><span>${HOUSES[hs].n} · ${code(b,hs)}<small>${dfr(b.d)}</small></span></div><div class="rk"><span>${dur(b.du)}</span><span>${secs.length} sections</span></div><p class="rh">${RS("dn")}Faites défiler</p></section>`
+ +`<div class="rs"><section class="r0"><div class="rc" style="background-image:url(${esc(cv)})"></div><h1>${esc(b.t)}</h1><div class="rm"><i class="th logo" style="${logoCss(hs)}"></i><span>${HOUSES[hs].n} · ${code(b,hs)}<small>${dfr(b.d)}</small></span></div><div class="rk">${b.a?`<span>${dur(b.du)}</span>`:""}<span>${new Set(secs.map(s=>s.pn)).size} paragraphes</span></div><p class="rh">${RS("dn")}Faites défiler</p></section>`
  +secs.map((s,i)=>`<section class="rp" data-i="${i}"><b class="no">${s.n}</b><p class="tx" data-i="${i}"></p></section>`).join("")+`</div>`
  +`<nav class="sd"><button data-a="lk" aria-label="J'aime">${RS("heart")}</button><button data-a="sh" aria-label="Partager">${RS("share")}</button><button data-a="cp" aria-label="Copier">${RS("copy")}</button><button data-a="ts" aria-label="Sélectionner le texte">${RS("tsel")}</button></nav>`
  +`<div class="rdb" data-s="c"><div class="rdbn"><button class="rdbp" aria-label="Écouter la bande">${RS("play")}</button><button class="rdbs" aria-label="Rechercher">${RS("search")}</button></div>`
@@ -435,7 +444,7 @@ function openReader(b,hs){
  const rs=d.querySelector(".rs"),mk=()=>{R.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=e.target;d.querySelectorAll(".rp.cur").forEach(x=>x!==s&&x.classList.remove("cur"));if(s.classList.contains("rp")){s.classList.add("cur");R.i=+s.dataset.i;amb(R.i)}else amb(0)}),{root:rs,threshold:.6});rs.querySelectorAll("section").forEach(s=>R.io.observe(s))};mk();
  const lk=ls.g("rd.lk",{});if(lk[b.id])d.querySelector('[data-a=lk]').classList.add("on");
  d.querySelector(".rx").onclick=closeReader;
- d.querySelector(".sd").onclick=e=>{const a=e.target.closest("button");if(!a)return;const t=a.dataset.a,s=R.secs[R.i],txt=()=>"« "+s.t+" »\n— "+b.t+" ("+code(b,hs)+"), §"+s.n;
+ d.querySelector(".sd").onclick=e=>{const a=e.target.closest("button");if(!a)return;const t=a.dataset.a,s=R.secs[R.i],txt=()=>"« "+s.t+" »\n— "+b.t+" ("+code(b,hs)+"), §"+s.pn;
   if(t==="lk"){const m=ls.g("rd.lk",{});m[b.id]?delete m[b.id]:m[b.id]=1;ls.s("rd.lk",m);a.classList.toggle("on",!!m[b.id]);a.classList.remove("pop");a.offsetWidth;a.classList.add("pop")}
   else if(t==="cp")copyTxt(txt()).then(()=>toast("Section copiée"));
   else if(t==="sh"){if(navigator.share)navigator.share({title:b.t,text:txt()}).catch(()=>{});else copyTxt(txt()).then(()=>toast("Copié pour partager"))}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.8.6";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.8.7";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -158,7 +158,7 @@ select.ab{appearance:auto}
 .shp .tr s{text-decoration:none;font-size:12px;color:var(--acc);font-weight:600}
 .shp .tr .chv{width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 /* ---- Lecteur : défilement vertical façon Reels, texte en très grand ---- */
-.rd{position:fixed;inset:0;z-index:900;background:#050507;color:#fff;overflow:hidden;--e:cubic-bezier(.32,.72,0,1);border-radius:34px 34px 0 0;transform:translateY(100%);transition:transform .62s var(--e),border-radius .62s var(--e)}
+.rd{position:fixed;inset:0;z-index:900;background:#050507;color:#fff;overflow:hidden;--e:cubic-bezier(.32,.72,0,1);border-radius:34px 34px 0 0;transform:translateY(100%);transition:transform .62s var(--e),border-radius .62s var(--e),background-color .4s}
 .rd.on{transform:none;border-radius:0}
 .amb{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 @property --hu{syntax:"<number>";inherits:false;initial-value:340}
@@ -195,9 +195,19 @@ select.ab{appearance:auto}
 .sd button{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff;transition:transform .25s var(--e),background .25s}
 .sd button:active{transform:scale(.88)}.sd button.on{background:#fff;color:#e5324f}.sd button.on svg{fill:currentColor}
 .sd button.pop{animation:pop .45s var(--e)}@keyframes pop{40%{transform:scale(1.3)}}
+/* Recherche (v0.8.7) : la page se relève avec un bas arrondi, zone sombre + champ dessous (effet validé sur la vidéo « Longlegs ») */
+.rd::before{content:"";position:absolute;inset:0;background:#050507}
+.rd::before,.rd .amb,.rd .rs{clip-path:inset(0 0 0 0 round 0 0 0 0);transition:clip-path .52s var(--e)}
+.rd[data-b=s]{background:#1c1c1e;--pn:calc(78px + max(env(safe-area-inset-bottom),var(--kb,0px)))}
+.rd[data-b=s]::before,.rd[data-b=s] .amb,.rd[data-b=s] .rs{clip-path:inset(0 0 var(--pn) 0 round 0 0 32px 32px)}
+.rd[data-b=s] .rdb{opacity:0;pointer-events:none;transform:translateY(26px)}
+.rdk{position:absolute;z-index:7;left:0;right:0;bottom:0;padding:16px 16px calc(10px + max(env(safe-area-inset-bottom),var(--kb,0px)));transform:translateY(100%);visibility:hidden;pointer-events:none;transition:transform .4s cubic-bezier(.4,0,.6,1),visibility 0s .4s}
+.rd[data-b=s] .rdk{transform:none;visibility:visible;pointer-events:auto;transition:transform .52s var(--e)}
+.rdk .rdbf{position:relative;opacity:1;pointer-events:auto;transition:none;max-width:560px;margin:0 auto;height:52px;border-radius:26px;background:rgba(255,255,255,.12);padding:0 6px 0 16px}
+@media (prefers-reduced-motion:reduce){.rd::before,.rd .amb,.rd .rs,.rdk,.rd[data-b=s] .rdk{transition:none}}
 .rdb{position:absolute;z-index:6;left:16px;right:16px;max-width:560px;margin:0 auto;bottom:max(14px,calc(env(safe-area-inset-bottom) + var(--kb,0px)));height:60px;border-radius:30px;overflow:hidden;color:#fff;
  background:rgba(40,40,46,.62);-webkit-backdrop-filter:blur(30px) saturate(2);backdrop-filter:blur(30px) saturate(2);box-shadow:0 8px 30px rgba(0,0,0,.4),inset 0 .5px 0 rgba(255,255,255,.2);
- transition:height .52s var(--e),border-radius .52s var(--e),bottom .25s}
+ transition:height .52s var(--e),border-radius .52s var(--e),bottom .25s,opacity .25s,transform .45s var(--e)}
 .rdb[data-s=t]{height:212px;border-radius:34px}
 .rdbn{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;justify-content:flex-end;gap:2px;padding:0 8px;transition:opacity .2s,transform .45s var(--e)}
 .rdbn button{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;transition:transform .2s var(--e),background .2s}.rdbn button:active{transform:scale(.88);background:rgba(255,255,255,.12)}
@@ -455,7 +465,7 @@ function openReader(b,hs,U){
  +`<div class="rdb" data-s="c"><div class="rdbn"><button class="rdbp" aria-label="Écouter la bande">${RS("play")}</button><button class="rdbs" aria-label="Rechercher">${RS("search")}</button></div>`
  +`<div class="rdbf">${RS("search")}<input id="rI" type="search" placeholder="Rechercher" enterkeyhint="search"><span class="rcn"></span><button class="rdbu" aria-label="Précédent">${RS("up")}</button><button class="rdbd" aria-label="Suivant">${RS("dn")}</button><button class="rdbc" aria-label="Fermer la recherche">${RS("cl")}</button></div>`
  +`<div class="rdbt"><div class="rpv">Sélectionnez du texte dans un paragraphe</div><div class="rcl">${HC.map((c,i)=>`<button data-c="${i}" style="--c:${c}" aria-label="Surligner"></button>`).join("")}<button class="x" data-c="-1" aria-label="Retirer le surlignage">${RS("cl")}</button></div><div class="rac"><button data-a="c2">${RS("copy")}Copier</button><button data-a="nt">${RS("note")}Note</button><button data-a="ln">${RS("link")}Lier</button><button class="fin" data-a="fi">${RS("ok")}Terminé</button></div></div></div>`;
- document.body.append(d);
+ document.body.append(d);{const dk=document.createElement("div");dk.className="rdk";dk.append(d.querySelector(".rdbf"));d.append(dk)}
  secs.forEach((_,i)=>paintTx(i));
  const dc=DC[cv];if(dc){const m=/hsl\((\d+)/.exec(dc);if(m)R.h=+m[1]}else domCol(cv,v=>{const m=/hsl\((\d+)/.exec(v);if(m&&R){R.h=+m[1];amb(R.i)}});
  amb(0);d.offsetHeight;requestAnimationFrame(()=>d.classList.add("on"));
@@ -469,9 +479,9 @@ function openReader(b,hs,U){
  const rb=d.querySelector(".rdb"),inp=q("rI");
  rb.querySelector(".rdbs").onclick=()=>{setMode("s");setTimeout(()=>inp.focus(),60)};
  rb.querySelector(".rdbp").onclick=()=>toast("Lecture audio bientôt disponible");
- rb.querySelector(".rdbc").onclick=()=>{inp.value="";doSearch("");setMode("c")};
+ d.querySelector(".rdbc").onclick=()=>{inp.value="";doSearch("");setMode("c")};
  inp.oninput=()=>doSearch(inp.value);inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();stepHit(e.shiftKey?-1:1)}};
- rb.querySelector(".rdbd").onclick=()=>stepHit(1);rb.querySelector(".rdbu").onclick=()=>stepHit(-1);
+ d.querySelector(".rdbd").onclick=()=>stepHit(1);d.querySelector(".rdbu").onclick=()=>stepHit(-1);
  rb.querySelector(".rdbt").addEventListener("mousedown",e=>e.preventDefault());
  rb.querySelector(".rdbt").onclick=e=>{const c=e.target.closest("[data-c]"),a=e.target.closest("[data-a]");if(c)return hlSel(+c.dataset.c);if(!a)return;const g=curSel(),t=a.dataset.a;
   if(t==="fi"){clearSel();return setMode("c")}

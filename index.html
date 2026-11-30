@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>LifeCasts</title>
+<title>Casts</title>
 <script>/*LC-OTA*/(function(){var B="0.8.5";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
@@ -21,12 +21,12 @@ g.onsuccess=function(){var h=g.result;if(!h||h.indexOf("/*LC-OTA*/")<0)return fa
 })()</script>
 
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png?v=2">
-<link rel="apple-touch-icon" href="icon-192.png?v=2">
+<link rel="icon" type="image/png" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" href="icon-192.png?v=3">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* LifeCasts Radio : barre du bas extensible (façon Bible) + Compte (structure commune). */
+/* LifeCasts Casts : barre du bas extensible (façon Bible) + Compte (structure commune). */
 :root{--bg:#f2f2f7;--card:#fff;--fill:#e5e5ea;--ink:#121214;--mut:#6e6e76;--line:rgba(0,0,0,.08);--acc:#A0581A;--accs:rgba(160,88,26,.14);--onacc:#fff;--glass:rgba(255,255,255,.72);--sh:0 6px 24px rgba(0,0,0,.10);--cof:#2a2520}
 :root[data-theme="dark"],:root[data-theme="abstract"]{--bg:#000;--card:#1c1c1e;--fill:#2c2c2e;--ink:#f5f5f7;--mut:#98989f;--line:rgba(255,255,255,.09);--acc:#DDA05A;--accs:rgba(221,160,90,.16);--onacc:#170C06;--glass:rgba(28,28,30,.72);--sh:0 8px 30px rgba(0,0,0,.5);--cof:#2a2520;color-scheme:dark}
 :root[data-theme="abstract"]{--bg:#0b0816;--card:rgba(255,255,255,.06);--fill:rgba(255,255,255,.09)}
@@ -286,8 +286,8 @@ theme();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",the
 
 // ---------- Navigation : barre extensible ----------
 // états : c = repliée (onglet actif seul), o = étendue (3 onglets), s = recherche (onglet en bouton rond + champ)
-const TABS=[["radio","Radio","radio"],["lib","Librairie","lib"],["acc","Compte","user"]];
-const PH={radio:"Rechercher une radio",lib:"Votre bibliothèque",acc:"Rechercher dans les réglages"};
+const TABS=[["radio","Casts","radio"],["lib","Librairie","lib"],["acc","Compte","user"]];
+const PH={radio:"Rechercher dans Casts",lib:"Votre bibliothèque",acc:"Rechercher dans les réglages"};
 let tab=ls.g("rd.tab","radio");if(!TABS.some(t=>t[0]===tab))tab="radio";
 q("tabs").innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}" aria-label="${t[1]}">${I(t[2],t[0]==="lib"?"f":"")}<span>${t[1]}</span></button>`).join("");
 q("srB").innerHTML=I("search");q("srS").innerHTML=I("search");q("srM").innerHTML=I("mic");
@@ -521,7 +521,7 @@ function twice(id,fn){let t=0;const b=$(id),l=b.textContent;b.onclick=()=>{if(t)
 const goBtn=c=>`<button class="lcgo${c?" "+c:""}" data-p="google"><i class="lcm" aria-hidden="true"></i>Se connecter à LifeCasts</button>`;
 let adding=false;
 function drawAcct(){const a=acc();
- if(!a){$("acct").innerHTML=`<div class="lcin"><i class="lcm" aria-hidden="true"></i><b>Votre compte LifeCasts</b><p>Retrouvez vos radios et votre bibliothèque, sur le site et dans toutes les applications LifeCasts. (Aucun mot de passe à créer)</p>${goBtn()}</div>`;return}
+ if(!a){$("acct").innerHTML=`<div class="lcin"><i class="lcm" aria-hidden="true"></i><b>Votre compte LifeCasts</b><p>Retrouvez vos casts et votre bibliothèque, sur le site et dans toutes les applications LifeCasts. (Aucun mot de passe à créer)</p>${goBtn()}</div>`;return}
  const age=a.by?yr()-a.by:0;
  $("acct").innerHTML=`<div class="card" style="margin-top:18px"><div class="em"><i class="av o">${SV(P.user)}</i><span>${esc(a.email||PV[a.p])}</span></div>`
   +ACC.map(x=>`<button class="pb" data-id="${esc(x.id)}">${av(x)}<span>${esc(x.name)}<small>${PV[x.p]||""}</small></span>${x.id===CUR?SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>'):""}</button>`).join("")
@@ -532,7 +532,7 @@ function drawAcct(){const a=acc();
  if(q("dz"))q("dz").hidden=!a}
 function drawSet(){q("set").innerHTML=lcSetCard()+'<div id="setBody" hidden><div class="card"><div class="srow"><span>Thème</span><select id="thS" class="ab">'+[["auto","Système"],["light","Clair"],["dark","Sombre"],["abstract","Abstract"]].map(x=>'<option value="'+x[0]+'"'+(TH===x[0]?" selected":"")+'>'+x[1]+'</option>').join("")+'</select></div>'
  +(WEB?'':'<div class="srow"><span id="lcUpTxt">Mises à jour<small>Automatiques depuis LifeCasts</small></span><button class="ab" id="upB">Vérifier</button></div>')+'</div><div id="dz"'+(acc()?'':' hidden')+'><h3>Zone de danger</h3><div class="card"><div class="srow"><span class="danger">Retirer ce compte de l\'appareil<small>Efface ses données Radio sur cet appareil. Le compte LifeCasts n\'est pas supprimé.</small></span><button class="ab danger" id="delB">Retirer</button></div></div></div><p class="ver">Radio · Version '+esc(window.LC_VER||"")+'</p></div>';
- q("set").querySelector(".lcsetb").onclick=()=>lcSub(q("setBody"),"Apparence et mises à jour de Radio sur cet appareil.",q("vAcc"));
+ q("set").querySelector(".lcsetb").onclick=()=>lcSub(q("setBody"),"Apparence et mises à jour de Casts sur cet appareil.",q("vAcc"));
  q("thS").onchange=e=>{TH=e.target.value;localStorage.setItem("rd.theme",TH);theme()};if(q("upB"))q("upB").onclick=()=>window.lcCheckUpdate&&lcCheckUpdate();twice("delB",()=>signOut(true))}
 function useAcc(id){CUR=id;saveAcc();S=ls.g(key(),{});render()}
 function signOut(del){const a=acc();if(del)try{localStorage.removeItem(key())}catch(e){}if(a&&a.fb&&FA&&a.id==="f:"+fbUid){fbUid="";FA.signOut().catch(()=>{})}ACC=ACC.filter(x=>x.id!==CUR);adding=false;useAcc(ACC[0]?ACC[0].id:"");toast(del?"Compte retiré de l'appareil":"Déconnecté")}
@@ -571,10 +571,10 @@ function pairSite(){const c=new URLSearchParams(location.search).get("pair");if(
  const go=async()=>{const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:"select_account"});
   try{const r=await FA.signInWithPopup(pr),t=r.credential&&r.credential.idToken;if(!t)throw{code:"no-token"};
    for(let i=0;;i++){try{await FD.doc("pairings/"+c).update({t,uid:r.user.uid});break}catch(x){if(x.code!=="not-found"||i>=6)throw x;await new Promise(z=>setTimeout(z,2000))}}history.replaceState(null,"",location.pathname);
-   show("C'est fait !","Votre compte est lié. Revenez dans l'application Radio.","Retour à l'application").onclick=()=>{location.href="lifecasts://radio"};
+   show("C'est fait !","Votre compte est lié. Revenez dans l'application Casts.","Retour à l'application").onclick=()=>{location.href="lifecasts://radio"};
    setTimeout(()=>{location.href="lifecasts://radio"},800)}
   catch(e){show("Échec de la connexion",(e.code==="not-found"||e.code==="permission-denied")?"Ce lien a expiré. Relancez la connexion depuis l'application.":"Erreur : "+(e.code||"inconnue"),"Réessayer").onclick=go}};
- document.body.appendChild(o);show("Connexion à l'application","Connectez-vous avec Google pour lier l'application Radio à votre compte.","Se connecter avec Google").onclick=go}
+ document.body.appendChild(o);show("Connexion à l'application","Connectez-vous avec Google pour lier l'application Casts à votre compte.","Se connecter avec Google").onclick=go}
 async function fbUser(u){if(fbOff){fbOff();fbOff=null}fbMute=true;
  if(!u){fbUid="";if(ACC.some(a=>a.fb)){ACC=ACC.filter(a=>!a.fb);useAcc(ACC.some(a=>a.id===CUR)?CUR:ACC[0]?ACC[0].id:"")}drawAcct();return}
  const id="f:"+u.uid;let a=ACC.find(x=>x.id===id),neu=!a;

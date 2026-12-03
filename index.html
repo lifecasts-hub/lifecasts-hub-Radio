@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.8.8";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.0";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -431,10 +431,47 @@ function cut(s){const o=[];let r=s;while(r.length>MAXC){const tg=r.length/Math.c
 function chunk(p){if(p.length<=MAXC)return[p];const ss=[];sents(p).forEach(x=>x.length>MAXC?ss.push(...cut(x)):ss.push(x));const tg=p.length/Math.ceil(p.length/MAXC),o=[];let c="";ss.forEach(x=>{if(c&&((c+" "+x).length>MAXC||c.length>=tg*.8)){o.push(c);c=x}else c=c?c+" "+x:x});if(c)o.push(c);if(o.length>1&&o[o.length-1].length<60&&(o[o.length-2]+" "+o[o.length-1]).length<=MAXC*1.25)o.push(o.splice(-2).join(" "));return o}
 // units = [{n:n° affiché ("" = suite), pn:n° du paragraphe, t}]
 function sections(units){const out=[];units.forEach(u=>chunk(u.t).forEach((t,k)=>out.push({n:k?"":u.n,pn:u.pn,t})));return out}
+// ---------- Hors connexion : textes copiés d'office, audio sur demande (IndexedDB "rd-off") ----------
+const WEBBASE="https://lifecasts-hub.github.io/lifecasts-hub-Radio/";
+let odb=null;
+function idb(st,mode,fn){odb=odb||new Promise((ok,ko)=>{const r=indexedDB.open("rd-off",1);r.onupgradeneeded=()=>{r.result.createObjectStore("tx");r.result.createObjectStore("au")};r.onsuccess=()=>ok(r.result);r.onerror=()=>{odb=null;ko(r.error)}});
+ return odb.then(db=>new Promise((ok,ko)=>{const t=db.transaction(st,mode),q=fn(t.objectStore(st));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>ko(t.error)}))}
+const okJson=r=>{if(!r.ok)throw 0;return r.json()};
+// réseau d'abord (corrections de texte), sinon copie locale ; dans l'APK (file://) repli sur le site
+function netText(k){const p="textes/"+k+".json",ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000),o={signal:ac.signal};
+ return fetch(p,o).then(okJson).catch(()=>fetch(WEBBASE+p,o).then(okJson)).finally(()=>clearTimeout(to)).then(j=>{idb("tx","readwrite",s=>s.put(j,k)).catch(()=>{});return j})}
+const locText=k=>idb("tx","readonly",s=>s.get(k)).catch(()=>null);
+function loadText(k){return locText(k).then(l=>{if(!l)return netText(k);if(!navigator.onLine)return l;return netText(k).catch(()=>l)})}
+const txKeys=()=>BANDES.filter(b=>b.tx).flatMap(b=>b.tr.map(x=>b.tx+"."+x[0]));
+let txOk=0;
+function offLabel(){const e=q("offTx");if(e)e.textContent=txOk+"/"+txKeys().length+" enregistrés sur cet appareil"}
+let syncing=false;
+async function syncTexts(){if(syncing)return;syncing=true;let n=0;
+ for(const k of txKeys()){try{if(navigator.onLine)await netText(k).catch(async e=>{if(!await locText(k))throw e});else if(!await locText(k))continue;n++}catch(e){}}
+ txOk=n;syncing=false;offLabel()}
+// Audio : champ « au » d'une bande = URL du fichier (ou {maison:URL}). Le serveur doit autoriser CORS.
+const auUrl=(b,hs)=>b.au?(typeof b.au==="string"?b.au:b.au[hs]||""):"";
+const auGet=u=>idb("au","readonly",s=>s.get(u)).catch(()=>null);
+const auDel=u=>idb("au","readwrite",s=>s.delete(u));
+async function auSave(u){const r=await fetch(u);if(!r.ok)throw 0;const bl=await r.blob();await idb("au","readwrite",s=>s.put(bl,u))}
+let AU=null,auSrc="";
+function auStop(){if(AU){AU.pause();AU=null}if(auSrc){URL.revokeObjectURL(auSrc);auSrc=""}}
+async function auPlay(u){if(AU){if(AU.paused)AU.play().catch(()=>{});else AU.pause();return}
+ const bl=await auGet(u);if(!bl&&!navigator.onLine)return toast("Hors connexion : téléchargez d'abord l'audio");
+ if(AU||!R)return;if(bl)auSrc=URL.createObjectURL(bl);AU=new Audio(auSrc||u);AU.play().catch(()=>toast("Lecture impossible"))}
+function offInit(){
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+ syncTexts();addEventListener("online",syncTexts);
+ if(!("serviceWorker" in navigator)||location.protocol==="file:")return;
+ navigator.serviceWorker.register("sw.js").catch(()=>{});
+ // pochettes, polices et scripts externes : mis en cache dès la première visite
+ navigator.serviceWorker.ready.then(reg=>setTimeout(()=>{const u=new Set(performance.getEntriesByType("resource").map(e=>e.name));
+  BANDES.forEach(b=>[b.img,...b.tr.map(x=>x[1])].forEach(x=>u.add(x)));
+  document.querySelectorAll('link[rel="stylesheet"]').forEach(l=>u.add(l.href));reg.active&&reg.active.postMessage({cache:[...u]})},3000))}
 // Source des textes : textes/<tx>.<maison>.json = {c,t,l,p:[[n,[sous-paragraphes]]]} ; repli = démo fictive pour les bandes sans texte réel
 const TXC={};
-function getUnits(b,hs){if(!b.tx)return Promise.resolve(demoText(b,hs).map((t,i)=>({n:String(i+1),pn:String(i+1),t})));const k=b.tx+"."+hs;return(TXC[k]?Promise.resolve(TXC[k]):fetch("textes/"+k+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>TXC[k]=j.p.flatMap(([n,a])=>a.map((t,i)=>({n:i?"":n,pn:n,t}))))).catch(()=>null)}
-const RI={x:'<path d="m6 9 6 6 6-6"/>',heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/>',copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',tsel:'<path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1M7 22h1a4 4 0 0 0 4-4v-1M7 2h1a4 4 0 0 1 4 4v1"/>',note:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',cl:'<path d="M18 6 6 18M6 6l12 12"/>',up:'<path d="m18 15-6-6-6 6"/>',dn:'<path d="m6 9 6 6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',play:'<path d="M7 4.5v15l12-7.5z"/>'};
+function getUnits(b,hs){if(!b.tx)return Promise.resolve(demoText(b,hs).map((t,i)=>({n:String(i+1),pn:String(i+1),t})));const k=b.tx+"."+hs;return(TXC[k]?Promise.resolve(TXC[k]):loadText(k).then(j=>TXC[k]=j.p.flatMap(([n,a])=>a.map((t,i)=>({n:i?"":n,pn:n,t}))))).catch(()=>null)}
+const RI={dl:'<path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="m6 9 6 6 6-6"/>',heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/>',copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',tsel:'<path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1M7 22h1a4 4 0 0 0 4-4v-1M7 2h1a4 4 0 0 1 4 4v1"/>',note:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',cl:'<path d="M18 6 6 18M6 6l12 12"/>',up:'<path d="m18 15-6-6-6 6"/>',dn:'<path d="m6 9 6 6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',play:'<path d="M7 4.5v15l12-7.5z"/>'};
 const RS=n=>SV(RI[n]);
 const HC=["#FFD60A","#30D158","#0A84FF","#FF375F"];
 let R=null;
@@ -451,7 +488,7 @@ function openReader(b,hs,U){
  d.innerHTML=`<div class="amb"><i></i><i></i><i></i></div><button class="rx" aria-label="Fermer">${RS("x")}</button>`
  +`<div class="rs"><section class="r0"><div class="rc" style="background-image:url(${esc(cv)})"></div><h1>${esc(b.t)}</h1><div class="rm"><i class="th logo" style="${logoCss(hs)}"></i><span>${HOUSES[hs].n} · ${code(b,hs)}<small>${dfr(b.d)}</small></span></div><p class="rl">${esc(b.lf||b.lieu)}</p><div class="rk">${b.a?`<span>${dur(b.du)}</span>`:""}<span>${new Set(secs.map(s=>s.pn)).size} paragraphes</span></div><p class="rh">${RS("dn")}Faites défiler</p></section>`
  +secs.map((s,i)=>`<section class="rp" data-i="${i}">${nb(s)}<p class="tx" data-i="${i}"></p></section>`).join("")+`</div>`
- +`<nav class="sd"><button data-a="ts" aria-label="Sélectionner le texte">${RS("tsel")}</button></nav>`
+ +`<nav class="sd"><button data-a="ts" aria-label="Sélectionner le texte">${RS("tsel")}</button>${auUrl(b,hs)?`<button data-a="dl" aria-label="Télécharger l'audio">${RS("dl")}</button>`:""}</nav>`
  +`<div class="rdb" data-s="c"><div class="rdbn"><button class="rdbp" aria-label="Écouter la bande">${RS("play")}</button><button class="rdbs" aria-label="Rechercher">${RS("search")}</button></div>`
  +`<div class="rdbf">${RS("search")}<input id="rI" type="search" placeholder="Rechercher" enterkeyhint="search"><span class="rcn"></span><button class="rdbu" aria-label="Précédent">${RS("up")}</button><button class="rdbd" aria-label="Suivant">${RS("dn")}</button><button class="rdbc" aria-label="Fermer la recherche">${RS("cl")}</button></div>`
  +`<div class="rdbt"><div class="rpv">Sélectionnez du texte dans un paragraphe</div><div class="rcl">${HC.map((c,i)=>`<button data-c="${i}" style="--c:${c}" aria-label="Surligner"></button>`).join("")}<button class="x" data-c="-1" aria-label="Retirer le surlignage">${RS("cl")}</button></div><div class="rac"><button data-a="c2">${RS("copy")}Copier</button><button data-a="nt">${RS("note")}Note</button><button data-a="ln">${RS("link")}Lier</button><button class="fin" data-a="fi">${RS("ok")}Terminé</button></div></div></div>`;
@@ -465,10 +502,15 @@ function openReader(b,hs,U){
   if(t==="lk"){const m=ls.g("rd.lk",{});m[b.id]?delete m[b.id]:m[b.id]=1;ls.s("rd.lk",m);a.classList.toggle("on",!!m[b.id]);a.classList.remove("pop");a.offsetWidth;a.classList.add("pop")}
   else if(t==="cp")copyTxt(txt()).then(()=>toast("Section copiée"));
   else if(t==="sh"){if(navigator.share)navigator.share({title:b.t,text:txt()}).catch(()=>{});else copyTxt(txt()).then(()=>toast("Copié pour partager"))}
-  else if(t==="ts")setMode("t")};
+  else if(t==="ts")setMode("t");
+  else if(t==="dl"){const u=auUrl(b,hs);if(a.disabled)return;a.disabled=true;
+   auGet(u).then(bl=>{if(bl)return confirm("Supprimer l'audio téléchargé ?")?auDel(u).then(()=>dlState(false)):0;toast("Téléchargement de l'audio…");return auSave(u).then(()=>{dlState(true);toast("Audio disponible hors connexion")})})
+   .catch(()=>toast("Téléchargement impossible")).finally(()=>a.disabled=false)}};
+ const dlState=on=>{const x=d.querySelector('[data-a="dl"]');if(!x)return;x.innerHTML=RS(on?"ok":"dl");x.setAttribute("aria-label",on?"Supprimer l'audio téléchargé":"Télécharger l'audio")};
+ if(auUrl(b,hs))auGet(auUrl(b,hs)).then(bl=>dlState(!!bl));
  const rb=d.querySelector(".rdb"),inp=q("rI");
  rb.querySelector(".rdbs").onclick=()=>{setMode("s");setTimeout(()=>inp.focus(),60)};
- rb.querySelector(".rdbp").onclick=()=>toast("Lecture audio bientôt disponible");
+ rb.querySelector(".rdbp").onclick=()=>{const u=auUrl(b,hs);if(u)auPlay(u);else toast("Lecture audio bientôt disponible")};
  rb.querySelector(".rdbc").onclick=()=>{inp.value="";doSearch("");setMode("c")};
  inp.oninput=()=>doSearch(inp.value);inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();stepHit(e.shiftKey?-1:1)}};
  rb.querySelector(".rdbd").onclick=()=>stepHit(1);rb.querySelector(".rdbu").onclick=()=>stepHit(-1);
@@ -508,7 +550,7 @@ function amb(i){if(!R)return;if(!R.pi){let c=-1,l=null;R.pi=R.secs.map(x=>(x.pn!
  if(e._h==null){e._h=h;e.style.transition="none";e.style.setProperty("--hu",h);e.offsetWidth;e.style.transition=""}
  else{e._h+=((h-e._h)%360+540)%360-180;e.style.setProperty("--hu",e._h)}
  e.style.translate=`${Math.round(Math.sin(i*1.7+k*2.3)*14)}vmax ${Math.round(Math.cos(i*1.3+k*1.9)*14)}vmax`})}
-function closeReader(){if(!R)return;const r=R;clearSel();document.removeEventListener("selectionchange",r.sc);r.vv&&visualViewport.removeEventListener("resize",r.vv);r.io&&r.io.disconnect();
+function closeReader(){if(!R)return;auStop();const r=R;clearSel();document.removeEventListener("selectionchange",r.sc);r.vv&&visualViewport.removeEventListener("resize",r.vv);r.io&&r.io.disconnect();
  q("rI")&&q("rI").blur();r.d.classList.remove("on");R=null;setTimeout(()=>r.d.remove(),640)}
 const acc=()=>ACC.find(a=>a.id===CUR);
 
@@ -533,9 +575,9 @@ function drawAcct(){const a=acc();
   +`</div>`;
  if(q("dz"))q("dz").hidden=!a}
 function drawSet(){q("set").innerHTML=lcSetCard()+'<div id="setBody" hidden><div class="card"><div class="srow"><span>Thème</span><select id="thS" class="ab">'+[["auto","Système"],["light","Clair"],["dark","Sombre"],["abstract","Abstract"]].map(x=>'<option value="'+x[0]+'"'+(TH===x[0]?" selected":"")+'>'+x[1]+'</option>').join("")+'</select></div>'
- +(WEB?'':'<div class="srow"><span id="lcUpTxt">Mises à jour<small>Automatiques depuis LifeCasts</small></span><button class="ab" id="upB">Vérifier</button></div>')+'</div><div id="dz"'+(acc()?'':' hidden')+'><h3>Zone de danger</h3><div class="card"><div class="srow"><span class="danger">Retirer ce compte de l\'appareil<small>Efface ses données Radio sur cet appareil. Le compte LifeCasts n\'est pas supprimé.</small></span><button class="ab danger" id="delB">Retirer</button></div></div></div><p class="ver">Radio · Version '+esc(window.LC_VER||"")+'</p></div>';
+ +(WEB?'':'<div class="srow"><span id="lcUpTxt">Mises à jour<small>Automatiques depuis LifeCasts</small></span><button class="ab" id="upB">Vérifier</button></div>')+'<div class="srow"><span>Hors connexion<small id="offTx"></small></span></div></div><div id="dz"'+(acc()?'':' hidden')+'><h3>Zone de danger</h3><div class="card"><div class="srow"><span class="danger">Retirer ce compte de l\'appareil<small>Efface ses données Radio sur cet appareil. Le compte LifeCasts n\'est pas supprimé.</small></span><button class="ab danger" id="delB">Retirer</button></div></div></div><p class="ver">Radio · Version '+esc(window.LC_VER||"")+'</p></div>';
  q("set").querySelector(".lcsetb").onclick=()=>lcSub(q("setBody"),"Apparence et mises à jour de Casts sur cet appareil.",q("vAcc"));
- q("thS").onchange=e=>{TH=e.target.value;localStorage.setItem("rd.theme",TH);theme()};if(q("upB"))q("upB").onclick=()=>window.lcCheckUpdate&&lcCheckUpdate();twice("delB",()=>signOut(true))}
+ q("thS").onchange=e=>{TH=e.target.value;localStorage.setItem("rd.theme",TH);theme()};if(q("upB"))q("upB").onclick=()=>window.lcCheckUpdate&&lcCheckUpdate();twice("delB",()=>signOut(true));offLabel()}
 function useAcc(id){CUR=id;saveAcc();S=ls.g(key(),{});render()}
 function signOut(del){const a=acc();if(del)try{localStorage.removeItem(key())}catch(e){}if(a&&a.fb&&FA&&a.id==="f:"+fbUid){fbUid="";FA.signOut().catch(()=>{})}ACC=ACC.filter(x=>x.id!==CUR);adding=false;useAcc(ACC[0]?ACC[0].id:"");toast(del?"Compte retiré de l'appareil":"Déconnecté")}
 $("acct").onclick=e=>{const b=e.target.closest("button");if(!b)return;
@@ -597,7 +639,7 @@ script(FBV+"app-compat.js").then(()=>Promise.all(["auth","firestore"].map(m=>scr
  FA.getRedirectResult().catch(()=>{});FA.onAuthStateChanged(fbUser);
  if(location.protocol==="file:"){const c=localStorage.getItem("lc.pair");if(c)fbPairWait(c)}else pairSite()}).catch(()=>{});
 
-window.MF=true;render();
+window.MF=true;render();offInit();
 })();
 </script>
 <script>/*LC-OTA*/(function(){

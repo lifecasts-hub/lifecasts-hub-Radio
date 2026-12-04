@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.3";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.4";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -24,7 +24,7 @@ g.onsuccess=function(){var h=g.result;if(!h||h.indexOf("/*LC-OTA*/")<0)return fa
 <link rel="icon" type="image/png" href="icon-light-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-light-192.png?v=3">
 <meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Ysabeau+Infant:wght@500&family=Raleway:wght@500&family=Forum&family=Sulfur+Point:wght@400&family=Thasadith:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Ysabeau+Infant:wght@500&family=Raleway:wght@500&family=Forum&family=Gloock&family=Sulfur+Point:wght@400&family=Thasadith:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* LifeCasts Casts : barre du bas extensible (façon Bible) + Compte (structure commune). */
 :root{--bg:#f2f2f7;--card:#fff;--fill:#e5e5ea;--ink:#121214;--mut:#6e6e76;--line:rgba(0,0,0,.08);--acc:#A0581A;--accs:rgba(160,88,26,.14);--onacc:#fff;--glass:rgba(255,255,255,.72);--sh:0 6px 24px rgba(0,0,0,.10);--cof:#2a2520}
@@ -183,7 +183,7 @@ select.ab{appearance:auto}
 .rp{max-width:760px;margin:0 auto;width:100%;flex-direction:row!important;align-items:center;gap:14px}
 .rp{padding-right:78px!important}
 .no{flex:none;width:34px;align-self:flex-start;margin-top:.5em;font-size:19px;font-weight:800;letter-spacing:-.02em;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
-.tx{margin:0;font-family:var(--rf,"Ysabeau Infant"),Inter,sans-serif;font-variant-numeric:lining-nums;font-size:clamp(25px,6.8vw,38px);line-height:1.6;font-weight:500;letter-spacing:.003em;text-rendering:optimizeLegibility;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-wrap:anywhere;opacity:.36;transform:translateY(14px) scale(.985);transition:opacity .7s var(--e),transform .8s var(--e)}
+.tx{margin:0;font-family:var(--rf,"Gloock"),Inter,sans-serif;font-variant-numeric:lining-nums;font-synthesis:none;font-size:clamp(25px,6.8vw,38px);line-height:1.6;font-weight:500;letter-spacing:.003em;text-rendering:optimizeLegibility;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-wrap:anywhere;opacity:.36;transform:translateY(14px) scale(.985);transition:opacity .7s var(--e),transform .8s var(--e)}
 .rp.cur .tx{opacity:1;transform:none}
 .tx .nt{opacity:.5}
 .rd.sel .tx{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -281,7 +281,7 @@ const key=()=>"rd.d"+(CUR?"."+CUR:"");
 let S=ls.g(key(),{});
 const save=()=>{S.m=Date.now();ls.s(key(),S);window.fbPush&&fbPush()};
 let TH=localStorage.getItem("rd.theme")||"auto";
-const FONTS=["Ysabeau Infant","Raleway","Forum","Sulfur Point","Thasadith"];
+const FONTS=["Gloock","Ysabeau Infant","Raleway","Forum","Sulfur Point","Thasadith"];
 let RF=localStorage.getItem("rd.font");if(!FONTS.includes(RF))RF=FONTS[0];
 const setFont=()=>document.documentElement.style.setProperty("--rf",'"'+RF+'"');setFont();
 // précharge pour l'usage hors connexion

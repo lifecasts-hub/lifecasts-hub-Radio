@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.7";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.8";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -221,11 +221,11 @@ select.ab{appearance:auto}
 @media (prefers-reduced-motion:reduce){.amb i,.rh{animation:none}}
 </style>
 <style id="rd-light">/* Pastille de numéro de paragraphe */
-.rp{padding-left:28px!important;padding-right:20px!important;padding-bottom:calc(env(safe-area-inset-bottom) + 220px)!important}.pw{display:flow-root;width:100%}
+.rp{padding-left:28px!important;padding-right:20px!important;padding-bottom:calc(env(safe-area-inset-bottom) + min(220px,20vh))!important}.pw{display:flow-root;width:100%}
 .no{position:relative;float:left;width:50px;height:56px;margin:8px 18px 2px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-right:4px;box-sizing:border-box;font-family:Inter,sans-serif;color:#fff;transition:opacity .7s var(--e)}
 .no:before{content:"";position:absolute;left:12px;top:6px;right:-4px;height:40px;background:rgba(255,255,255,.12);border-radius:3px}
 .no:after{content:"";position:absolute;inset:0 4px 0 0;border-top:2.5px solid #fff;border-right:2.5px solid #fff;border-radius:2px}
-.rs>section{content-visibility:auto;contain-intrinsic-size:auto 100dvh}
+.rs>section{content-visibility:auto;contain-intrinsic-size:auto 100px}
 .no small,.no b{position:relative;z-index:1}
 .no small{font:700 8px/1 Inter,sans-serif;letter-spacing:.08em;margin:0 -.1em 3px 0;text-transform:uppercase}
 .no b{font:700 21px/1 Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -434,6 +434,20 @@ function demoText(b,hs){const r=seed(b.id+hs),n=5+Math.floor(r()*4);return Array
 const MAXC=210,sents=p=>p.match(/\S.*?(?:[.!?…]+["»”’)\]]*(?=\s|$)|$)/gs)||[p];
 function cut(s){const o=[];let r=s;while(r.length>MAXC){const tg=r.length/Math.ceil(r.length/MAXC),lo=tg*.6,hi=Math.min(MAXC,Math.floor(tg*1.25));let i=-1;for(let j=hi;j>=lo;j--)if(/[,;:]/.test(r[j-1])&&r[j]===" "){i=j;break}if(i<0)for(let j=hi;j>=lo;j--)if(r[j]===" "){i=j;break}if(i<0)i=hi;o.push(r.slice(0,i).trim());r=r.slice(i).trim()}o.push(r);return o}
 function chunk(p){if(p.length<=MAXC)return[p];const ss=[];sents(p).forEach(x=>x.length>MAXC?ss.push(...cut(x)):ss.push(x));const tg=p.length/Math.ceil(p.length/MAXC),o=[];let c="";ss.forEach(x=>{if(c&&((c+" "+x).length>MAXC||c.length>=tg*.8)){o.push(c);c=x}else c=c?c+" "+x:x});if(c)o.push(c);if(o.length>1&&o[o.length-1].length<60&&(o[o.length-2]+" "+o[o.length-1]).length<=MAXC*1.25)o.push(o.splice(-2).join(" "));return o}
+// ---- Pagination selon l'écran : jamais de défilement dans une section, jamais de coupure ailleurs qu'après . ! ? … , ; : ----
+// sections()/chunk() ci-dessus ne servent plus qu'à convertir les anciens surlignages {i,s,e} en {p:paragraphe,s,e}.
+const ABR=/(?:^|[\s(«"'’])(?:MM?|Mr|Mrs|Mme|Mlle|Dr|St|Ste|Fr|Rév|[A-Z])\.$/;
+// positions de coupure autorisées dans t ; fort = fin de phrase
+function breaks(t){const o=[],re=/([.!?…,;:])["»”’)\]]*(?:\s+[»”)\]])?(?=\s)/g;let m;while((m=re.exec(t))){const e=m.index+m[0].length;if(m[1]==="."&&ABR.test(t.slice(0,m.index+1)))continue;o.push({e,fort:/[.!?…]/.test(m[1])})}o.push({e:t.length,fort:true});return o}
+// fits(texte, 1er morceau) : le texte tient-il à l'écran ?
+function paginate(units,fits){const out=[];units.forEach((u,ui)=>{const t=u.t,B=breaks(t);let a=0,k=0;
+ while(a<t.length){let best=null,strong=null;
+  for(const b of B){if(b.e<=a)continue;const x=t.slice(a,b.e);if(best&&(x.length>MAXC*1.25||!fits(x,u,!a)))break;best=b;if(b.fort)strong=b;if(x.length>MAXC*1.25)break;if(!k&&!fits(x,u,!a))break;k=1}
+  k=0;if(!best)best={e:t.length};
+  if(strong&&best.e<t.length&&strong.e-a>=(best.e-a)*.55)best=strong;
+  out.push({u:ui,o:a,n:a?"":u.n,pn:u.pn,t:t.slice(a,best.e)});a=best.e;while(a<t.length&&/\s/.test(t[a]))a++}});return out}
+function oldHl(units,list){if(!list.some(h=>h.p==null))return list;const pos=[];units.forEach((u,ui)=>{let at=0;chunk(u.t).forEach(c=>{const j=u.t.indexOf(c.slice(0,16),at),o=j<0?at:j;pos.push({p:ui,o});at=o+c.length})});
+ return list.map(h=>{if(h.p!=null)return h;const x=pos[h.i];if(!x)return h;const{i,...r}=h;return{...r,p:x.p,s:x.o+h.s,e:x.o+h.e}})}
 // units = [{n:n° affiché ("" = suite), pn:n° du paragraphe, t}]
 function sections(units){const out=[];units.forEach(u=>chunk(u.t).forEach((t,k)=>out.push({n:k?"":u.n,pn:u.pn,t})));return out}
 // ---------- Hors connexion : textes copiés d'office, audio sur demande (IndexedDB "rd-off") ----------
@@ -487,21 +501,37 @@ function curSel(){const g=getSel();if(g)return g;return R&&R.ls&&R.lt&&Date.now(
 function openReader(b,hs,U){
  if(R||RL)return;
  if(!U){RL=1;return getUnits(b,hs).then(u=>{RL=0;if(u)openReader(b,hs,u);else toast("Texte indisponible")})}
- const tr=b.tr.find(x=>x[0]===hs)||b.tr[0],cv=tr[1],secs=sections(U),key=b.id+"."+hs,d=document.createElement("div");
+ const tr=b.tr.find(x=>x[0]===hs)||b.tr[0],cv=tr[1],secs=[],key=b.id+"."+hs,d=document.createElement("div");
  R={b,hs,secs,key,d,q:"",hit:[],hi:-1,i:0,h:345};
  d.className="rd";d.dataset.b="c";
  d.innerHTML=`<div class="amb"><i></i><i></i><i></i></div><button class="rx" aria-label="Fermer">${RS("x")}</button>`
- +`<div class="rs"><section class="r0"><div class="rc" style="background-image:url(${esc(cv)})"></div><h1>${esc(b.t)}</h1><div class="rm"><i class="th logo" style="${logoCss(hs)}"></i><span>${HOUSES[hs].n} · ${code(b,hs)}<small>${dfr(b.d)}</small></span></div><p class="rl">${esc(b.lf||b.lieu)}</p><div class="rk">${b.a?`<span>${dur(b.du)}</span>`:""}<span>${new Set(secs.map(s=>s.pn)).size} paragraphes</span></div><p class="rh">${RS("dn")}Faites défiler</p></section>`
- +secs.map((s,i)=>`<section class="rp" data-i="${i}"><div class="pw">${nb(s)}<p class="tx" data-i="${i}"></p></div></section>`).join("")+`</div>`
+ +`<div class="rs"><section class="r0"><div class="rc" style="background-image:url(${esc(cv)})"></div><h1>${esc(b.t)}</h1><div class="rm"><i class="th logo" style="${logoCss(hs)}"></i><span>${HOUSES[hs].n} · ${code(b,hs)}<small>${dfr(b.d)}</small></span></div><p class="rl">${esc(b.lf||b.lieu)}</p><div class="rk">${b.a?`<span>${dur(b.du)}</span>`:""}<span>${new Set(U.map(u=>u.pn)).size} paragraphes</span></div><p class="rh">${RS("dn")}Faites défiler</p></section>`
+ +`</div>`
  +`<nav class="sd"><button data-a="ts" aria-label="Sélectionner le texte">${RS("tsel")}</button>${auUrl(b,hs)?`<button data-a="dl" aria-label="Télécharger l'audio">${RS("dl")}</button>`:""}</nav>`
  +`<div class="rdb" data-s="c"><div class="rdbn"><button class="rdbp" aria-label="Écouter la bande">${RS("play")}</button><button class="rdbs" aria-label="Rechercher">${RS("search")}</button></div>`
  +`<div class="rdbf">${RS("search")}<input id="rI" type="search" placeholder="Rechercher" enterkeyhint="search"><span class="rcn"></span><button class="rdbu" aria-label="Précédent">${RS("up")}</button><button class="rdbd" aria-label="Suivant">${RS("dn")}</button><button class="rdbc" aria-label="Fermer la recherche">${RS("cl")}</button></div>`
  +`<div class="rdbt"><div class="rpv">Sélectionnez du texte dans un paragraphe</div><div class="rcl">${swatches()}</div><div class="rac"><button data-a="c2">${RS("copy")}Copier</button><button data-a="nt">${RS("note")}Note</button><button data-a="ln">${RS("link")}Lier</button><button class="fin" data-a="fi">${RS("ok")}Terminé</button></div></div></div>`;
  document.body.append(d);
- secs.forEach((_,i)=>paintTx(i));
+ if(S.hl&&S.hl[key])S.hl[key]=oldHl(U,S.hl[key]);
  const dc=DC[cv];if(dc){const m=/hsl\((\d+)/.exec(dc);if(m)R.h=+m[1]}else domCol(cv,v=>{const m=/hsl\((\d+)/.exec(v);if(m&&R){R.h=+m[1];amb(R.i)}});
  amb(0);d.offsetHeight;requestAnimationFrame(()=>d.classList.add("on"));
- const rs=d.querySelector(".rs"),mk=()=>{R.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=e.target;d.querySelectorAll(".rp.cur").forEach(x=>x!==s&&x.classList.remove("cur"));if(s.classList.contains("rp")){s.classList.add("cur");R.i=+s.dataset.i;amb(R.i)}else amb(0)}),{root:rs,threshold:.6});rs.querySelectorAll("section").forEach(s=>R.io.observe(s))};mk();
+ const rs=d.querySelector(".rs");
+ const build=()=>{const keep=R.secs[R.i],inside=rs.scrollTop>rs.clientHeight/2;R.io&&R.io.disconnect();rs.querySelectorAll(".rp").forEach(x=>x.remove());
+  const pr=document.createElement("section");pr.className="rp";pr.style.contentVisibility="visible";rs.append(pr);const cs=getComputedStyle(pr),max=rs.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-4;
+  const set=(x,u,first)=>{pr.innerHTML=`<div class="pw">${nb({n:first?u.n:""})}<p class="tx"></p></div>`;pr.querySelector(".tx").textContent=x;return pr.firstChild};
+  R.secs=paginate(U,(x,u,first)=>set(x,u,first).offsetHeight<=max);
+  // passage sans aucune ponctuation et trop long : on réduit la police plutôt que de couper
+  R.secs.forEach(s=>{const w=set(s.t,s,!s.o),p=w.querySelector(".tx");let f=parseFloat(getComputedStyle(p).fontSize);while(w.offsetHeight>max&&f>14)p.style.fontSize=(s.fs=--f)+"px"});
+  pr.remove();R.pi=null;
+  rs.insertAdjacentHTML("beforeend",R.secs.map((s,i)=>`<section class="rp" data-i="${i}"><div class="pw">${nb(s)}<p class="tx" data-i="${i}"${s.fs?` style="font-size:${s.fs}px"`:""}></p></div></section>`).join(""));
+  R.secs.forEach((_,i)=>paintTx(i));
+  R.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=e.target;d.querySelectorAll(".rp.cur").forEach(x=>x!==s&&x.classList.remove("cur"));if(s.classList.contains("rp")){s.classList.add("cur");R.i=+s.dataset.i;amb(R.i)}else amb(0)}),{root:rs,threshold:.6});rs.querySelectorAll("section").forEach(s=>R.io.observe(s));
+  if(keep&&inside){R.i=Math.max(0,R.secs.findIndex(s=>s.u===keep.u&&s.o+s.t.length>keep.o));rs.querySelector('.rp[data-i="'+R.i+'"]').scrollIntoView({behavior:"instant"})}};
+ build();
+ let W=rs.clientWidth,H=rs.clientHeight,rt=0;
+ R.rz=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!R||R.d!==d||d.dataset.b!=="c"||(rs.clientWidth===W&&Math.abs(rs.clientHeight-H)<40))return;W=rs.clientWidth;H=rs.clientHeight;build()},200)};addEventListener("resize",R.rz);
+ // la police peut finir de charger après l'ouverture : on repagine
+ if(document.fonts&&!document.fonts.check('500 1em "'+RF+'"'))document.fonts.load('500 1em "'+RF+'"').then(()=>{if(R&&R.d===d)build()}).catch(()=>{});
  d.querySelector(".rx").onclick=closeReader;
  d.querySelector(".sd").onclick=e=>{const a=e.target.closest("button");if(!a)return;const t=a.dataset.a,s=R.secs[R.i],txt=()=>"« "+s.t+" »\n— "+b.t+" ("+code(b,hs)+"), §"+s.pn;
   if(t==="lk"){const m=ls.g("rd.lk",{});m[b.id]?delete m[b.id]:m[b.id]=1;ls.s("rd.lk",m);a.classList.toggle("on",!!m[b.id]);a.classList.remove("pop");a.offsetWidth;a.classList.add("pop")}
@@ -553,11 +583,11 @@ function pickColor(rc){const g=curSel(),d=document.createElement("dialog");d.cla
  ok.onclick=()=>{const c=hex();d.close();S.colors=S.colors||[];if(!S.colors.includes(c))S.colors.push(c);save();rc.innerHTML=swatches();if(g)hlSel(c,"",g)};
  d.showModal()}
 function hlSel(c,note,sel){const g=sel||curSel();if(!g)return toast("Sélectionnez d'abord du texte");
- S.hl=S.hl||{};let a=(S.hl[R.key]||[]).filter(h=>!(h.i===g.i&&h.s<g.e&&h.e>g.s));if(c!==-1){const o={i:g.i,s:g.s,e:g.e,c};if(note)o.n=note;a.push(o)}
+ S.hl=S.hl||{};const pg=R.secs[g.i],gs=pg.o+g.s,ge=pg.o+g.e;let a=(S.hl[R.key]||[]).filter(h=>!(h.p===pg.u&&h.s<ge&&h.e>gs));if(c!==-1){const o={p:pg.u,s:gs,e:ge,c};if(note)o.n=note;a.push(o)}
  S.hl[R.key]=a;save();clearSel();paintTx(g.i);if(c!==-1&&!note)toast("Surligné")}
 function paintTx(i){const el=R.d.querySelector('.tx[data-i="'+i+'"]'),t=R.secs[i].t,n=t.length,f=new Array(n).fill(-1),m=new Uint8Array(n),q=new Uint8Array(n);
  {const o=t.indexOf("["),c=t.indexOf("]");let on=c>=0&&(o<0||c<o);for(let k=0;k<n;k++){const ch=t[k];if(ch==="[")on=true;if(on)q[k]=1;if(ch==="]")on=false}}
- ((S.hl&&S.hl[R.key])||[]).filter(h=>h.i===i).forEach(h=>{for(let k=h.s;k<h.e&&k<n;k++)f[k]=h.c});
+ ((S.hl&&S.hl[R.key])||[]).filter(h=>h.p===R.secs[i].u).forEach(h=>{const o=R.secs[i].o;for(let k=Math.max(0,h.s-o);k<h.e-o&&k<n;k++)f[k]=h.c});
  if(R.q){const lo=t.toLowerCase(),qq=R.q.toLowerCase();let p=-1;while((p=lo.indexOf(qq,p+1))>=0)for(let k=p;k<p+qq.length&&k<n;k++)m[k]=1}
  let out="",k=0;while(k<n){let j=k;while(j<n&&f[j]===f[k]&&m[j]===m[k]&&q[j]===q[k])j++;let s=esc(t.slice(k,j));if(f[k]!==-1)s=`<span class="hl" style="--hc:${hcol(f[k])}">${s}</span>`;if(m[k])s=`<mark>${s}</mark>`;if(q[k])s=`<span class="nt">${s}</span>`;out+=s;k=j}el.innerHTML=out}
 function doSearch(v){R.q=v.trim();R.hit=[];R.secs.forEach((s,i)=>{if(R.q&&s.t.toLowerCase().includes(R.q.toLowerCase()))R.hit.push(i);paintTx(i)});R.hi=-1;stepHit(1,1)}
@@ -571,7 +601,7 @@ function amb(i){if(!R)return;if(!R.pi){let c=-1,l=null;R.pi=R.secs.map(x=>(x.pn!
  if(e._h==null){e._h=h;e.style.transition="none";e.style.setProperty("--hu",h);e.offsetWidth;e.style.transition=""}
  else{e._h+=((h-e._h)%360+540)%360-180;e.style.setProperty("--hu",e._h)}
  e.style.translate=`${Math.round(Math.sin(i*1.7+k*2.3)*14)}vmax ${Math.round(Math.cos(i*1.3+k*1.9)*14)}vmax`})}
-function closeReader(){if(!R)return;auStop();const r=R;clearSel();document.removeEventListener("selectionchange",r.sc);r.vv&&visualViewport.removeEventListener("resize",r.vv);r.io&&r.io.disconnect();
+function closeReader(){if(!R)return;auStop();const r=R;clearSel();document.removeEventListener("selectionchange",r.sc);r.vv&&visualViewport.removeEventListener("resize",r.vv);r.io&&r.io.disconnect();removeEventListener("resize",r.rz);
  q("rI")&&q("rI").blur();r.d.classList.remove("on");R=null;setTimeout(()=>r.d.remove(),640)}
 const acc=()=>ACC.find(a=>a.id===CUR);
 

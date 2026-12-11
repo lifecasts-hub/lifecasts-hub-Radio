@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.17";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.18";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -187,6 +187,9 @@ select.ab{appearance:auto}
 .tx .nt{opacity:.5}
 .rd .rs{touch-action:manipulation}
 .fx{position:absolute;z-index:8;width:0;height:0;pointer-events:none}.fx svg{position:absolute;left:-90px;top:-90px;width:180px;height:180px;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 4px 16px rgba(0,0,0,.45))}.fx svg *{transform-origin:0 0}
+.fx.eg>*{position:absolute;left:0;top:0;translate:-50% -50%}.fx.eg svg{width:var(--s);height:var(--s);fill:var(--f);stroke:none;filter:drop-shadow(0 4px 18px var(--g))}
+.fx.eg i{width:var(--z);height:var(--z);background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.fx.eg u{width:var(--w);height:var(--h);background:var(--c);border-radius:var(--r);text-decoration:none}.fx.eg b{width:115px;height:115px;border-radius:50%;border:2px solid var(--rg)}
 .rd .tx .pk{text-decoration:underline dotted rgba(255,255,255,.9);text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-skip-ink:none}
 .rd.sel .tx{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .tx ::selection,.tx::selection{background:rgba(255,255,255,.32)}
@@ -588,8 +591,27 @@ function togglePick(el,x,y){let n,o;if(document.caretPositionFromPoint){const c=
 function picked(){return(R&&R.pk)||[]}
 function clearPick(){const P=picked();if(!P.length)return;R.pk=[];new Set(P.map(p=>p.i)).forEach(paintTx)}
 function pickSel(){const P=picked();return P.length?{t:P.map(p=>"« "+R.secs[p.i].t.slice(p.s,p.e)+" »\n— "+R.b.t+" ("+code(R.b,R.hs)+"), §"+R.secs[p.i].pn).join("\n\n")}:null}
+// surprises (Easter eggs) : le plus souvent le cœur sobre ; de temps en temps l'une des variantes, à tour de rôle
+const GOLD=["#fff","#e9c46a","#c9a227","#9aa4b2"],VIF=["#ff4d6a","#ffd60a","#30d158","#0a84ff","#bf5af2","#ff9f0a","#fff"],ROSE=["#ff4d6a","#ffd60a","#fff","#ff9ff3","#7df9ff","#ffb347"];
+const EGGS=[{f:"#ff4d6a",g:"rgba(255,77,106,.6)",rg:"#ff8da0",s:112,st:34,sc:ROSE,n:0},
+ {f:"#fff",g:"rgba(0,0,0,.45)",rg:"#e9c46a",s:84,st:12,sc:GOLD,n:22,cc:GOLD,k:.7},
+ {f:"#ff4d6a",g:"rgba(255,77,106,.6)",rg:"#ff8da0",s:112,st:34,sc:ROSE,n:70,cc:VIF,k:1},
+ {book:1,f:"#fff",g:"rgba(0,0,0,.45)",rg:"#e9c46a",s:104,st:12,sc:GOLD,n:22,cc:GOLD,k:.7}];
+let egN=0,egAt=3,egI=0;
+function nextEgg(){if(++egN<egAt)return null;egN=0;egAt=3+Math.floor(Math.random()*4);return EGGS[egI++%EGGS.length]}
+function egg(d,x,y,v){const f=document.createElement("div"),r=d.getBoundingClientRect(),calm=RM.matches,R2=Math.random;f.className="fx eg";f.style.cssText=`left:${x-r.left}px;top:${y-r.top}px;--f:${v.f};--g:${v.g};--rg:${v.rg};--s:${v.s}px`;
+ f.innerHTML=v.book?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 7.600C9 5.900 5.800 5.400 2.400 6a.8.8 0 0 0-.7.800v11.300c0 .5.4.9.9.8 3.300-.5 6.200.1 8.800 1.800Z"/><path d="M12.600 7.600C15 5.900 18.200 5.400 21.600 6a.8.8 0 0 1 .7.800v11.300c0 .5-.4.9-.9.8-3.300-.5-6.2.1-8.800 1.800Z"/><path style="fill:#e9c46a" d="M15.400 5.700h2.800v8l-1.400-1.300-1.4 1.300Z"/></svg>':RS("heart");
+ d.append(f);navigator.vibrate&&navigator.vibrate(15);const tilt=R2()*30-15,h=(s,r)=>`scale(${s}) rotate(${r}deg)`;
+ f.firstChild.animate(calm?[{opacity:0},{opacity:1},{opacity:0}]:[{transform:h(0,tilt),opacity:0},{transform:h(1.25,tilt),opacity:1,offset:.22},{transform:h(.92,0),offset:.36},{transform:h(1,0),opacity:1,offset:.7},{transform:"translateY(-90px) "+h(.7,0),opacity:0}],{duration:1000,easing:"ease-out",fill:"forwards"});
+ if(!calm){f.appendChild(document.createElement("b")).animate([{transform:"scale(.2)",opacity:1},{transform:"scale(2)",opacity:0}],{duration:600,easing:"ease-out",fill:"both"});
+  for(let k=0;k<v.st;k++){const p=f.appendChild(document.createElement("i")),a=k/v.st*6.283+R2()*.4,l=65+R2()*(v.st>20?105:45),X=Math.cos(a)*l,Y=Math.sin(a)*l;p.style.cssText=`--z:${6+R2()*(v.st>20?14:8)}px;--c:${v.sc[k%v.sc.length]}`;
+   p.animate([{transform:"none",opacity:1},{transform:`translate(${X}px,${Y}px) scale(1.2) rotate(120deg)`,opacity:1,offset:.6},{transform:`translate(${X*1.15}px,${Y*1.15+40}px) scale(0) rotate(240deg)`,opacity:0}],{duration:700+R2()*500,delay:60,easing:"cubic-bezier(.15,.7,.3,1)",fill:"both"})}
+  for(let k=0;k<v.n;k++){const p=f.appendChild(document.createElement("u")),big=v.k===1,w=big?6+R2()*5:4+R2()*3,round=big&&k%5===0,X=(R2()-.5)*340*v.k,up=-(90+R2()*230)*v.k,down=up+(260+R2()*260)*v.k,sp=R2()*900-450,fl=720+R2()*900;p.style.cssText=`--w:${w}px;--h:${round?w:w*(k%3?1.8:3)}px;--r:${round?"50%":"2px"};--c:${v.cc[k%v.cc.length]}`;
+   const T=(x,y,a)=>`translate(${x}px,${y}px) rotate(${sp*a}deg) rotateX(${fl*a}deg)`;
+   p.animate([{transform:T(0,0,0),opacity:1,easing:"cubic-bezier(.1,.7,.4,1)"},{transform:T(X*.75,up,.4),opacity:1,offset:.35,easing:"cubic-bezier(.45,0,.9,.6)"},{transform:T(X,(up+down)/2,.75),opacity:1,offset:.75},{transform:T(X*1.1,down,1),opacity:0}],{duration:1400+R2()*700,delay:R2()*90,fill:"both"})}}
+ setTimeout(()=>f.remove(),2300)}
 // motion design : le trait dessine le cœur, il se remplit avec un rebond, onde et rayons, puis il s'efface
-function burst(d,x,y){const f=document.createElement("div"),r=d.getBoundingClientRect();f.className="fx";f.style.left=x-r.left+"px";f.style.top=y-r.top+"px";
+function burst(d,x,y){const v=nextEgg();if(v)return egg(d,x,y,v);const f=document.createElement("div"),r=d.getBoundingClientRect();f.className="fx";f.style.left=x-r.left+"px";f.style.top=y-r.top+"px";
  const H="M0 30C-8 22-40 4-40-16C-40-30-30-38-20-38C-11-38-4-33 0-25C4-33 11-38 20-38C30-38 40-30 40-16C40 4 8 22 0 30Z";
  f.innerHTML=`<svg viewBox="-90 -90 180 180" aria-hidden="true"><circle r="52" stroke-width="2"/><g class="ry" stroke-width="2.5">${[0,45,90,135,180,225,270,315].map(a=>`<path transform="rotate(${a})" d="M0-58V-76" pathLength="1" stroke-dasharray="1 2"/>`).join("")}</g><g class="ht"><path class="fl" d="${H}" fill="#fff" stroke="none"/><path class="ln" d="${H}" stroke-width="3" pathLength="1" stroke-dasharray="1 1"/></g></svg>`;
  d.append(f);navigator.vibrate&&navigator.vibrate(12);

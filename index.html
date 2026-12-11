@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.15";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.16";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -187,7 +187,7 @@ select.ab{appearance:auto}
 .tx .nt{opacity:.5}
 .rd .rs{touch-action:manipulation}
 .fx{position:absolute;z-index:8;width:0;height:0;pointer-events:none}.fx>*{position:absolute;left:0;top:0;translate:-50% -50%}
-.fx svg{width:84px;height:84px;fill:#fff;stroke:none;filter:drop-shadow(0 4px 18px rgba(0,0,0,.45))}
+.fx svg{width:104px;height:104px;fill:#fff;stroke:none;filter:drop-shadow(0 4px 18px rgba(0,0,0,.45))}
 .fx i{width:var(--z);height:var(--z);background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .fx u{width:var(--w);height:var(--h);background:var(--c);border-radius:var(--r);text-decoration:none}
 .fx b{width:110px;height:110px;border-radius:50%;border:1.5px solid #e9c46a}
@@ -592,7 +592,7 @@ function togglePick(el,x,y){let n,o;if(document.caretPositionFromPoint){const c=
 function picked(){return(R&&R.pk)||[]}
 function clearPick(){const P=picked();if(!P.length)return;R.pk=[];new Set(P.map(p=>p.i)).forEach(paintTx)}
 function pickSel(){const P=picked();return P.length?{t:P.map(p=>"« "+R.secs[p.i].t.slice(p.s,p.e)+" »\n— "+R.b.t+" ("+code(R.b,R.hs)+"), §"+R.secs[p.i].pn).join("\n\n")}:null}
-function burst(d,x,y){const f=document.createElement("div"),r=d.getBoundingClientRect(),calm=RM.matches;f.className="fx";f.style.left=x-r.left+"px";f.style.top=y-r.top+"px";f.innerHTML=RS("heart");d.append(f);navigator.vibrate&&navigator.vibrate(15);
+function burst(d,x,y){const f=document.createElement("div"),r=d.getBoundingClientRect(),calm=RM.matches;f.className="fx";f.style.left=x-r.left+"px";f.style.top=y-r.top+"px";f.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 7.6C9 5.9 5.8 5.4 2.4 6a.8.8 0 0 0-.7.8v11.3c0 .5.4.9.9.8 3.300-.5 6.200.1 8.800 1.800Z"/><path d="M12.600 7.6C15 5.9 18.2 5.4 21.6 6a.8.8 0 0 1 .7.8v11.3c0 .5-.4.9-.9.8-3.3-.5-6.2.1-8.800 1.800Z"/><path style="fill:#e9c46a" d="M15.4 5.7h2.8v8l-1.4-1.3-1.4 1.3Z"/></svg>';d.append(f);navigator.vibrate&&navigator.vibrate(15);
  const tilt=Math.random()*30-15,h=(s,r)=>`scale(${s}) rotate(${r}deg)`;
  f.firstChild.animate(calm?[{opacity:0},{opacity:1},{opacity:0}]:[{transform:h(0,tilt),opacity:0},{transform:h(1.25,tilt),opacity:1,offset:.22},{transform:h(.92,0),offset:.36},{transform:h(1,0),opacity:1,offset:.7},{transform:"translateY(-90px) "+h(.7,0),opacity:0}],{duration:1000,easing:"ease-out",fill:"forwards"});
  if(!calm){const ring=f.appendChild(document.createElement("b"));ring.animate([{transform:"scale(.2)",opacity:1},{transform:"scale(2)",opacity:0}],{duration:600,easing:"ease-out",fill:"both"});

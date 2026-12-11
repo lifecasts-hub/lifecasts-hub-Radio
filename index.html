@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.11";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.12";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -185,7 +185,7 @@ select.ab{appearance:auto}
 .tx{margin:0;font-family:var(--rf,"Figtree"),Inter,sans-serif;font-variant-numeric:lining-nums;font-synthesis:none;font-size:clamp(30px,8.3vw,46px);line-height:1.6;font-weight:500;letter-spacing:.003em;text-rendering:optimizeLegibility;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-wrap:anywhere;opacity:.36;transform:translateY(14px) scale(.985);transition:opacity .7s var(--e),transform .8s var(--e)}
 .rp.cur .tx{opacity:1;transform:none}
 .tx .nt{opacity:.5}
-.rd .tx.pk{text-decoration:underline dotted rgba(255,255,255,.9);text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-skip-ink:none}
+.rd .tx .pk{text-decoration:underline dotted rgba(255,255,255,.9);text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-skip-ink:none}
 .rd.sel .tx{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .tx ::selection,.tx::selection{background:rgba(255,255,255,.32)}
 .tx mark{background:rgba(255,255,255,.9);color:#000;border-radius:6px;padding:0 2px}
@@ -514,7 +514,7 @@ function openReader(b,hs,U){
  +`<div class="rdb" data-s="c"><div class="rdbn"><button data-a="mo" aria-label="Plus">${RS("more")}</button><button data-a="sh" aria-label="Partager">${RS("share")}</button><button class="rdbp" data-a="pl" aria-label="Écouter la bande">${RS("play")}</button><button data-a="ts" aria-label="Sélectionner le texte">${RS("tsel")}</button><button data-a="lk" class="lk" aria-label="J'aime cette section">${RS("heart")}</button></div>`
  +`<div class="rdbm"><header>Plus<button class="rdbx" aria-label="Fermer">${RS("cl")}</button></header><button data-a="rf">${RS("bk")}Références bibliques</button><button data-a="ln">${RS("link")}Passages liés</button><button data-a="cp">${RS("copy")}Copier la section</button>${auUrl(b,hs)?`<button data-a="dl">${RS("dl")}<span>Télécharger l'audio</span></button>`:""}</div>`
  +`<div class="rdbf">${RS("search")}<input id="rI" type="search" placeholder="Rechercher" enterkeyhint="search"><span class="rcn"></span><button class="rdbu" aria-label="Précédent">${RS("up")}</button><button class="rdbd" aria-label="Suivant">${RS("dn")}</button><button class="rdbc" aria-label="Fermer la recherche">${RS("cl")}</button></div>`
- +`<div class="rdbt"><div class="rpv">Touchez la section ou sélectionnez du texte</div><div class="rcl">${swatches()}</div><div class="rac"><button data-a="c2">${RS("copy")}Copier</button><button data-a="nt">${RS("note")}Note</button><button data-a="ln">${RS("link")}Lier</button><button class="fin" data-a="fi">${RS("ok")}Terminé</button></div></div></div>`;
+ +`<div class="rdbt"><div class="rpv">Touchez une phrase ou sélectionnez du texte</div><div class="rcl">${swatches()}</div><div class="rac"><button data-a="c2">${RS("copy")}Copier</button><button data-a="nt">${RS("note")}Note</button><button data-a="ln">${RS("link")}Lier</button><button class="fin" data-a="fi">${RS("ok")}Terminé</button></div></div></div>`;
  document.body.append(d);
  if(S.hl&&S.hl[key])S.hl[key]=oldHl(U,S.hl[key]);
  const dc=DC[cv];if(dc){const m=/hsl\((\d+)/.exec(dc);if(m)R.h=+m[1]}else domCol(cv,v=>{const m=/hsl\((\d+)/.exec(v);if(m&&R){R.h=+m[1];amb(R.i)}});
@@ -541,7 +541,7 @@ function openReader(b,hs,U){
  if(document.fonts&&!document.fonts.check('500 1em "'+RF+'"'))document.fonts.load('500 1em "'+RF+'"').then(()=>{if(R&&R.d===d)build()}).catch(()=>{});
  d.querySelector(".rx").onclick=closeReader;
  const less=()=>{if(R&&d.dataset.b==="m")setMode("c")};rs.addEventListener("scroll",less,{passive:true});rs.addEventListener("click",less);
- rs.addEventListener("click",e=>{const x=e.target.closest(".tx");if(!x||d.dataset.b!=="t"||getSel()||(R.ls&&Date.now()-R.lt<400))return;R.ls=null;R.lt=0;x.classList.toggle("pk");R.sc()});
+ rs.addEventListener("click",e=>{const x=e.target.closest(".tx");if(!x||d.dataset.b!=="t"||getSel()||(R.ls&&Date.now()-R.lt<400))return;R.ls=null;R.lt=0;togglePick(x,e.clientX,e.clientY)});
  const act=e=>{const a=e.target.closest("button");if(!a)return;const t=a.dataset.a;if(t==="mo")return setMode("m");if(a.classList.contains("rdbx"))return setMode("c");if(t==="rf")return toast("Références bibliques bientôt disponibles");if(t==="ln")return toast("Passages liés bientôt disponibles");if(t==="cp")setMode("c");const s=R.secs[R.i],on=!!d.querySelector(".rp.cur"),txt=()=>"« "+s.t+" »\n— "+b.t+" ("+code(b,hs)+"), §"+s.pn;
   if((t==="lk"||t==="cp")&&!on)return toast("Faites défiler jusqu'à une section");
   if(t==="lk"){const m=ls.g("rd.lk",{}),l=(m[key]||[]).filter(k=>!inSec(s,k));if(l.length===(m[key]||[]).length)l.push(s.u+":"+s.o);l.length?m[key]=l:delete m[key];ls.s("rd.lk",m);paintLk();a.classList.remove("pop");a.offsetWidth;a.classList.add("pop")}
@@ -573,12 +573,17 @@ function openReader(b,hs,U){
   else if(t==="ln")toast("Liens bientôt disponibles")};
  // le clavier ne doit pas masquer la barre
  if(window.visualViewport){R.vv=()=>{const v=visualViewport;d.style.setProperty("--kb",Math.max(0,innerHeight-v.height-v.offsetTop)+"px")};visualViewport.addEventListener("resize",R.vv);R.vv()}
- R.sc=()=>{const g0=getSel();if(g0){R.ls=g0;R.lt=0}else if(R.ls&&!R.lt)R.lt=Date.now();if(R.d.dataset.b==="t"){const g=curSel(),p=R.d.querySelector(".rpv");const n=picked().length;p.textContent=g?g.t:n?n+(n>1?" sections sélectionnées":" section sélectionnée"):"Touchez la section ou sélectionnez du texte";p.classList.toggle("on",!!(g||n))}};
+ R.sc=()=>{const g0=getSel();if(g0){R.ls=g0;R.lt=0}else if(R.ls&&!R.lt)R.lt=Date.now();if(R.d.dataset.b==="t"){const g=curSel(),p=R.d.querySelector(".rpv");const n=picked().length;p.textContent=g?g.t:n?n+(n>1?" phrases sélectionnées":" phrase sélectionnée"):"Touchez une phrase ou sélectionnez du texte";p.classList.toggle("on",!!(g||n))}};
  document.addEventListener("selectionchange",R.sc)}
-// sections touchées (soulignées en pointillé), dans l'ordre de lecture
-function picked(){return R?[...R.d.querySelectorAll(".tx.pk")].map(x=>+x.dataset.i):[]}
-function pickSel(){const a=picked();return a.length?{t:a.map(i=>"« "+R.secs[i].t+" »\n— "+R.b.t+" ("+code(R.b,R.hs)+"), §"+R.secs[i].pn).join("\n\n")}:null}
-function setMode(s){if(!R)return;if(s!=="t")R.d.querySelectorAll(".tx.pk").forEach(x=>x.classList.remove("pk"));R.d.dataset.b=s;R.d.querySelector(".rdb").dataset.s=s;R.d.classList.toggle("sel",s==="t");if(s==="t"){clearSel();R.sc()}else if(s!=="s")q("rI").blur()}
+// phrases touchées (soulignées en pointillé) : R.pk = [{i,s,e}], dans l'ordre de lecture
+function togglePick(el,x,y){let n,o;if(document.caretPositionFromPoint){const c=document.caretPositionFromPoint(x,y);if(c){n=c.offsetNode;o=c.offset}}else{const c=document.caretRangeFromPoint(x,y);if(c){n=c.startContainer;o=c.startOffset}}
+ if(!n||!el.contains(n))return;const r=document.createRange();r.selectNodeContents(el);r.setEnd(n,o);const at=r.toString().length,i=+el.dataset.i,t=R.secs[i].t;
+ const re=/[.;:!?…]+(?:\s?[»”")\]])*(?=\s|$)/g;let s=0,e=t.length,m;while((m=re.exec(t))){const k=m.index+m[0].length;if(k>at){e=k;break}s=k}
+ while(s<e&&/\s/.test(t[s]))s++;if(s>=e)return;const P=R.pk=R.pk||[],j=P.findIndex(p=>p.i===i&&p.s===s);j<0?P.push({i,s,e}):P.splice(j,1);P.sort((a,b)=>a.i-b.i||a.s-b.s);paintTx(i);R.sc()}
+function picked(){return(R&&R.pk)||[]}
+function clearPick(){const P=picked();if(!P.length)return;R.pk=[];new Set(P.map(p=>p.i)).forEach(paintTx)}
+function pickSel(){const P=picked();return P.length?{t:P.map(p=>"« "+R.secs[p.i].t.slice(p.s,p.e)+" »\n— "+R.b.t+" ("+code(R.b,R.hs)+"), §"+R.secs[p.i].pn).join("\n\n")}:null}
+function setMode(s){if(!R)return;if(s!=="t")clearPick();R.d.dataset.b=s;R.d.querySelector(".rdb").dataset.s=s;R.d.classList.toggle("sel",s==="t");if(s==="t"){clearSel();R.sc()}else if(s!=="s")q("rI").blur()}
 function clearSel(){if(R){R.ls=null;R.lt=0}const s=getSelection();s&&s.removeAllRanges()}
 function getSel(){const s=getSelection();if(!s||!s.rangeCount||s.isCollapsed)return null;const r=s.getRangeAt(0);let n=r.startContainer;n=n.nodeType===1?n:n.parentElement;const tx=n&&n.closest&&n.closest(".tx");if(!tx||!R.d.contains(tx))return null;
  const pre=document.createRange();pre.selectNodeContents(tx);pre.setEnd(r.startContainer,r.startOffset);const st=pre.toString().length;let t;
@@ -596,14 +601,15 @@ function pickColor(rc){const g=curSel(),d=document.createElement("dialog");d.cla
  H.oninput=Li.oninput=up;up();no.onclick=()=>d.close();d.onclose=()=>d.remove();
  ok.onclick=()=>{const c=hex();d.close();S.colors=S.colors||[];if(!S.colors.includes(c))S.colors.push(c);save();rc.innerHTML=swatches();if(g)hlSel(c,"",g)};
  d.showModal()}
-function hlSel(c,note,sel){const g=sel||curSel(),L=g?[g]:picked().map(i=>({i,s:0,e:R.secs[i].t.length}));if(!L.length)return toast("Sélectionnez d'abord du texte");
+function hlSel(c,note,sel){const g=sel||curSel(),L=g?[g]:[...picked()];if(!L.length)return toast("Sélectionnez d'abord du texte");
  S.hl=S.hl||{};L.forEach(g=>{const pg=R.secs[g.i],gs=pg.o+g.s,ge=pg.o+g.e;let a=(S.hl[R.key]||[]).filter(h=>!(h.p===pg.u&&h.s<ge&&h.e>gs));if(c!==-1){const o={p:pg.u,s:gs,e:ge,c};if(note)o.n=note;a.push(o)}S.hl[R.key]=a});
- save();clearSel();R.d.querySelectorAll(".tx.pk").forEach(x=>x.classList.remove("pk"));L.forEach(g=>paintTx(g.i));R.sc();if(c!==-1&&!note)toast("Surligné")}
-function paintTx(i){const el=R.d.querySelector('.tx[data-i="'+i+'"]'),t=R.secs[i].t,n=t.length,f=new Array(n).fill(-1),m=new Uint8Array(n),q=new Uint8Array(n);
+ save();clearSel();clearPick();L.forEach(g=>paintTx(g.i));R.sc();if(c!==-1&&!note)toast("Surligné")}
+function paintTx(i){const el=R.d.querySelector('.tx[data-i="'+i+'"]'),t=R.secs[i].t,n=t.length,f=new Array(n).fill(-1),m=new Uint8Array(n),q=new Uint8Array(n),k_=new Uint8Array(n);
+ picked().forEach(p=>{if(p.i===i)k_.fill(1,p.s,p.e)});
  {const o=t.indexOf("["),c=t.indexOf("]");let on=c>=0&&(o<0||c<o);for(let k=0;k<n;k++){const ch=t[k];if(ch==="[")on=true;if(on)q[k]=1;if(ch==="]")on=false}}
  ((S.hl&&S.hl[R.key])||[]).filter(h=>h.p===R.secs[i].u).forEach(h=>{const o=R.secs[i].o;for(let k=Math.max(0,h.s-o);k<h.e-o&&k<n;k++)f[k]=h.c});
  if(R.q){const lo=t.toLowerCase(),qq=R.q.toLowerCase();let p=-1;while((p=lo.indexOf(qq,p+1))>=0)for(let k=p;k<p+qq.length&&k<n;k++)m[k]=1}
- let out="",k=0;while(k<n){let j=k;while(j<n&&f[j]===f[k]&&m[j]===m[k]&&q[j]===q[k])j++;let s=esc(t.slice(k,j));if(f[k]!==-1)s=`<span class="hl" style="--hc:${hcol(f[k])}">${s}</span>`;if(m[k])s=`<mark>${s}</mark>`;if(q[k])s=`<span class="nt">${s}</span>`;out+=s;k=j}el.innerHTML=out}
+ let out="",k=0;while(k<n){let j=k;while(j<n&&f[j]===f[k]&&m[j]===m[k]&&q[j]===q[k]&&k_[j]===k_[k])j++;let s=esc(t.slice(k,j));if(f[k]!==-1)s=`<span class="hl" style="--hc:${hcol(f[k])}">${s}</span>`;if(m[k])s=`<mark>${s}</mark>`;if(q[k])s=`<span class="nt">${s}</span>`;if(k_[k])s=`<span class="pk">${s}</span>`;out+=s;k=j}el.innerHTML=out}
 function doSearch(v){R.q=v.trim();R.hit=[];R.secs.forEach((s,i)=>{if(R.q&&s.t.toLowerCase().includes(R.q.toLowerCase()))R.hit.push(i);paintTx(i)});R.hi=-1;stepHit(1,1)}
 function stepHit(dir,first){const n=R.hit.length,c=R.d.querySelector(".rcn");c.textContent=R.q?(n?"":"0"):"";
  R.d.querySelectorAll(".rdbu,.rdbd").forEach(b=>b.disabled=!n);if(!n)return;

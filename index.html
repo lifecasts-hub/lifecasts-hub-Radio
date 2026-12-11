@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.13";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.14";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -189,6 +189,7 @@ select.ab{appearance:auto}
 .fx{position:absolute;z-index:8;width:0;height:0;pointer-events:none}.fx>*{position:absolute;left:0;top:0;translate:-50% -50%}
 .fx svg{width:112px;height:112px;fill:#ff4d6a;stroke:none;filter:drop-shadow(0 6px 24px rgba(255,77,106,.6))}
 .fx i{width:var(--z);height:var(--z);background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.fx u{width:var(--w);height:var(--h);background:var(--c);border-radius:var(--r);text-decoration:none}
 .fx b{width:120px;height:120px;border-radius:50%;border:4px solid #ff8da0}
 .rd .tx .pk{text-decoration:underline dotted rgba(255,255,255,.9);text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-skip-ink:none}
 .rd.sel .tx{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -598,7 +599,12 @@ function burst(d,x,y){const f=document.createElement("div"),r=d.getBoundingClien
   const C=["#ff4d6a","#ffd60a","#fff","#ff9ff3","#7df9ff","#ffb347"];
   for(let k=0;k<34;k++){const p=f.appendChild(document.createElement("i")),a=k/34*6.283+Math.random()*.4,l=70+Math.random()*100,X=Math.cos(a)*l,Y=Math.sin(a)*l;p.style.cssText=`--z:${7+Math.random()*13}px;--c:${C[k%6]}`;
    p.animate([{transform:"none",opacity:1},{transform:`translate(${X}px,${Y}px) scale(1.2) rotate(120deg)`,opacity:1,offset:.6},{transform:`translate(${X*1.15}px,${Y*1.15+40}px) scale(0) rotate(240deg)`,opacity:0}],{duration:700+Math.random()*500,delay:60,easing:"cubic-bezier(.15,.7,.3,1)",fill:"both"})}}
- setTimeout(()=>f.remove(),1300)}
+ // confettis : jaillissent vers le haut, tournoient puis retombent
+ if(!calm){const C=["#ff4d6a","#ffd60a","#30d158","#0a84ff","#bf5af2","#ff9f0a","#fff"],R2=Math.random;
+  for(let k=0;k<70;k++){const p=f.appendChild(document.createElement("u")),w=6+R2()*5,round=k%5===0,X=(R2()-.5)*340,up=-(90+R2()*230),down=up+260+R2()*260,sp=R2()*900-450,fl=720+R2()*900;p.style.cssText=`--w:${w}px;--h:${round?w:w*(k%3?1.8:3)}px;--r:${round?"50%":"2px"};--c:${C[k%7]}`;
+   const T=(x,y,a)=>`translate(${x}px,${y}px) rotate(${sp*a}deg) rotateX(${fl*a}deg)`;
+   p.animate([{transform:T(0,0,0),opacity:1,easing:"cubic-bezier(.1,.7,.4,1)"},{transform:T(X*.75,up,.4),opacity:1,offset:.35,easing:"cubic-bezier(.45,0,.9,.6)"},{transform:T(X,(up+down)/2,.75),opacity:1,offset:.75},{transform:T(X*1.1,down,1),opacity:0}],{duration:1400+R2()*700,delay:R2()*90,fill:"both"})}}
+ setTimeout(()=>f.remove(),2300)}
 function setMode(s){if(!R)return;if(s!=="t")clearPick();R.d.dataset.b=s;R.d.querySelector(".rdb").dataset.s=s;R.d.classList.toggle("sel",s==="t");if(s==="t"){clearSel();R.sc()}else if(s!=="s")q("rI").blur()}
 function clearSel(){if(R){R.ls=null;R.lt=0}const s=getSelection();s&&s.removeAllRanges()}
 function getSel(){const s=getSelection();if(!s||!s.rangeCount||s.isCollapsed)return null;const r=s.getRangeAt(0);let n=r.startContainer;n=n.nodeType===1?n:n.parentElement;const tx=n&&n.closest&&n.closest(".tx");if(!tx||!R.d.contains(tx))return null;

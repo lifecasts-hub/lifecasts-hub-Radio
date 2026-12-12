@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.20";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.21";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -176,6 +176,13 @@ select.ab{appearance:auto}
 .rc{width:min(54vw,230px);aspect-ratio:3/4;border-radius:26px;background:#222 center/cover no-repeat;box-shadow:0 24px 60px rgba(0,0,0,.5);margin-bottom:26px}
 .r0 h1{margin:0 0 14px;font-size:clamp(30px,8.4vw,42px);line-height:1.05;font-weight:700;letter-spacing:-.025em;overflow-wrap:anywhere}
 .rm{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:600}.rm .th{width:34px;height:34px;border-radius:11px}.rm small{display:block;font-weight:400;font-size:13.5px;color:rgba(255,255,255,.62);margin-top:1px}
+.rmh{background-color:#fff;background-size:84%;cursor:pointer;-webkit-tap-highlight-color:transparent}.rmh.m::after{content:"";position:absolute;right:-5px;bottom:-5px;width:15px;height:15px;border-radius:50%;background:#ff4d6a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E") center/70% no-repeat;box-shadow:0 0 0 2px #050507}
+.rdbn button:disabled{opacity:.3;pointer-events:none}
+.rn{position:relative}.rn .rc,.rn h1,.rn .rm,.rn .rl,.rn .rk,.rn .rh{transition:opacity .5s,transform .9s var(--e)}
+.rnt{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 22px);text-align:center;font-size:12px;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.55)}
+.rn .rh{animation:none}.rn.arm .rc{animation:rnp 2.2s ease-in forwards}@keyframes rnp{to{transform:scale(1.06);box-shadow:0 30px 90px var(--rg,rgba(255,77,106,.5))}}
+.rgo{display:inline-flex;align-items:center;gap:8px}.rgo svg{width:18px;height:18px;transform:rotate(-90deg);fill:none;stroke-width:3;stroke-linecap:round}.rgo .bg{stroke:rgba(255,255,255,.25)}.rgo .fg{stroke:#fff;stroke-dasharray:50.3;stroke-dashoffset:50.3}.rn.arm .fg{animation:rnr 2.2s linear forwards}@keyframes rnr{to{stroke-dashoffset:0}}
+.iris{position:fixed;z-index:901;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,transparent 96%,hsla(var(--h),95%,72%,.85) 99%,transparent 100%);will-change:transform}
 .rl{margin:12px 0 0;font-size:15px;font-style:italic;line-height:1.35;color:rgba(255,255,255,.7)}
 .rk{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.rk span{padding:6px 13px;border-radius:99px;background:rgba(255,255,255,.12);font-size:13.5px;font-weight:600}
 .rh{margin:34px 0 0;font-size:13.5px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:8px;animation:bob 2s ease-in-out infinite}.rh svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -522,17 +529,17 @@ function copyTxt(t){return(navigator.clipboard&&navigator.clipboard.writeText?na
 let RL=0;
 function nb(s){const n=String(s.n||"");return`<span class="no${n?(n.length>2?" l":""):" e"}"><small>parg.</small><b>${esc(n?n.padStart(2,"0"):"00")}</b></span>`}
 function curSel(){const g=getSel();if(g)return g;return R&&R.ls&&R.lt&&Date.now()-R.lt<900?R.ls:null}
-function openReader(b,hs,U){
+function openReader(b,hs,U,o){
  if(R||RL)return;
  if(!U){RL=1;return getUnits(b,hs).then(u=>{RL=0;if(u)openReader(b,hs,u);else toast("Texte indisponible")})}
  const tr=b.tr.find(x=>x[0]===hs)||b.tr[0],cv=tr[1],secs=[],key=b.id+"."+hs,d=document.createElement("div");
- R={b,hs,secs,key,d,q:"",hit:[],hi:-1,i:0,h:345};
+ R={b,hs,secs,key,d,q:"",hit:[],hi:-1,i:0,h:345,hist:[...(o&&o.hist||[]),b.id]};R.nx=protocole(b,R.hist);
  d.className="rd";d.dataset.b="c";
  d.innerHTML=`<div class="amb"><i></i><i></i><i></i></div><button class="rx" aria-label="Fermer">${RS("x")}</button>`
- +`<div class="rs"><section class="r0"><div class="rc" style="background-image:url(${esc(cv)})"></div><h1>${esc(b.t)}</h1><div class="rm"><i class="th logo" style="${logoCss(hs)}"></i><span>${HOUSES[hs].n} · ${code(b,hs)}<small>${dfr(b.d)}</small></span></div><p class="rl">${esc(b.lf||b.lieu)}</p><div class="rk">${b.a?`<span>${dur(b.du)}</span>`:""}<span>${new Set(U.map(u=>u.pn)).size} paragraphes</span></div><p class="rh">${RS("dn")}Faites défiler</p></section>`
+ +`<div class="rs"><section class="r0"><div class="rc" style="background-image:url(${esc(cv)})"></div><h1>${esc(b.t)}</h1><div class="rm"><button class="th logo rmh${b.tr.length>1?" m":""}" style="${logoCss(hs)}" aria-label="${b.tr.length>1?"Changer de transcription":HOUSES[hs].n}"></button><span>${HOUSES[hs].n} · ${code(b,hs)}<small>${dfr(b.d)}</small></span></div><p class="rl">${esc(b.lf||b.lieu)}</p><div class="rk">${b.a?`<span>${dur(b.du)}</span>`:""}<span>${new Set(U.map(u=>u.pn)).size} paragraphes</span></div><p class="rh">${RS("dn")}Faites défiler</p></section>`
  +`</div>`
  +`<button class="rx rdbs" aria-label="Rechercher">${RS("search")}</button>`
- +`<div class="rdb" data-s="c"><div class="rdbn"><button data-a="mo" aria-label="Plus">${RS("more")}</button><button data-a="ts" aria-label="Sélectionner le texte">${RS("tsel")}</button><button class="rdbp" data-a="pl" aria-label="Écouter la bande">${RS("play")}</button><button data-a="sh" aria-label="Partager">${RS("share")}</button><button data-a="lk" class="lk" aria-label="J'aime cette section">${RS("heart")}</button></div>`
+ +`<div class="rdb" data-s="c"><div class="rdbn"><button data-a="mo" aria-label="Plus">${RS("more")}</button><button data-a="ts" aria-label="Sélectionner le texte">${RS("tsel")}</button><button class="rdbp" data-a="pl" aria-label="Écouter la bande">${RS("play")}</button><button data-a="sh" aria-label="Partager">${RS("share")}</button><button data-a="lk" class="lk" disabled aria-label="J'aime cette section">${RS("heart")}</button></div>`
  +`<div class="rdbm"><header>Plus<button class="rdbx" aria-label="Fermer">${RS("cl")}</button></header><button data-a="rf">${RS("bk")}Références bibliques</button><button data-a="ln">${RS("link")}Passages liés</button><button data-a="cp">${RS("copy")}Copier la section</button>${auUrl(b,hs)?`<button data-a="dl">${RS("dl")}<span>Télécharger l'audio</span></button>`:""}<button class="rgl" data-a="rg">${RS("gear")}Réglages de la bande</button></div>`
  +`<div class="rdbr"><header>Réglages<button class="rdbx" aria-label="Fermer">${RS("cl")}</button></header>${rglHtml(b)}</div>`
  +`<div class="rdbf">${RS("search")}<input id="rI" type="search" placeholder="Rechercher" enterkeyhint="search"><span class="rcn"></span><button class="rdbu" aria-label="Précédent">${RS("up")}</button><button class="rdbd" aria-label="Suivant">${RS("dn")}</button><button class="rdbc" aria-label="Fermer la recherche">${RS("cl")}</button></div>`
@@ -540,12 +547,13 @@ function openReader(b,hs,U){
  document.body.append(d);
  if(S.hl&&S.hl[key])S.hl[key]=oldHl(U,S.hl[key]);
  const dc=DC[cv];if(dc){const m=/hsl\((\d+)/.exec(dc);if(m)R.h=+m[1]}else domCol(cv,v=>{const m=/hsl\((\d+)/.exec(v);if(m&&R){R.h=+m[1];amb(R.i)}});
- amb(0);d.offsetHeight;requestAnimationFrame(()=>d.classList.add("on"));
+ amb(0);d.offsetHeight;
+ if(o&&o.sw)irisIn(d,o.sw);else if(o&&o.fade){d.style.opacity=0;d.style.transition="opacity .45s";d.classList.add("on");d.offsetHeight;requestAnimationFrame(()=>{d.style.opacity=1;setTimeout(()=>{d.style.opacity="";d.style.transition=""},520)})}else requestAnimationFrame(()=>d.classList.add("on"));
  const rs=d.querySelector(".rs");
  // j'aime : propre à chaque section (repérée par paragraphe + position, indépendante de la taille d'écran)
  const inSec=(s,k)=>{const[u,o]=k.split(":").map(Number);return u===s.u&&o>=s.o&&o<s.o+s.t.length};
- const paintLk=()=>{const s=d.querySelector(".rp.cur")&&R.secs[R.i];d.querySelector(".rdbn .lk").classList.toggle("on",!!s&&(ls.g("rd.lk",{})[key]||[]).some(k=>inSec(s,k)))};
- const build=()=>{const keep=R.secs[R.i],inside=rs.scrollTop>rs.clientHeight/2;R.io&&R.io.disconnect();rs.querySelectorAll(".rp").forEach(x=>x.remove());
+ const paintLk=()=>{const s=d.querySelector(".rp.cur")&&R.secs[R.i],lb=d.querySelector(".rdbn .lk");lb.disabled=!s;lb.classList.toggle("on",!!s&&(ls.g("rd.lk",{})[key]||[]).some(k=>inSec(s,k)))};
+ const build=()=>{const keep=R.secs[R.i],inside=rs.scrollTop>rs.clientHeight/2;R.io&&R.io.disconnect();rs.querySelectorAll(".rp,.rn").forEach(x=>x.remove());
   const pr=document.createElement("section");pr.className="rp";pr.style.contentVisibility="visible";rs.append(pr);const cs=getComputedStyle(pr),max=rs.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-4;
   const set=(x,u,first)=>{pr.innerHTML=`<div class="pw">${nb({n:first?u.n:""})}<p class="tx"></p></div>`;pr.querySelector(".tx").textContent=x;return pr.firstChild};
   R.secs=paginate(U,(x,u,first)=>set(x,u,first).offsetHeight<=max);
@@ -553,8 +561,8 @@ function openReader(b,hs,U){
   R.secs.forEach(s=>{const w=set(s.t,s,!s.o),p=w.querySelector(".tx");let f=parseFloat(getComputedStyle(p).fontSize);while(w.offsetHeight>max&&f>14)p.style.fontSize=(s.fs=--f)+"px"});
   pr.remove();R.pi=null;
   rs.insertAdjacentHTML("beforeend",R.secs.map((s,i)=>`<section class="rp" data-i="${i}"><div class="pw">${nb(s)}<p class="tx" data-i="${i}"${s.fs?` style="font-size:${s.fs}px"`:""}></p></div></section>`).join(""));
-  R.secs.forEach((_,i)=>paintTx(i));
-  R.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=e.target;d.querySelectorAll(".rp.cur").forEach(x=>x!==s&&x.classList.remove("cur"));if(s.classList.contains("rp")){s.classList.add("cur");R.i=+s.dataset.i;amb(R.i)}else amb(0);paintLk()}),{root:rs,threshold:.6});rs.querySelectorAll("section").forEach(s=>R.io.observe(s));
+  R.secs.forEach((_,i)=>paintTx(i));if(R.nx)rs.insertAdjacentHTML("beforeend",nextHtml(R.nx));
+  R.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.target.classList.contains("rn")){if(e.intersectionRatio>=.6){d.querySelectorAll(".rp.cur").forEach(x=>x.classList.remove("cur"));paintLk();armNext()}else disarm();return}if(!e.isIntersecting)return;const s=e.target;d.querySelectorAll(".rp.cur").forEach(x=>x!==s&&x.classList.remove("cur"));if(s.classList.contains("rp")){s.classList.add("cur");R.i=+s.dataset.i;amb(R.i)}else amb(0);paintLk()}),{root:rs,threshold:.6});rs.querySelectorAll("section").forEach(s=>R.io.observe(s));
   if(keep&&inside){R.i=Math.max(0,R.secs.findIndex(s=>s.u===keep.u&&s.o+s.t.length>keep.o));rs.querySelector('.rp[data-i="'+R.i+'"]').scrollIntoView({behavior:"instant"})}};
  build();
  let W=rs.clientWidth,H=rs.clientHeight,rt=0;
@@ -562,13 +570,16 @@ function openReader(b,hs,U){
  // la police peut finir de charger après l'ouverture : on repagine
  if(document.fonts&&!document.fonts.check('500 1em "'+RF+'"'))document.fonts.load('500 1em "'+RF+'"').then(()=>{if(R&&R.d===d)build()}).catch(()=>{});
  d.querySelector(".rx").onclick=closeReader;
+ const mh=d.querySelector(".rmh.m");if(mh)mh.onclick=()=>trSheet(b,h=>swapHouse(h));
+ rs.addEventListener("click",e=>{if(e.target.closest(".rn"))goNext()});
+ if(R.nx){const nc=cover(R.nx.b);domCol(nc,()=>{});(new Image).src=nc;setTimeout(()=>R&&R.d===d&&getUnits(R.nx.b,R.nx.hs),1500)}
  const less=()=>{if(R&&(d.dataset.b==="m"||d.dataset.b==="r"))setMode("c")};rs.addEventListener("scroll",less,{passive:true});rs.addEventListener("click",less);
  // double toucher : j'aime la section (sans jamais retirer le j'aime), avec cœur et paillettes
  let tap=null;rs.addEventListener("click",e=>{if(d.dataset.b!=="c"||!e.target.closest(".rp.cur"))return tap=null;const p=tap;tap={t:Date.now(),x:e.clientX,y:e.clientY};if(!p||tap.t-p.t>320||Math.hypot(tap.x-p.x,tap.y-p.y)>40)return;tap=null;
   const h=d.querySelector(".rdbn .lk");if(!h.classList.contains("on"))h.click();else{h.classList.remove("pop");h.offsetWidth;h.classList.add("pop")}burst(d,e.clientX,e.clientY)});
  rs.addEventListener("click",e=>{const x=e.target.closest(".tx");if(!x||d.dataset.b!=="t"||getSel()||(R.ls&&Date.now()-R.lt<400))return;R.ls=null;R.lt=0;togglePick(x,e.clientX,e.clientY)});
  const act=e=>{const a=e.target.closest("button");if(!a)return;const t=a.dataset.a;if(t==="mo")return setMode("m");if(a.classList.contains("rdbx"))return setMode("c");if(t==="rg"){d.querySelector(".rdb").style.setProperty("--rh",d.querySelector(".rdbr").scrollHeight+"px");return setMode("r")}if(t==="rf")return toast("Références bibliques bientôt disponibles");if(t==="ln")return toast("Passages liés bientôt disponibles");if(t==="cp")setMode("c");const s=R.secs[R.i],on=!!d.querySelector(".rp.cur"),txt=()=>"« "+s.t+" »\n— "+b.t+" ("+code(b,hs)+"), §"+s.pn;
-  if((t==="lk"||t==="cp")&&!on)return toast("Faites défiler jusqu'à une section");
+  if(t==="lk"&&!on)return;if(t==="cp"&&!on)return toast("Faites défiler jusqu'à une section");
   if(t==="lk"){const m=ls.g("rd.lk",{}),l=(m[key]||[]).filter(k=>!inSec(s,k));if(l.length===(m[key]||[]).length)l.push(s.u+":"+s.o);l.length?m[key]=l:delete m[key];ls.s("rd.lk",m);paintLk();a.classList.remove("pop");a.offsetWidth;a.classList.add("pop")}
   else if(t==="cp")copyTxt(txt()).then(()=>toast("Section copiée"));
   else if(t==="sh"){const x=on?txt():b.t+" ("+code(b,hs)+")";if(navigator.share)navigator.share({title:b.t,text:x}).catch(()=>{});else copyTxt(x).then(()=>toast("Copié pour partager"))}
@@ -683,8 +694,33 @@ function amb(i){if(!R)return;if(!R.pi){let c=-1,l=null;R.pi=R.secs.map(x=>(x.pn!
  if(e._h==null){e._h=h;e.style.transition="none";e.style.setProperty("--hu",h);e.offsetWidth;e.style.transition=""}
  else{e._h+=((h-e._h)%360+540)%360-180;e.style.setProperty("--hu",e._h)}
  e.style.translate=`${Math.round(Math.sin(i*1.7+k*2.3)*14)}vmax ${Math.round(Math.cos(i*1.3+k*1.9)*14)}vmax`})}
-function closeReader(){if(!R)return;auStop();const r=R;clearSel();document.removeEventListener("selectionchange",r.sc);r.vv&&visualViewport.removeEventListener("resize",r.vv);r.io&&r.io.disconnect();removeEventListener("resize",r.rz);
- q("rI")&&q("rI").blur();r.d.classList.remove("on");R=null;setTimeout(()=>r.d.remove(),640)}
+function closeReader(o){if(!R)return;disarm();auStop();const r=R;clearSel();document.removeEventListener("selectionchange",r.sc);r.vv&&visualViewport.removeEventListener("resize",r.vv);r.io&&r.io.disconnect();removeEventListener("resize",r.rz);
+ q("rI")&&q("rI").blur();if(o&&(o.sw||o.fade)){const x=r.d.querySelector("#rI");x&&x.removeAttribute("id");R=null;setTimeout(()=>r.d.remove(),o.sw?1100:520);return}r.d.classList.remove("on");R=null;setTimeout(()=>r.d.remove(),640)}
+// ---------- Défilement sans fin : bande suivante (LE PROTOCOLE) ----------
+// PROVISOIRE : proximité (même lieu, années voisines, même type) + tirage pondéré. À remplacer par l'algorithme de diffusion de la Radio.
+function protocole(b,hist){
+ let P=BANDES.filter(x=>x.id!==b.id&&!hist.includes(x.id));if(!P.length)P=BANDES.filter(x=>x.id!==b.id);if(!P.length)return null;
+ const y=+b.d.slice(0,4),sc=x=>.4+(x.lieu===b.lieu?3:0)+Math.max(0,3-Math.abs(+x.d.slice(0,4)-y)/3)+(x.p===b.p?1:0)+(x.a===b.a?.5:0);
+ let t=P.reduce((a,x)=>a+sc(x),0)*Math.random(),n=P[P.length-1];for(const x of P){t-=sc(x);if(t<=0){n=x;break}}
+ return{b:n,hs:trOf(n)}}
+function nextHtml(n){const b=n.b,hs=n.hs;
+ return `<section class="r0 rn"><small class="rnt">À SUIVRE</small><div class="rc" style="background-image:url(${esc(cover(b))})"></div><h1>${esc(b.t)}</h1><div class="rm"><i class="th logo" style="${logoCss(hs)}"></i><span>${HOUSES[hs].n} · ${code(b,hs)}<small>${dfr(b.d)}</small></span></div><p class="rl">${esc(b.lf||b.lieu)}</p><div class="rk">${b.a?`<span>${dur(b.du)}</span>`:""}<span class="rgo"><svg viewBox="0 0 20 20"><circle class="bg" cx="10" cy="10" r="8"/><circle class="fg" cx="10" cy="10" r="8"/></svg>Bande suivante</span></div><p class="rh">${RS("dn")}Touchez pour continuer</p></section>`}
+function armNext(){if(!R||!R.nx||R.go||R.at)return;const rn=R.d.querySelector(".rn");if(!rn)return;
+ const m=/hsl\((\d+)/.exec(DC[cover(R.nx.b)]||"");if(m){R.h0=R.h;R.h=+m[1];amb(R.i);rn.style.setProperty("--rg",`hsl(${m[1]} 70% 45% / .55)`)}
+ rn.classList.add("arm");R.at=setTimeout(goNext,2250)}
+function disarm(){if(!R||!R.at)return;clearTimeout(R.at);R.at=0;if(R.h0!=null){R.h=R.h0;R.h0=null;amb(R.i)}const rn=R.d.querySelector(".rn");rn&&rn.classList.remove("arm")}
+function goNext(){const r=R;if(!r||!r.nx||r.go)return;disarm();r.go=1;const n=r.nx,el=r.d.querySelector(".rn .rc");if(!el){r.go=0;return}const bb=el.getBoundingClientRect(),p={x:bb.left+bb.width/2,y:bb.top+bb.height/2};
+ getUnits(n.b,n.hs).then(u=>{if(R!==r)return;if(!u){r.go=0;return toast("Texte indisponible")}
+  if(!RM.matches&&r.d.animate)r.d.animate([{transform:"none",filter:"none"},{transform:"scale(.93)",filter:"blur(10px) brightness(.45)"}],{duration:1000,easing:"cubic-bezier(.7,0,.2,1)",fill:"forwards"});
+  const hist=r.hist;closeReader({sw:1});openReader(n.b,n.hs,u,{sw:p,hist})})}
+// transition « iris » : la bande suivante s'ouvre en cercle depuis sa pochette, un anneau lumineux suit le bord
+function irisIn(d,p){d.classList.add("on");if(RM.matches||!d.animate)return;
+ const W=innerWidth,H=innerHeight,Rr=Math.hypot(Math.max(p.x,W-p.x),Math.max(p.y,H-p.y)),T=1000,E="cubic-bezier(.7,0,.2,1)";
+ d.animate([{clipPath:`circle(0px at ${p.x}px ${p.y}px)`},{clipPath:`circle(${Rr}px at ${p.x}px ${p.y}px)`}],{duration:T,easing:E});
+ const g=document.createElement("div");g.className="iris";g.style.cssText=`left:${p.x-Rr}px;top:${p.y-Rr}px;width:${2*Rr}px;height:${2*Rr}px;--h:${R?R.h:340}`;document.body.append(g);
+ g.animate([{transform:"scale(0)",opacity:1},{transform:"scale(1)",opacity:.15}],{duration:T,easing:E}).onfinish=()=>g.remove()}
+// changer de transcription (SHP / VGR) depuis l'intro : le lecteur est rouvert sur l'autre maison
+function swapHouse(h){const r=R;if(!r||h===r.hs)return;getUnits(r.b,h).then(u=>{if(R!==r)return;if(!u)return toast("Texte indisponible");const hist=r.hist.slice(0,-1);closeReader({fade:1});openReader(r.b,h,u,{fade:1,hist})})}
 const acc=()=>ACC.find(a=>a.id===CUR);
 
 // ---------- Compte (structure commune LifeCasts) ----------

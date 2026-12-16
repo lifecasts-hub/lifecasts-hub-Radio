@@ -253,7 +253,8 @@ select.ab{appearance:auto}
 .rdA>div{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
 .rdCv{background:center/cover;-webkit-mask:linear-gradient(transparent,#000 18%,#000 70%,transparent);mask:linear-gradient(transparent,#000 18%,#000 70%,transparent)}
 .rdI{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:calc(env(safe-area-inset-top) + 56px) 28px 20px;overflow-y:auto}
-.rdI h2{font-size:26px;margin:0}.rdI p{margin:0;opacity:.8;font-size:16px;line-height:1.45}.rdI button{margin-top:6px;padding:11px 18px;border-radius:22px;background:var(--pale);color:var(--deep);font-weight:600}
+.rdI h2{font-size:26px;margin:0}.rdI p{margin:0;opacity:.8;font-size:16px;line-height:1.45}#vRadio.live :is(#rdM,#rdF,#rdV){display:none}#vRadio.live .rdP{justify-content:center}#vRadio.live #rdPl{flex:0 1 240px}
+.rdI button{margin-top:6px;padding:11px 18px;border-radius:22px;background:var(--pale);color:var(--deep);font-weight:600}
 .rdDots{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:9px 12px;border-radius:20px;background:rgba(0,0,0,.28)}
 .rdDots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.rdDots i.on{background:#fff}
 .rdC{width:100%;max-width:520px;margin:0 auto;padding:0 28px calc(env(safe-area-inset-bottom) + 88px);text-align:center}
@@ -740,7 +741,7 @@ function rdPaint(){if(!q("rdR"))return;const p=RD.t/RD.du*100;q("rdR").value=p*1
  q("rdZ").innerHTML=RD.z?RD.z+" min":SV('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>')}
 function rdSeek(d){RD.t=Math.min(RD.du,Math.max(0,RD.t+d));rdPaint()}
 function drawRadio(){if(!RD)rdLoad(BANDES[0]);const b=RD.b,v=q("vRadio"),c=cover(b),m=/hsl\((\d+)/.exec(DC[c]||"");v.style.setProperty("--h",m?m[1]:28);
- v.innerHTML=`<div class="rdA" id="rdPg"><div class="rdCv" style="background-image:url(${esc(c)})"></div><div class="rdI"><h2>${esc(b.t)}</h2><p>${code(b,RD.hs)} · ${dfr(b.d)}<br>${esc(b.lf||b.lieu)}</p><p>${esc(b.sm)}</p><button id="rdRd">Lire la transcription</button></div></div><div class="rdDots" aria-hidden="true"><i class="on"></i><i></i></div>
+ v.innerHTML=`<div class="rdA" id="rdPg"><div class="rdCv" style="background-image:url(${esc(c)})"></div><div class="rdI"><h2>${esc(b.t)}</h2><p>${code(b,RD.hs)} · ${dfr(b.d)}<br>${esc(b.lf||b.lieu)}</p><p>${esc(b.sm)}</p><button id="rdFr">${RD.free?"Revenir à la radio":"Écouter en mode lecture"}</button><button id="rdRd">Lire la transcription</button></div></div><div class="rdDots" aria-hidden="true"><i class="on"></i><i></i></div>
 <div class="rdC"><button class="rdT" id="rdT"><small>William Marrion Branham · ${code(b,RD.hs)}</small><b>${esc(b.t)}</b></button>
 <input id="rdR" type="range" min="0" max="1000" aria-label="Position"><div class="rdTm"><span id="rdA"></span><span id="rdB"></span></div>
 <div class="rdO"><button id="rdV" aria-label="Vitesse"></button><button id="rdZ" aria-label="Minuterie de veille"></button></div>
@@ -748,6 +749,8 @@ function drawRadio(){if(!RD)rdLoad(BANDES[0]);const b=RD.b,v=q("vRadio"),c=cover
 <button id="rdQ"><i></i>Votre file</button></div>
 <div id="rdS" hidden><button class="x">Fermer</button>${RD.q.map((x,i)=>`<button class="q" data-i="${i}"><i style="background-image:url(${esc(cover(x))})"></i><span>${esc(x.t)}<small>${code(x,trOf(x))} · ${esc(x.lieu)}</small></span></button>`).join("")}</div>`;
  q("rdT").onclick=q("rdRd").onclick=()=>openBande(b);
+ v.classList.toggle("live",!RD.free);q("rdR").disabled=!RD.free;
+ q("rdFr").onclick=()=>{RD.free=!RD.free;if(RD.free)RD.on=true;else RD.v=1;drawRadio()};
  q("rdPg").onscroll=e=>{const n=Math.round(e.target.scrollLeft/e.target.clientWidth);v.querySelectorAll(".rdDots i").forEach((d,i)=>d.classList.toggle("on",i===n))};
  document.querySelector("meta[name=theme-color]").content=`hsl(${m?m[1]:28},48%,27%)`;q("rdPl").onclick=()=>{RD.on=!RD.on;rdPaint()};q("rdM").onclick=()=>rdSeek(-15);q("rdF").onclick=()=>rdSeek(60);
  q("rdR").oninput=e=>{RD.t=e.target.value/1000*RD.du;rdPaint()};

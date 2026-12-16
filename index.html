@@ -243,6 +243,27 @@ select.ab{appearance:auto}
 .rac button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:18px;background:rgba(255,255,255,.1);font-size:12px;font-weight:600}.rac button svg{width:20px;height:20px}.rac button:active{background:rgba(255,255,255,.2)}
 .rac button.fin{background:#fff;color:#000}
 @media (prefers-reduced-motion:reduce){.amb i,.rh{animation:none}}
+/* ---- Radio (structure) : pochette fondue dans sa teinte, commandes, file ---- */
+#vRadio{position:fixed;inset:0;display:flex;flex-direction:column;background:hsl(var(--h,28) 48% 27%);color:#fff;overflow:hidden;--pale:hsl(var(--h,28) 85% 85%);--deep:hsl(var(--h,28) 60% 28%)}
+#vRadio[hidden]{display:none}
+#sr[hidden]{display:none}
+.tbw.onR{--glass:rgba(255,255,255,.10);--ink:#fff;--acc:#fff}
+.rdA{flex:1;min-height:0;background:center/cover;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.rdDots{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:9px 12px;border-radius:20px;background:rgba(0,0,0,.28)}
+.rdDots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.rdDots i:first-child{background:#fff}
+.rdC{width:100%;max-width:520px;margin:0 auto;padding:0 28px calc(env(safe-area-inset-bottom) + 88px);text-align:center}
+.rdT{display:block;width:100%;text-align:left;color:inherit}.rdT small{display:block;opacity:.7;font-size:15px}.rdT b{display:block;font-size:19px;white-space:nowrap;overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
+#rdR{-webkit-appearance:none;appearance:none;width:100%;height:7px;border-radius:4px;margin:18px 0 6px;background:linear-gradient(90deg,#fff var(--p,0%),rgba(255,255,255,.2) var(--p,0%))}
+#rdR::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:22px;opacity:0}
+.rdTm{display:flex;justify-content:space-between;font-size:13px;opacity:.7;font-variant-numeric:tabular-nums}
+.rdO{display:flex;justify-content:center;gap:4px;margin:14px 0}.rdO button{min-width:54px;height:36px;border-radius:10px;background:rgba(255,255,255,.12);color:var(--pale);display:grid;place-items:center;font-size:14px;font-weight:600;padding:0 10px}.rdO svg{width:18px;height:18px}
+.rdP{display:flex;align-items:center;gap:10px}.rdP button{height:74px;border-radius:37px;display:grid;place-items:center}
+.rdP .k{width:74px;flex:none;background:rgba(255,255,255,.12);color:#fff;font-size:21px;font-weight:700}
+.rdP #rdPl{flex:1;background:var(--pale);color:var(--deep)}#rdPl svg{width:30px;height:30px;fill:currentColor}
+#rdQ{margin:16px auto 0;display:block;color:var(--pale);font-size:14px;padding:4px 20px}#rdQ i{display:block;width:56px;height:4px;border-radius:2px;background:currentColor;margin:0 auto 9px}
+#rdS{position:absolute;inset:auto 0 0;max-height:70%;overflow:auto;padding:10px 18px calc(env(safe-area-inset-bottom) + 96px);border-radius:26px 26px 0 0;background:hsl(var(--h,28) 45% 17%);box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+#rdS[hidden]{display:none}#rdS .x{display:block;width:100%;text-align:center;padding:4px 0 10px;color:var(--pale)}
+#rdS .q{display:flex;gap:12px;align-items:center;width:100%;text-align:left;color:#fff;padding:8px 0}#rdS .q i{width:48px;height:48px;border-radius:10px;background:center/cover;flex:none}#rdS .q small{display:block;opacity:.65;font-style:normal}
 </style>
 <style id="rd-light">/* Pastille de numéro de paragraphe */
 .rp{padding-left:28px!important;padding-right:20px!important;padding-bottom:calc(env(safe-area-inset-bottom) + min(220px,20vh))!important}.pw{display:flow-root;width:100%}
@@ -280,7 +301,7 @@ function lcSub(node,desc,host,cls,onClose){host=host||node.parentNode;var mark=d
 </head>
 <body>
 <main id="pg">
-<section id="vRadio" class="vw"></section>
+<section id="vRadio" class="vw" hidden></section>
 <section id="vLib" class="vw" hidden></section>
 <section id="vAcc" class="vw" hidden><h1>Compte</h1><div id="acct"></div><div id="set"></div></section>
 </main>
@@ -336,6 +357,8 @@ function render(){
  q("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));
  ["radio","lib","acc"].forEach(t=>{const v=q(t==="acc"?"vAcc":t==="lib"?"vLib":"vRadio");v.hidden=t!==tab});
  q("srI").placeholder=PH[tab];q("srI").value="";
+ q("sr").hidden=tab==="radio";bar.classList.toggle("onR",tab==="radio");
+ if(tab==="radio")drawRadio();
  if(tab==="lib")drawLib();
  if(tab==="acc"){drawAcct();drawSet()}}
 // ---------- Librairie : une carte = une bande, avec la vraie couverture ----------
@@ -700,6 +723,34 @@ function closeReader(o){if(!R)return;disarm();auStop();const r=R;clearSel();docu
  q("rI")&&q("rI").blur();if(o&&(o.sw||o.fade)){const x=r.d.querySelector("#rI");x&&x.removeAttribute("id");R=null;setTimeout(()=>r.d.remove(),o.sw?1100:520);return}r.d.classList.remove("on");R=null;setTimeout(()=>r.d.remove(),640)}
 // ---------- Défilement sans fin : bande suivante (LE PROTOCOLE) ----------
 // PROVISOIRE : proximité (même lieu, années voisines, même type) + tirage pondéré. À remplacer par l'algorithme de diffusion de la Radio.
+// ---------- Radio : STRUCTURE (lecture simulée ; audio et vrai Protocole à brancher) ----------
+let RD=null;
+const RDI={play:'<path d="M7 4.5v15l13-7.500z"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'};
+const rdIc=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${RDI[n]}</svg>`;
+function rdLoad(b){const hs=trOf(b),h=[...(RD?RD.hist:[]),b.id];RD={b,hs,hist:h,t:0,du:(b.du||45)*60,on:RD?RD.on:false,v:RD?RD.v:1,z:RD?RD.z:0,left:RD?RD.left:0,q:[]};
+ let x=b,seen=[...h];for(let i=0;i<4;i++){const n=protocole(x,seen);if(!n||n.b.id===b.id||RD.q.includes(n.b))break;RD.q.push(n.b);seen.push(n.b.id);x=n.b}}
+const rdFmt=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=s/60%60|0;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s%60).padStart(2,"0")};
+function rdPaint(){if(!q("rdR"))return;const p=RD.t/RD.du*100;q("rdR").value=p*10;q("rdR").style.setProperty("--p",p+"%");q("rdA").textContent=rdFmt(RD.t);q("rdB").textContent="-"+rdFmt(RD.du-RD.t);
+ q("rdPl").innerHTML=rdIc(RD.on?"pause":"play");q("rdPl").setAttribute("aria-label",RD.on?"Pause":"Lecture");q("rdV").textContent=RD.v+"x";
+ q("rdZ").innerHTML=RD.z?RD.z+" min":SV('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>')}
+function rdSeek(d){RD.t=Math.min(RD.du,Math.max(0,RD.t+d));rdPaint()}
+function drawRadio(){if(!RD)rdLoad(BANDES[0]);const b=RD.b,v=q("vRadio"),c="cover-radio.svg",m=/hsl\((\d+)/.exec(DC[c]||"");v.style.setProperty("--h",m?m[1]:28);
+ v.innerHTML=`<div class="rdA" style="background-image:url(${esc(c)})"></div><div class="rdDots" aria-hidden="true"><i></i><i></i></div>
+<div class="rdC"><button class="rdT" id="rdT"><small>William Marrion Branham · ${code(b,RD.hs)}</small><b>${esc(b.t)}</b></button>
+<input id="rdR" type="range" min="0" max="1000" aria-label="Position"><div class="rdTm"><span id="rdA"></span><span id="rdB"></span></div>
+<div class="rdO"><button id="rdV" aria-label="Vitesse"></button><button id="rdZ" aria-label="Minuterie de veille"></button></div>
+<div class="rdP"><button class="k" id="rdM" aria-label="Reculer de 15 secondes">15</button><button id="rdPl"></button><button class="k" id="rdF" aria-label="Avancer de 60 secondes">60</button></div>
+<button id="rdQ"><i></i>Votre file</button></div>
+<div id="rdS" hidden><button class="x">Fermer</button>${RD.q.map((x,i)=>`<button class="q" data-i="${i}"><i style="background-image:url(${esc(cover(x))})"></i><span>${esc(x.t)}<small>${code(x,trOf(x))} · ${esc(x.lieu)}</small></span></button>`).join("")}</div>`;
+ q("rdT").onclick=()=>openBande(b);q("rdPl").onclick=()=>{RD.on=!RD.on;rdPaint()};q("rdM").onclick=()=>rdSeek(-15);q("rdF").onclick=()=>rdSeek(60);
+ q("rdR").oninput=e=>{RD.t=e.target.value/1000*RD.du;rdPaint()};
+ q("rdV").onclick=()=>{const L=[1,1.25,1.5,2,.75];RD.v=L[(L.indexOf(RD.v)+1)%L.length];rdPaint()};
+ q("rdZ").onclick=()=>{const L=[0,15,30,60];RD.z=L[(L.indexOf(RD.z)+1)%L.length];RD.left=RD.z*60;rdPaint()};
+ q("rdQ").onclick=()=>q("rdS").hidden=false;
+ q("rdS").onclick=e=>{const k=e.target.closest("button");if(!k)return;if(k.dataset.i!=null){rdLoad(RD.q[k.dataset.i]);drawRadio()}else q("rdS").hidden=true};
+ rdPaint()}
+setInterval(()=>{if(!RD||!RD.on)return;RD.t+=RD.v;if(RD.z&&--RD.left<=0){RD.on=false;RD.z=0}
+ if(RD.t>=RD.du){if(RD.q[0]){rdLoad(RD.q[0]);if(tab==="radio")drawRadio()}else{RD.t=RD.du;RD.on=false}}rdPaint()},1000);
 function protocole(b,hist){
  let P=BANDES.filter(x=>x.id!==b.id&&!hist.includes(x.id));if(!P.length)P=BANDES.filter(x=>x.id!==b.id);if(!P.length)return null;
  const y=+b.d.slice(0,4),sc=x=>.4+(x.lieu===b.lieu?3:0)+Math.max(0,3-Math.abs(+x.d.slice(0,4)-y)/3)+(x.p===b.p?1:0)+(x.a===b.a?.5:0);

@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.30";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.31";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -112,10 +112,10 @@ select.ab{appearance:auto}
 .bc .im{position:relative;display:flex;align-items:flex-end;min-height:360px;padding:20px 20px 18px;cursor:pointer;background:#222 center 30%/cover no-repeat}
 /* brume : flou progressif + voile chaud sous le texte (façon Apple TV) */
 .bc .im:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70%;pointer-events:none;background:linear-gradient(to bottom,rgba(18,11,4,0),rgba(18,11,4,.5) 42%,rgba(14,9,4,.94));-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 58%);mask-image:linear-gradient(to bottom,transparent,#000 58%)}
-.bc .tx{position:relative;z-index:1;min-width:0;width:100%}
+.bc .tx{position:relative;z-index:1;min-width:0;width:100%;opacity:1;transform:none}
 .bc .tx small{display:block;font-size:12.5px;font-weight:600;letter-spacing:.07em;color:rgba(255,255,255,.72);margin-bottom:6px}
 .bc .tx b{display:block;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin-bottom:6px;overflow-wrap:anywhere}
-.bc .tx span{display:block;font-size:15px;line-height:1.35;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc .tx span{display:block;font-size:15px;line-height:1.35;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bc .st{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#2a2520}
 .th{position:relative;display:block;width:48px;height:48px;border-radius:17px;flex:none;background:#333 center/cover no-repeat;border:0;padding:0}
 .th.logo{background-color:#fff;background-size:84%}

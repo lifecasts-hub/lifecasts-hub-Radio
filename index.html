@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.23";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.24";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -248,9 +249,13 @@ select.ab{appearance:auto}
 #vRadio[hidden]{display:none}
 #sr[hidden]{display:none}
 .tbw.onR{--glass:rgba(255,255,255,.10);--ink:#fff;--acc:#fff}
-.rdA{flex:1;min-height:0;background:center/cover;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.rdA{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rdA::-webkit-scrollbar{display:none}
+.rdA>div{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.rdCv{background:center/cover;-webkit-mask:linear-gradient(transparent,#000 18%,#000 70%,transparent);mask:linear-gradient(transparent,#000 18%,#000 70%,transparent)}
+.rdI{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:calc(env(safe-area-inset-top) + 56px) 28px 20px;overflow-y:auto}
+.rdI h2{font-size:26px;margin:0}.rdI p{margin:0;opacity:.8;font-size:16px;line-height:1.45}.rdI button{margin-top:6px;padding:11px 18px;border-radius:22px;background:var(--pale);color:var(--deep);font-weight:600}
 .rdDots{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:9px 12px;border-radius:20px;background:rgba(0,0,0,.28)}
-.rdDots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.rdDots i:first-child{background:#fff}
+.rdDots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.rdDots i.on{background:#fff}
 .rdC{width:100%;max-width:520px;margin:0 auto;padding:0 28px calc(env(safe-area-inset-bottom) + 88px);text-align:center}
 .rdT{display:block;width:100%;text-align:left;color:inherit}.rdT small{display:block;opacity:.7;font-size:15px}.rdT b{display:block;font-size:19px;white-space:nowrap;overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
 #rdR{-webkit-appearance:none;appearance:none;width:100%;height:7px;border-radius:4px;margin:18px 0 6px;background:linear-gradient(90deg,#fff var(--p,0%),rgba(255,255,255,.2) var(--p,0%))}
@@ -358,7 +363,7 @@ function render(){
  ["radio","lib","acc"].forEach(t=>{const v=q(t==="acc"?"vAcc":t==="lib"?"vLib":"vRadio");v.hidden=t!==tab});
  q("srI").placeholder=PH[tab];q("srI").value="";
  q("sr").hidden=tab==="radio";bar.classList.toggle("onR",tab==="radio");
- if(tab==="radio")drawRadio();
+ if(tab==="radio")drawRadio();else theme();
  if(tab==="lib")drawLib();
  if(tab==="acc"){drawAcct();drawSet()}}
 // ---------- Librairie : une carte = une bande, avec la vraie couverture ----------
@@ -735,14 +740,16 @@ function rdPaint(){if(!q("rdR"))return;const p=RD.t/RD.du*100;q("rdR").value=p*1
  q("rdZ").innerHTML=RD.z?RD.z+" min":SV('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>')}
 function rdSeek(d){RD.t=Math.min(RD.du,Math.max(0,RD.t+d));rdPaint()}
 function drawRadio(){if(!RD)rdLoad(BANDES[0]);const b=RD.b,v=q("vRadio"),c=cover(b),m=/hsl\((\d+)/.exec(DC[c]||"");v.style.setProperty("--h",m?m[1]:28);
- v.innerHTML=`<div class="rdA" style="background-image:url(${esc(c)})"></div><div class="rdDots" aria-hidden="true"><i></i><i></i></div>
+ v.innerHTML=`<div class="rdA" id="rdPg"><div class="rdCv" style="background-image:url(${esc(c)})"></div><div class="rdI"><h2>${esc(b.t)}</h2><p>${code(b,RD.hs)} · ${dfr(b.d)}<br>${esc(b.lf||b.lieu)}</p><p>${esc(b.sm)}</p><button id="rdRd">Lire la transcription</button></div></div><div class="rdDots" aria-hidden="true"><i class="on"></i><i></i></div>
 <div class="rdC"><button class="rdT" id="rdT"><small>William Marrion Branham · ${code(b,RD.hs)}</small><b>${esc(b.t)}</b></button>
 <input id="rdR" type="range" min="0" max="1000" aria-label="Position"><div class="rdTm"><span id="rdA"></span><span id="rdB"></span></div>
 <div class="rdO"><button id="rdV" aria-label="Vitesse"></button><button id="rdZ" aria-label="Minuterie de veille"></button></div>
 <div class="rdP"><button class="k" id="rdM" aria-label="Reculer de 15 secondes">15</button><button id="rdPl"></button><button class="k" id="rdF" aria-label="Avancer de 60 secondes">60</button></div>
 <button id="rdQ"><i></i>Votre file</button></div>
 <div id="rdS" hidden><button class="x">Fermer</button>${RD.q.map((x,i)=>`<button class="q" data-i="${i}"><i style="background-image:url(${esc(cover(x))})"></i><span>${esc(x.t)}<small>${code(x,trOf(x))} · ${esc(x.lieu)}</small></span></button>`).join("")}</div>`;
- q("rdT").onclick=()=>openBande(b);q("rdPl").onclick=()=>{RD.on=!RD.on;rdPaint()};q("rdM").onclick=()=>rdSeek(-15);q("rdF").onclick=()=>rdSeek(60);
+ q("rdT").onclick=q("rdRd").onclick=()=>openBande(b);
+ q("rdPg").onscroll=e=>{const n=Math.round(e.target.scrollLeft/e.target.clientWidth);v.querySelectorAll(".rdDots i").forEach((d,i)=>d.classList.toggle("on",i===n))};
+ document.querySelector("meta[name=theme-color]").content=`hsl(${m?m[1]:28},48%,27%)`;q("rdPl").onclick=()=>{RD.on=!RD.on;rdPaint()};q("rdM").onclick=()=>rdSeek(-15);q("rdF").onclick=()=>rdSeek(60);
  q("rdR").oninput=e=>{RD.t=e.target.value/1000*RD.du;rdPaint()};
  q("rdV").onclick=()=>{const L=[1,1.25,1.5,2,.75];RD.v=L[(L.indexOf(RD.v)+1)%L.length];rdPaint()};
  q("rdZ").onclick=()=>{const L=[0,15,30,60];RD.z=L[(L.indexOf(RD.z)+1)%L.length];RD.left=RD.z*60;rdPaint()};

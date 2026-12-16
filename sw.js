@@ -1,6 +1,6 @@
 // Casts : fonctionnement hors connexion de la version web / installée (PWA)
 const C="casts-v1";
-const SHELL=["./","cover-radio.svg","manifest.webmanifest","icon-192.png","icon-512.png","icon-light-192.png","icon-light-512.png","logo-vgr.png","logo-shp.png","cover-paradox.jpg","cover-paradox-shp.jpg","cover-paradox-thumb.jpg"];
+const SHELL=["./","manifest.webmanifest","icon-192.png","icon-512.png","icon-light-192.png","icon-light-512.png","logo-vgr.png","logo-shp.png","cover-paradox.jpg","cover-paradox-shp.jpg","cover-paradox-thumb.jpg"];
 const EXT=/^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|images\.unsplash\.com|www\.gstatic\.com\/firebasejs)/;
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("casts-")&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));

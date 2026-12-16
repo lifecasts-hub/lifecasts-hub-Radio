@@ -734,7 +734,7 @@ function rdPaint(){if(!q("rdR"))return;const p=RD.t/RD.du*100;q("rdR").value=p*1
  q("rdPl").innerHTML=rdIc(RD.on?"pause":"play");q("rdPl").setAttribute("aria-label",RD.on?"Pause":"Lecture");q("rdV").textContent=RD.v+"x";
  q("rdZ").innerHTML=RD.z?RD.z+" min":SV('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>')}
 function rdSeek(d){RD.t=Math.min(RD.du,Math.max(0,RD.t+d));rdPaint()}
-function drawRadio(){if(!RD)rdLoad(BANDES[0]);const b=RD.b,v=q("vRadio"),c="cover-radio.svg",m=/hsl\((\d+)/.exec(DC[c]||"");v.style.setProperty("--h",m?m[1]:28);
+function drawRadio(){if(!RD)rdLoad(BANDES[0]);const b=RD.b,v=q("vRadio"),c=cover(b),m=/hsl\((\d+)/.exec(DC[c]||"");v.style.setProperty("--h",m?m[1]:28);
  v.innerHTML=`<div class="rdA" style="background-image:url(${esc(c)})"></div><div class="rdDots" aria-hidden="true"><i></i><i></i></div>
 <div class="rdC"><button class="rdT" id="rdT"><small>William Marrion Branham · ${code(b,RD.hs)}</small><b>${esc(b.t)}</b></button>
 <input id="rdR" type="range" min="0" max="1000" aria-label="Position"><div class="rdTm"><span id="rdA"></span><span id="rdB"></span></div>

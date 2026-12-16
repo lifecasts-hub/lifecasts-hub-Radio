@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.32";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.33";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -111,15 +111,15 @@ select.ab{appearance:auto}
 #vLib .bc{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:#161412;border:.5px solid var(--line);color:#fff;margin-bottom:24px;box-shadow:var(--sh)}
 .bc .im{position:relative;display:flex;align-items:flex-end;min-height:360px;padding:20px 20px 18px;cursor:pointer;background:#222 center 30%/cover no-repeat}
 /* brume : flou progressif + voile chaud sous le texte (façon Apple TV) */
-.bc .im:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70%;pointer-events:none;background:linear-gradient(to bottom,rgba(18,11,4,0),rgba(18,11,4,.5) 42%,rgba(14,9,4,.94));-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 58%);mask-image:linear-gradient(to bottom,transparent,#000 58%)}
+.bc .im:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70%;pointer-events:none;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--rc,#120b04) 55%,transparent) 42%,var(--rc,#0e0904));-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 58%);mask-image:linear-gradient(to bottom,transparent,#000 58%)}
 .bc .tx{position:relative;z-index:1;min-width:0;width:100%;opacity:1;transform:none}
 .bc .tx small{display:block;font-size:12.5px;font-weight:600;letter-spacing:.07em;color:rgba(255,255,255,.92);margin-bottom:6px}
 .bc .tx b{display:block;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin-bottom:6px;overflow-wrap:anywhere}
 .bc .tx span{display:block;font-size:15px;line-height:1.35;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bc .st{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#2a2520}
+.bc .st{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--rc,#2a2520);transition:background-color .5s}
 .th{position:relative;display:block;width:48px;height:48px;border-radius:17px;flex:none;background:#333 center/cover no-repeat;border:0;padding:0}
 .th.logo{background-color:#fff;background-size:84%}
-.th.m:after{content:"";position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:#4a433b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 0 0 2px #2a2520}
+.th.m:after{content:"";position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:#4a433b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 0 0 2px var(--rc,#2a2520)}
 .bc .st div{flex:1;min-width:0}.bc .st b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bc .st em.lo{font-size:12px;color:rgba(255,255,255,.45)}.bc .st em{display:block;font-style:normal;font-size:13px;color:rgba(255,255,255,.6);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bc .pl{width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;flex:none}.bc .pl svg{width:19px;height:19px}
 /* ---- vue en lignes : couleur dominante de l'image (façon Spotify) ---- */
@@ -159,7 +159,8 @@ select.ab{appearance:auto}
 .shp .tr s{text-decoration:none;font-size:12px;color:var(--acc);font-weight:600}
 .shp .tr .chv{width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 /* ---- Lecteur : défilement vertical façon Reels, texte en très grand ---- */
-.rd{position:fixed;inset:0;z-index:900;background:#050507;color:#fff;overflow:hidden;--e:cubic-bezier(.32,.72,0,1);border-radius:34px 34px 0 0;transform:translateY(100%);transition:transform .62s var(--e),border-radius .62s var(--e)}
+@property --bh{syntax:"<number>";inherits:false;initial-value:345}@property --bl{syntax:"<percentage>";inherits:false;initial-value:17%}
+.rd{position:fixed;inset:0;z-index:900;background:hsl(var(--bh) 42% var(--bl));color:#fff;overflow:hidden;--e:cubic-bezier(.32,.72,0,1);border-radius:34px 34px 0 0;transform:translateY(100%);transition:transform .62s var(--e),border-radius .62s var(--e),--bh 1.8s ease,--bl 1.8s ease}
 .rd.on{transform:none;border-radius:0}
 .amb{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 @property --hu{syntax:"<number>";inherits:false;initial-value:340}
@@ -378,13 +379,13 @@ function render(){
 const HOUSES={vgr:{n:"VGR",logo:"logo-vgr.png?v=1",f:"c"},shp:{n:"SHP",logo:"logo-shp.png?v=1",f:"f"}};
 // DONNÉES DE DÉMONSTRATION (fictives) : d = date, p = M/A/E, du = minutes, sm = résumé d'une ligne, img = pochette LifeCasts, tr = [[maison, pochette de la transcription]]
 const BANDES=[
- {id:"paradox",t:"A Paradox",sm:"Quand la Parole semble se contredire, la foi y voit une seule vérité.",d:"1965-02-11",p:"E",du:118,lieu:"Jeffersonville, IN",a:1,img:"https://images.unsplash.com/photo-1782829566203-b30884338029?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1782829566203-b30884338029?fm=jpg&q=75&w=900&auto=format&fit=crop"],["shp","https://images.unsplash.com/photo-1782829566203-b30884338029?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]},
- {id:"seal7",t:"The Seventh Seal",sm:"Le silence du ciel et l'ouverture du dernier sceau.",d:"1963-03-24",p:"M",du:162,lieu:"Jeffersonville, IN",a:1,img:"https://images.unsplash.com/photo-1686012391110-66768cd0a0ac?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1686012391110-66768cd0a0ac?fm=jpg&q=75&w=900&auto=format&fit=crop"]]},
- {id:"mystery",t:"Christ Is the Mystery of God Revealed",sm:"Le mystère caché de Dieu dévoilé en la personne de Christ.",d:"1963-07-28",p:"E",du:134,lieu:"Jeffersonville, IN",a:1,img:"https://images.unsplash.com/photo-1641821078853-ababf7abd44e?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1641821078853-ababf7abd44e?fm=jpg&q=75&w=900&auto=format&fit=crop"],["shp","https://images.unsplash.com/photo-1641821078853-ababf7abd44e?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]},
- {id:"seed",t:"The Spoken Word Is the Original Seed",sm:"Pourquoi la Parole prononcée porte en elle toute la semence.",d:"1962-03-18",p:"M",du:97,lieu:"Phoenix, AZ",a:1,img:"https://images.unsplash.com/photo-1692199336368-9f4ed1971c43?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["shp","https://images.unsplash.com/photo-1692199336368-9f4ed1971c43?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]},
- {id:"shalom",t:"Shalom",sm:"Une salutation de paix et ce qu'elle annonce.",d:"1964-01-05",p:"A",du:76,lieu:"Los Angeles, CA",a:1,img:"https://images.unsplash.com/photo-1659720679650-a4b7a7577afb?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1659720679650-a4b7a7577afb?fm=jpg&q=75&w=900&auto=format&fit=crop"]]},
- {id:"hear",t:"Hear Ye Him",sm:"Écouter la voix de Dieu plutôt que celle des hommes.",d:"1960-08-14",p:"M",du:88,lieu:"Shreveport, LA",a:0,img:"https://images.unsplash.com/photo-1686012216030-aa93a1283560?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1686012216030-aa93a1283560?fm=jpg&q=75&w=900&auto=format&fit=crop"],["shp","https://images.unsplash.com/photo-1686012216030-aa93a1283560?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]},
- {id:"faith47",tx:"47-0412",t:"La foi est une ferme assurance",sm:"Or la foi est une ferme assurance des choses qu'on espère.",d:"1947-04-12",p:"",du:0,lieu:"Oakland, CA",lf:"Oakland Municipal Auditorium, Oakland, California, U.S.A.",a:0,img:"https://images.unsplash.com/photo-1686013097793-397fb2d6c612?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1686013097793-397fb2d6c612?fm=jpg&q=75&w=900&auto=format&fit=crop"],["shp","https://images.unsplash.com/photo-1686013097793-397fb2d6c612?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]}];
+ {id:"paradox",t:"A Paradox",sm:"Quand la Parole semble se contredire, la foi y voit une seule vérité.",d:"1965-02-11",p:"E",du:118,lieu:"Jeffersonville, IN",a:1,img:"https://images.unsplash.com/photo-1492011221367-f47e3ccd77a0?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1492011221367-f47e3ccd77a0?fm=jpg&q=75&w=900&auto=format&fit=crop"],["shp","https://images.unsplash.com/photo-1492011221367-f47e3ccd77a0?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]},
+ {id:"seal7",t:"The Seventh Seal",sm:"Le silence du ciel et l'ouverture du dernier sceau.",d:"1963-03-24",p:"M",du:162,lieu:"Jeffersonville, IN",a:1,img:"https://images.unsplash.com/photo-1519681393784-d120267933ba?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1519681393784-d120267933ba?fm=jpg&q=75&w=900&auto=format&fit=crop"]]},
+ {id:"mystery",t:"Christ Is the Mystery of God Revealed",sm:"Le mystère caché de Dieu dévoilé en la personne de Christ.",d:"1963-07-28",p:"E",du:134,lieu:"Jeffersonville, IN",a:1,img:"https://images.unsplash.com/photo-1783639034875-77d7311a9735?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1783639034875-77d7311a9735?fm=jpg&q=75&w=900&auto=format&fit=crop"],["shp","https://images.unsplash.com/photo-1783639034875-77d7311a9735?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]},
+ {id:"seed",t:"The Spoken Word Is the Original Seed",sm:"Pourquoi la Parole prononcée porte en elle toute la semence.",d:"1962-03-18",p:"M",du:97,lieu:"Phoenix, AZ",a:1,img:"https://images.unsplash.com/photo-1448375240586-882707db888b?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["shp","https://images.unsplash.com/photo-1448375240586-882707db888b?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]},
+ {id:"shalom",t:"Shalom",sm:"Une salutation de paix et ce qu'elle annonce.",d:"1964-01-05",p:"A",du:76,lieu:"Los Angeles, CA",a:1,img:"https://images.unsplash.com/photo-1757877942839-e3ed20a6c8c4?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1757877942839-e3ed20a6c8c4?fm=jpg&q=75&w=900&auto=format&fit=crop"]]},
+ {id:"hear",t:"Hear Ye Him",sm:"Écouter la voix de Dieu plutôt que celle des hommes.",d:"1960-08-14",p:"M",du:88,lieu:"Shreveport, LA",a:0,img:"https://images.unsplash.com/photo-1429552077091-836152271555?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1429552077091-836152271555?fm=jpg&q=75&w=900&auto=format&fit=crop"],["shp","https://images.unsplash.com/photo-1429552077091-836152271555?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]},
+ {id:"faith47",tx:"47-0412",t:"La foi est une ferme assurance",sm:"Or la foi est une ferme assurance des choses qu'on espère.",d:"1947-04-12",p:"",du:0,lieu:"Oakland, CA",lf:"Oakland Municipal Auditorium, Oakland, California, U.S.A.",a:0,img:"https://images.unsplash.com/photo-1566594249512-43d259d55d8d?fm=jpg&q=75&w=900&auto=format&fit=crop",tr:[["vgr","https://images.unsplash.com/photo-1566594249512-43d259d55d8d?fm=jpg&q=75&w=900&auto=format&fit=crop"],["shp","https://images.unsplash.com/photo-1566594249512-43d259d55d8d?fm=jpg&q=75&w=900&auto=format&fit=crop&sat=-70"]]}];
 const TR=ls.g("rd.tr",{});let vf="",SO=ls.g("rd.sort",{k:"d",r:0}),fmo=false;
 const trOf=b=>TR[b.id]&&b.tr.some(x=>x[0]===TR[b.id])?TR[b.id]:b.tr[0][0];
 const cover=b=>b.tr.length===1?b.tr[0][1]:(TR[b.id]&&b.tr.some(x=>x[0]===TR[b.id])?b.tr.find(x=>x[0]===TR[b.id])[1]:b.img);
@@ -401,7 +402,7 @@ function domCol(u,cb){if(DC[u])return cb(DC[u]);const im=new Image();im.crossOri
   if(dl){s=dl/(1-Math.abs(2*l-1));h=mx*255===r?((g-b)/255/dl)%6:mx*255===g?(b-r)/255/dl+2:(r-g)/255/dl+4;h=Math.round((h*60+360)%360)}
   const v=`hsl(${h} ${Math.round(Math.min(s,.62)*100)}% ${Math.round(Math.min(Math.max(l*.6,.15),.29)*100)}%)`;DC[u]=v;ls.s("rd.col",DC);cb(v)}catch(e){}};
  im.src=u}
-function paint(root){root.querySelectorAll(".rw[data-id]").forEach(e=>{const b=BANDES.find(x=>x.id===e.dataset.id);if(b)domCol(cover(b),v=>e.style.setProperty("--rc",v))})}
+function paint(root){root.querySelectorAll(".rw[data-id],.bc[data-id]").forEach(e=>{const b=BANDES.find(x=>x.id===e.dataset.id);if(b)domCol(cover(b),v=>e.style.setProperty("--rc",v))})}
 const playI=b=>b.a?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>':SV('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/>');
 function bCard(b,op){const hs=trOf(b),multi=b.tr.length>1,bg=`background-image:url(${esc(cover(b))})`;
  return `<article class="bc${op?" op":""}" data-id="${esc(b.id)}"><div class="im" data-b="${esc(b.id)}" style="${bg}"><div class="tx"><small>${b.a?"DISPONIBLE EN AUDIO":"DISPONIBLE EN TEXTE"}</small><b>${esc(b.t)}</b><span>${esc(b.sm)}</span></div></div>`
@@ -570,7 +571,7 @@ function openReader(b,hs,U,o){
  if(R||RL)return;
  if(!U){RL=1;return getUnits(b,hs).then(u=>{RL=0;if(u)openReader(b,hs,u);else toast("Texte indisponible")})}
  const tr=b.tr.find(x=>x[0]===hs)||b.tr[0],cv=tr[1],secs=[],key=b.id+"."+hs,d=document.createElement("div");
- R={b,hs,secs,key,d,q:"",hit:[],hi:-1,i:0,h:345,hist:[...(o&&o.hist||[]),b.id]};R.nx=protocole(b,R.hist);
+ R={b,hs,secs,key,d,q:"",hit:[],hi:-1,i:0,in:1,h:345,hist:[...(o&&o.hist||[]),b.id]};R.nx=protocole(b,R.hist);
  d.className="rd";d.dataset.b="c";
  d.innerHTML=`<div class="amb"><i></i><i></i><i></i></div><button class="rx" aria-label="Fermer">${RS("x")}</button>`
  +`<div class="rs"><section class="r0"><div class="rc" style="background-image:url(${esc(cv)})"></div><h1>${esc(b.t)}</h1><div class="rm"><button class="th logo rmh${b.tr.length>1?" m":""}" style="${logoCss(hs)}" aria-label="${b.tr.length>1?"Changer de transcription":HOUSES[hs].n}"></button><span>${HOUSES[hs].n} · ${code(b,hs)}<small>${dfr(b.d)}</small></span></div><p class="rl">${esc(b.lf||b.lieu)}</p><div class="rk">${b.a?`<span>${dur(b.du)}</span>`:""}<span>${new Set(U.map(u=>u.pn)).size} paragraphes</span></div><p class="rh">${RS("dn")}Faites défiler</p></section>`
@@ -599,7 +600,7 @@ function openReader(b,hs,U,o){
   pr.remove();R.pi=null;
   rs.insertAdjacentHTML("beforeend",R.secs.map((s,i)=>`<section class="rp" data-i="${i}"><div class="pw">${nb(s)}<p class="tx" data-i="${i}"${s.fs?` style="font-size:${s.fs}px"`:""}></p></div></section>`).join(""));
   R.secs.forEach((_,i)=>paintTx(i));if(R.nx)rs.insertAdjacentHTML("beforeend",nextHtml(R.nx));
-  R.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.target.classList.contains("rn")){if(e.intersectionRatio>=.6){d.querySelectorAll(".rp.cur").forEach(x=>x.classList.remove("cur"));paintLk();armNext()}else disarm();return}if(!e.isIntersecting)return;const s=e.target;d.querySelectorAll(".rp.cur").forEach(x=>x!==s&&x.classList.remove("cur"));if(s.classList.contains("rp")){s.classList.add("cur");R.i=+s.dataset.i;amb(R.i)}else amb(0);paintLk()}),{root:rs,threshold:.6});rs.querySelectorAll("section").forEach(s=>R.io.observe(s));
+  R.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.target.classList.contains("rn")){if(e.intersectionRatio>=.6){d.querySelectorAll(".rp.cur").forEach(x=>x.classList.remove("cur"));paintLk();armNext()}else disarm();return}if(!e.isIntersecting)return;const s=e.target;d.querySelectorAll(".rp.cur").forEach(x=>x!==s&&x.classList.remove("cur"));if(s.classList.contains("rp")){s.classList.add("cur");R.i=+s.dataset.i;R.in=0;amb(R.i)}else{R.in=1;amb(0)}paintLk()}),{root:rs,threshold:.6});rs.querySelectorAll("section").forEach(s=>R.io.observe(s));
   if(keep&&inside){R.i=Math.max(0,R.secs.findIndex(s=>s.u===keep.u&&s.o+s.t.length>keep.o));rs.querySelector('.rp[data-i="'+R.i+'"]').scrollIntoView({behavior:"instant"})}};
  build();
  let W=rs.clientWidth,H=rs.clientHeight,rt=0;
@@ -726,7 +727,10 @@ function stepHit(dir,first){const n=R.hit.length,c=R.d.querySelector(".rcn");c.t
  R.hi=first?0:(R.hi+dir+n)%n;c.textContent=(R.hi+1)+"/"+n;
  const s=R.d.querySelector('.rp[data-i="'+R.hit[R.hi]+'"]');s&&s.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"})}
 // lueurs ambiantes : teinte de la pochette, qui dérive et change de section en section
-function amb(i){if(!R)return;if(!R.pi){let c=-1,l=null;R.pi=R.secs.map(x=>(x.pn!==l&&(c++,l=x.pn),c))}i=R.pi[i]!=null?R.pi[i]:i;const a=R.d.querySelector(".amb"),P=[0,-22,24];[0,1,2].forEach(k=>{const e=a.children[k],h=(R.h+P[k]+Math.round(Math.sin(i*2.1+k*1.7)*55)+720)%360;
+function amb(i){if(!R)return;if(!R.pi){let c=-1,l=null;R.pi=R.secs.map(x=>(x.pn!==l&&(c++,l=x.pn),c))}i=R.pi[i]!=null?R.pi[i]:i;
+ // intro = teinte de la pochette ; ensuite angle d'or : chaque paragraphe a sa propre ambiance, sans retour
+ const hue=(R.h+(R.in?0:(i+1)*137.508))%360;R.bh=R.bh==null?hue:R.bh+((hue-R.bh)%360+540)%360-180;R.d.style.setProperty("--bh",R.bh.toFixed(1));R.d.style.setProperty("--bl",R.in?"17%":[9,7,11,8,12][i%5]+"%");
+ const a=R.d.querySelector(".amb"),P=[0,-22,24];[0,1,2].forEach(k=>{const e=a.children[k],h=Math.round(hue+P[k]+720)%360;
  // teinte « déroulée » : on prend toujours le chemin le plus court sur le cercle (pas de tour complet de 350° à 10°) ; --hu est animée en CSS (@property)
  if(e._h==null){e._h=h;e.style.transition="none";e.style.setProperty("--hu",h);e.offsetWidth;e.style.transition=""}
  else{e._h+=((h-e._h)%360+540)%360-180;e.style.setProperty("--hu",e._h)}
@@ -817,9 +821,9 @@ function protocole(b,hist){
 function nextHtml(n){const b=n.b,hs=n.hs;
  return `<section class="r0 rn"><small class="rnt">À SUIVRE</small><div class="rc" style="background-image:url(${esc(cover(b))})"></div><h1>${esc(b.t)}</h1><div class="rm"><i class="th logo" style="${logoCss(hs)}"></i><span>${HOUSES[hs].n} · ${code(b,hs)}<small>${dfr(b.d)}</small></span></div><p class="rl">${esc(b.lf||b.lieu)}</p><div class="rk">${b.a?`<span>${dur(b.du)}</span>`:""}<span class="rgo"><svg viewBox="0 0 20 20"><circle class="bg" cx="10" cy="10" r="8"/><circle class="fg" cx="10" cy="10" r="8"/></svg>Bande suivante</span></div><p class="rh">${RS("dn")}Touchez pour continuer</p></section>`}
 function armNext(){if(!R||!R.nx||R.go||R.at)return;const rn=R.d.querySelector(".rn");if(!rn)return;
- const m=/hsl\((\d+)/.exec(DC[cover(R.nx.b)]||"");if(m){R.h0=R.h;R.h=+m[1];amb(R.i);rn.style.setProperty("--rg",`hsl(${m[1]} 70% 45% / .55)`)}
+ const m=/hsl\((\d+)/.exec(DC[cover(R.nx.b)]||"");if(m){R.h0=R.h;R.h=+m[1];R.in=1;amb(R.i);rn.style.setProperty("--rg",`hsl(${m[1]} 70% 45% / .55)`)}
  rn.classList.add("arm");R.at=setTimeout(goNext,2250)}
-function disarm(){if(!R||!R.at)return;clearTimeout(R.at);R.at=0;if(R.h0!=null){R.h=R.h0;R.h0=null;amb(R.i)}const rn=R.d.querySelector(".rn");rn&&rn.classList.remove("arm")}
+function disarm(){if(!R||!R.at)return;clearTimeout(R.at);R.at=0;if(R.h0!=null){R.h=R.h0;R.h0=null;R.in=0;amb(R.i)}const rn=R.d.querySelector(".rn");rn&&rn.classList.remove("arm")}
 function goNext(){const r=R;if(!r||!r.nx||r.go)return;disarm();r.go=1;const n=r.nx,el=r.d.querySelector(".rn .rc");if(!el){r.go=0;return}const bb=el.getBoundingClientRect(),p={x:bb.left+bb.width/2,y:bb.top+bb.height/2};
  getUnits(n.b,n.hs).then(u=>{if(R!==r)return;if(!u){r.go=0;return toast("Texte indisponible")}
   if(!RM.matches&&r.d.animate)r.d.animate([{transform:"none",filter:"none"},{transform:"scale(.93)",filter:"blur(10px) brightness(.45)"}],{duration:1000,easing:"cubic-bezier(.7,0,.2,1)",fill:"forwards"});

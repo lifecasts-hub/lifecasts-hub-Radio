@@ -761,7 +761,7 @@ async function rdToLib(b){if(rdGo)return;rdGo=true;const wait=t=>new Promise(r=>
  try{vf="";go("lib");await wait(250);const el=q("vLib").querySelector(`[data-id="${b.id}"]`);
   if(el&&tab==="lib"){el.scrollIntoView({block:"center",behavior:RM.matches?"auto":"smooth"});await wait(RM.matches?100:700);
    const on="0 0 0 4px #F0A84B,0 0 44px 14px rgba(240,160,70,.8)",off="0 0 0 0 transparent,0 0 0 0 transparent";
-   el.animate([{boxShadow:off,filter:"brightness(1)",transform:"scale(1)"},{boxShadow:on,filter:"brightness(1.25)",transform:"scale(1.025)",offset:.3},{boxShadow:on,filter:"brightness(1.15)",transform:"scale(1.02)",offset:.75},{boxShadow:off,filter:"brightness(1)",transform:"scale(1)"}],{duration:1300,easing:EASE});
+   el.animate([{boxShadow:off,filter:"brightness(1)",transform:"scale(1)"},{boxShadow:on,filter:"brightness(1.25)",transform:"scale(1.025)",offset:.3},{boxShadow:on,filter:"brightness(1.15)",transform:"scale(1.02)",offset:.75},{boxShadow:off,filter:"brightness(1)",transform:"scale(1)"}],{duration:1400,easing:"linear"});
    await wait(1100)}
   if(tab==="lib")openReader(b,trOf(b))}finally{rdGo=false}}
 function rdSeek(d){RD.t=Math.min(RD.du,Math.max(0,RD.t+d));rdPaint()}

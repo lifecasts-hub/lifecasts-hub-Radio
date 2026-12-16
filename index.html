@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.39";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.40";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -246,13 +246,13 @@ select.ab{appearance:auto}
 .rac button.fin{background:#fff;color:#000}
 @media (prefers-reduced-motion:reduce){.amb i,.rh{animation:none}}
 /* ---- Radio (structure) : pochette fondue dans sa teinte, commandes, file ---- */
-#vRadio{position:fixed;inset:0;display:flex;flex-direction:column;background:hsl(var(--h,28) 24% 11%);color:#fff;overflow:hidden;--pale:hsl(var(--h,28) 40% 72%);--deep:hsl(var(--h,28) 50% 14%)}
+#vRadio{position:fixed;inset:0;display:flex;flex-direction:column;background:hsl(var(--h,28) 40% 14%);color:#fff;overflow:hidden;--pale:hsl(var(--h,28) 40% 72%);--deep:hsl(var(--h,28) 50% 14%)}
 #vRadio[hidden]{display:none}
 #sr[hidden]{display:none}
 .tbw.onR{--glass:rgba(255,255,255,.10);--ink:#fff;--acc:#fff}
 .rdA{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rdA::-webkit-scrollbar{display:none}
 .rdA>div{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
-.rdCv{background:center/cover;filter:brightness(.7) saturate(.85);-webkit-mask:linear-gradient(transparent,#000 18%,#000 70%,transparent);mask:linear-gradient(transparent,#000 18%,#000 70%,transparent)}
+.rdCv{background:center/cover;filter:brightness(.8);-webkit-mask:linear-gradient(transparent,#000 18%,#000 70%,transparent);mask:linear-gradient(transparent,#000 18%,#000 70%,transparent)}
 .rdI{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:calc(env(safe-area-inset-top) + 56px) 28px 20px;overflow-y:auto}
 .rdI h2{font-size:26px;margin:0}.rdI p{margin:0;opacity:.8;font-size:16px;line-height:1.45}.rdL{display:block;width:100%;max-width:520px;margin:0 auto;padding:4px 28px 12px;min-height:66px;text-align:left;color:#fff;font-size:18px;font-weight:700;line-height:1.35}
 .rdL span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.rdL sup,#rdTx sup{font-size:.65em;color:var(--pale)}
@@ -804,7 +804,7 @@ function drawRadio(){if(!RD)rdLoad(BANDES.find(x=>x.tx)||BANDES[0]);const b=RD.b
  q("rdP2").onclick=()=>q("rdPl").click();
  rdLines();
  q("rdPg").onscroll=e=>{const n=Math.round(e.target.scrollLeft/e.target.clientWidth);v.querySelectorAll(".rdDots i").forEach((d,i)=>d.classList.toggle("on",i===n))};
- document.querySelector("meta[name=theme-color]").content=`hsl(${m?m[1]:28},24%,16%)`;q("rdPl").onclick=()=>{RD.on=!RD.on;rdPaint()};q("rdM").onclick=()=>rdSeek(-15);q("rdF").onclick=()=>rdSeek(60);
+ document.querySelector("meta[name=theme-color]").content=`hsl(${m?m[1]:28},48%,27%)`;q("rdPl").onclick=()=>{RD.on=!RD.on;rdPaint()};q("rdM").onclick=()=>rdSeek(-15);q("rdF").onclick=()=>rdSeek(60);
  q("rdR").oninput=e=>{RD.t=e.target.value/1000*RD.du;rdPaint()};
  q("rdV").onclick=()=>{const L=[1,1.25,1.5,2,.75];RD.v=L[(L.indexOf(RD.v)+1)%L.length];rdPaint()};
  q("rdZ").onclick=()=>{const L=[0,15,30,60];RD.z=L[(L.indexOf(RD.z)+1)%L.length];RD.left=RD.z*60;rdPaint()};

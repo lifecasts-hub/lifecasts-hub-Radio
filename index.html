@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.36";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.37";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -728,9 +728,9 @@ function stepHit(dir,first){const n=R.hit.length,c=R.d.querySelector(".rcn");c.t
  const s=R.d.querySelector('.rp[data-i="'+R.hit[R.hi]+'"]');s&&s.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"})}
 // lueurs ambiantes : teinte de la pochette, qui dérive et change de section en section
 function amb(i){if(!R)return;if(!R.pi){let c=-1,l=null;R.pi=R.secs.map(x=>(x.pn!==l&&(c++,l=x.pn),c))}i=R.pi[i]!=null?R.pi[i]:i;
- // intro = teinte de la pochette ; ensuite angle d'or : chaque paragraphe a sa propre ambiance, sans retour
- const hue=(R.h+(R.in?0:(i+1)*137.508))%360;R.bh=R.bh==null?hue:R.bh+((hue-R.bh)%360+540)%360-180;R.d.style.setProperty("--bh",R.bh.toFixed(1));R.d.style.setProperty("--bl",R.in?"17%":"2.5%");
- const a=R.d.querySelector(".amb"),P=[0,-22,24];[0,1,2].forEach(k=>{const e=a.children[k],h=(Math.round(hue+P[k]+Math.sin(i*2.1+k*1.7)*55)+720)%360;
+ // intro = teinte de la pochette ; ensuite pas de 34° toujours dans le même sens (couleurs voisines, fondu harmonieux)
+ const hue=(R.h+(R.in?0:(i+1)*34))%360;R.bh=R.bh==null?hue:R.bh+((hue-R.bh)%360+540)%360-180;R.d.style.setProperty("--bh",R.bh.toFixed(1));R.d.style.setProperty("--bl",R.in?"17%":"2.5%");
+ const a=R.d.querySelector(".amb"),P=[0,-22,24];[0,1,2].forEach(k=>{const e=a.children[k],h=(Math.round(hue+P[k]+Math.sin(i*2.1+k*1.7)*8)+720)%360;
  // teinte « déroulée » : on prend toujours le chemin le plus court sur le cercle (pas de tour complet de 350° à 10°) ; --hu est animée en CSS (@property)
  if(e._h==null){e._h=h;e.style.transition="none";e.style.setProperty("--hu",h);e.offsetWidth;e.style.transition=""}
  else{e._h+=((h-e._h)%360+540)%360-180;e.style.setProperty("--hu",e._h)}

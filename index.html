@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.49";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.50";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -28,6 +28,8 @@ g.onsuccess=function(){var h=g.result;if(!h||h.indexOf("/*LC-OTA*/")<0)return fa
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Figtree:wght@500&family=Geist:wght@500&family=Manrope:wght@500&family=Outfit:wght@400&family=Onest:wght@500&display=swap" rel="stylesheet">
 <style>
 /* LifeCasts Casts : barre du bas extensible (façon Bible) + Compte (structure commune). */
+/* aucune barre de défilement visible dans toute l'app */
+*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}
 @property --acc{syntax:'<color>';inherits:true;initial-value:#DDA05A}@property --accs{syntax:'<color>';inherits:true;initial-value:rgba(221,160,90,.16)}@property --accp{syntax:'<color>';inherits:true;initial-value:#fff}@property --onacc{syntax:'<color>';inherits:true;initial-value:#170C06}
 html{accent-color:var(--acc);transition:--acc 1.4s,--accs 1.4s,--accp 1.4s,--onacc 1.4s}
 :root{--bg:#f2f2f7;--card:#fff;--fill:#e5e5ea;--ink:#121214;--mut:#6e6e76;--line:rgba(0,0,0,.08);--acc:#A0581A;--accs:rgba(160,88,26,.14);--onacc:#fff;--glass:rgba(255,255,255,.72);--sh:0 6px 24px rgba(0,0,0,.10);--cof:#2a2520}

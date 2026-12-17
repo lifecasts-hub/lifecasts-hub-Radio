@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.43";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.44";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -43,7 +43,7 @@ svg.f{fill:currentColor;stroke:none}
 /* ---- barre du bas : repliée (1 onglet) → étendue (3 onglets) ; recherche = le bouton rond devient un champ ---- */
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:0 16px max(6px,calc(env(safe-area-inset-bottom) - 18px));pointer-events:none}
 .tbw{display:flex;justify-content:space-between;gap:10px;max-width:560px;margin:0 auto;--ease:cubic-bezier(.32,.72,0,1)}
-#tabs,#sr{pointer-events:auto;height:66px;border-radius:33px;flex:none;background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(2);backdrop-filter:blur(30px) saturate(2);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.05);border:.5px solid rgba(255,255,255,.14);transition:width .42s var(--ease)}
+#tabs,#sr,#ob{pointer-events:auto;height:66px;border-radius:33px;flex:none;background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(2);backdrop-filter:blur(30px) saturate(2);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.05);border:.5px solid rgba(255,255,255,.14);transition:width .42s var(--ease)}
 #tabs{display:flex;padding:5px;overflow:hidden;width:114px}
 .tbw[data-s=o] #tabs{width:calc(100% - 76px)}
 .tbw[data-s=s] #tabs{width:66px}
@@ -57,6 +57,7 @@ svg.f{fill:currentColor;stroke:none}
 .tbw[data-s=s] #tabs button span{opacity:0;max-height:0;margin-top:0}
 #sr{position:relative;width:66px;overflow:hidden}
 .tbw[data-s=s] #sr{width:calc(100% - 76px)}
+#ob{width:66px;display:grid;place-items:center;color:var(--ink)}#ob[hidden]{display:none}#ob svg{width:27px;height:27px}
 #srB{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .2s}
 #srB .i{width:27px;height:27px}
 .tbw[data-s=s] #srB{opacity:0;pointer-events:none}
@@ -318,7 +319,7 @@ function lcSub(node,desc,host,cls,onClose){host=host||node.parentNode;var mark=d
 <section id="vLib" class="vw" hidden></section>
 <section id="vAcc" class="vw" hidden><h1>Compte</h1><div id="acct"></div><div id="set"></div></section>
 </main>
-<div id="dock"><div class="tbw" id="bar" data-s="c"><nav id="tabs" role="tablist" aria-label="Navigation"></nav><div id="sr"><button id="srB" aria-label="Rechercher"></button><div id="srF"><i id="srS"></i><input id="srI" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher"><button id="srM" aria-label="Recherche vocale"></button></div></div></div></div>
+<div id="dock"><div class="tbw" id="bar" data-s="c"><nav id="tabs" role="tablist" aria-label="Navigation"></nav><div id="sr"><button id="srB" aria-label="Rechercher"></button><div id="srF"><i id="srS"></i><input id="srI" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher"><button id="srM" aria-label="Recherche vocale"></button></div></div><button id="ob" aria-label="Sortie audio" hidden></button></div></div>
 <script>(function(){
 "use strict";
 const q=id=>document.getElementById(id),$=q;
@@ -370,7 +371,7 @@ function render(){
  q("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));
  ["radio","lib","acc"].forEach(t=>{const v=q(t==="acc"?"vAcc":t==="lib"?"vLib":"vRadio");v.hidden=t!==tab});
  q("srI").placeholder=PH[tab];q("srI").value="";
- q("sr").hidden=tab==="radio";bar.classList.toggle("onR",tab==="radio");
+ q("sr").hidden=tab==="radio";q("ob").hidden=tab!=="radio";bar.classList.toggle("onR",tab==="radio");
  if(tab==="radio")drawRadio();else theme();
  if(tab==="lib")drawLib();
  if(tab==="acc"){drawAcct();drawSet()}}
@@ -788,6 +789,13 @@ async function rdToLib(b){if(rdGo)return;rdGo=true;const wait=t=>new Promise(r=>
   await wait(360);if(tab!=="lib")return;
   const r=el.getBoundingClientRect();openReader(b,trOf(b),null,RM.matches?{fade:1}:{sw:{x:r.left+r.width/2,y:r.top+r.height/2,t:520}})}finally{rdGo=false}}
 function rdSeek(d){RD.t=Math.min(RD.du,Math.max(0,RD.t+d));rdPaint()}
+// Sortie audio : sélecteur du système (AirPlay/Bluetooth sur iOS, choix de sortie ailleurs si le navigateur le permet)
+const OUT=new Audio("data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==");OUT.setAttribute("x-webkit-airplay","allow");
+q("ob").innerHTML=SV('<path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><path d="m12 15 5 6H7z"/>');
+q("ob").onclick=async()=>{try{
+ if(OUT.webkitShowPlaybackTargetPicker)return OUT.webkitShowPlaybackTargetPicker();
+ const m=navigator.mediaDevices;if(m&&m.selectAudioOutput){const d=await m.selectAudioOutput();if(OUT.setSinkId)await OUT.setSinkId(d.deviceId);return toast("Sortie : "+(d.label||"sélectionnée"))}
+ toast("Changez la sortie dans le volet média du téléphone")}catch(e){if(e.name!=="NotAllowedError"&&e.name!=="AbortError")toast("Sortie indisponible")}};
 function drawRadio(){if(!RD)rdLoad(BANDES.find(x=>x.tx)||BANDES[0]);const b=RD.b,v=q("vRadio"),c=cover(b),m=/hsl\((\d+)/.exec(DC[c]||"");v.style.setProperty("--h",m?m[1]:28);if(!m)domCol(c,()=>{if(RD&&RD.b===b)drawRadio()});
  v.innerHTML=`<div class="rdA" id="rdPg"><div class="rdCv" style="background-image:url(${esc(c)})"></div><div class="rdI"><h2>${esc(b.t)}</h2><p>${code(b,RD.hs)} · ${dfr(b.d)}<br>${esc(b.lf||b.lieu)}</p><p>${esc(b.sm)}</p><button id="rdRd">Ouvrir en mode lecture</button></div></div><div class="rdDots" aria-hidden="true"><i class="on"></i><i></i></div>
 <button class="rdL" id="rdL" aria-label="Agrandir la transcription"></button>

@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.50";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.51";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -285,6 +285,23 @@ select.ab{appearance:auto}
 #rdS{position:absolute;inset:auto 0 0;max-height:70%;overflow:auto;padding:10px 18px calc(env(safe-area-inset-bottom) + 96px);border-radius:26px 26px 0 0;background:hsl(var(--h,28) 40% 10%);box-shadow:0 -10px 40px rgba(0,0,0,.4)}
 #rdS[hidden]{display:none}#rdS .x{display:block;width:100%;text-align:center;padding:4px 0 10px;color:var(--pale)}
 #rdS .q{display:flex;gap:12px;align-items:center;width:100%;text-align:left;color:#fff;padding:8px 0}#rdS .q i{width:48px;height:48px;border-radius:10px;background:center/cover;flex:none}#rdS .q small{display:block;opacity:.65;font-style:normal}
+
+/* barre en blocs séparés : [§ ·] [plus · texte · partage] (lecture) (j'aime) */
+.rdb[data-s=c]{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.rdbn{padding:0;gap:6px}
+.rdbg,.rdbn .rdbo{height:52px;background:rgba(40,40,46,.72);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.rdbg{display:flex;align-items:center;justify-content:space-evenly;border-radius:26px;flex:2;padding:0 2px}.rdbg+.rdbg{flex:3}
+.rdbg button{width:40px!important;height:44px!important;min-width:0;flex:1 1 0}.rdbg b{font-size:22px;font-weight:600}
+.rdbn .rdbo{width:52px;flex:none}.rdbn .rdbp{background:#fff;color:#000}
+.rdbg2{position:absolute;inset:0;padding:12px 14px;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.rdb[data-s=g]{height:min(390px,78vh);border-radius:34px}.rdb[data-s=g] .rdbg2{opacity:1;pointer-events:auto;transition:opacity .35s .16s}
+.rdbg2 header{display:flex;align-items:center;justify-content:space-between;padding-left:6px}.rdbg2 output{font-size:28px;font-weight:700}.rdbg2 output small{font-size:13px;font-weight:500;opacity:.55;margin-left:8px}
+.rdbg2 header button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.rdbg2 p{margin:0 6px;font-size:13.5px;line-height:1.35;height:36px;overflow:hidden;opacity:.7;flex:none}
+.rdbg2 input{width:100%;accent-color:#fff;flex:none}
+.rdbk{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6px}
+.rdbk button{border-radius:16px;background:rgba(255,255,255,.1);font-size:19px;font-weight:600}.rdbk button:active{background:rgba(255,255,255,.22)}
+.rdbk button:last-child{background:#fff;color:#000;font-size:16px}.rdbk button:disabled{opacity:.35}
 </style>
 <style id="rd-light">/* Pastille de numéro de paragraphe */
 .rp{padding-left:28px!important;padding-right:20px!important;padding-bottom:calc(env(safe-area-inset-bottom) + min(220px,20vh))!important}.pw{display:flow-root;width:100%}
@@ -578,7 +595,7 @@ const TXC={};
 // Regroupe les sous-paragraphes courts consécutifs d'un MÊME paragraphe (jamais à travers deux paragraphes) tant que le total reste ≤ MAXC ; un dernier bloc court reste seul si le précédent est déjà plein.
 function mergeUnits(us){const o=[];us.forEach(u=>{const l=o[o.length-1];if(l&&l.pn===u.pn&&(l.t+" "+u.t).length<=MAXC)l.t+=" "+u.t;else o.push({...u})});return o}
 function getUnits(b,hs){if(!b.tx)return Promise.resolve(demoText(b,hs).map((t,i)=>({n:String(i+1),pn:String(i+1),t})));const k=b.tx+"."+hs;return(TXC[k]?Promise.resolve(TXC[k]):loadText(k).then(j=>TXC[k]=mergeUnits(j.p.flatMap(([n,a])=>a.map((t,i)=>({n:i?"":n,pn:n,t})))))).catch(()=>null)}
-const RI={more:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>',bk:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20M12 6v7M9 9h6"/>',dl:'<path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="m6 9 6 6 6-6"/>',heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',share:'<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',tsel:'<path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1M7 22h1a4 4 0 0 0 4-4v-1M7 2h1a4 4 0 0 1 4 4v1"/>',note:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',cl:'<path d="M18 6 6 18M6 6l12 12"/>',up:'<path d="m18 15-6-6-6 6"/>',dn:'<path d="m6 9 6 6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',play:'<path d="M7 4.5v15l12-7.5z"/>'};
+const RI={spark:'<path d="M12 4l1.8 6.2L20 12l-6.2 1.8L12 20l-1.8-6.2L4 12l6.2-1.8Z"/>',more:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>',bk:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20M12 6v7M9 9h6"/>',dl:'<path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="m6 9 6 6 6-6"/>',heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',share:'<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',tsel:'<path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1M7 22h1a4 4 0 0 0 4-4v-1M7 2h1a4 4 0 0 1 4 4v1"/>',note:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',cl:'<path d="M18 6 6 18M6 6l12 12"/>',up:'<path d="m18 15-6-6-6 6"/>',dn:'<path d="m6 9 6 6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',play:'<path d="M7 4.5v15l12-7.5z"/>'};
 const RS=n=>SV(RI[n]);
 RI.gear='<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>';
 // réglages propres à la bande (rd.set[idBande]) ; l'audio les appliquera quand le lecteur existera
@@ -603,7 +620,8 @@ function openReader(b,hs,U,o){
  +`<div class="rs"><section class="r0"><div class="rc" style="background-image:url(${esc(cv)})"></div><h1>${esc(b.t)}</h1><div class="rm"><button class="th logo rmh${b.tr.length>1?" m":""}" style="${logoCss(hs)}" aria-label="${b.tr.length>1?"Changer de transcription":HOUSES[hs].n}"></button><span>${HOUSES[hs].n} · ${code(b,hs)}<small>${dfr(b.d)}</small></span></div><p class="rl">${esc(b.lf||b.lieu)}</p><div class="rk">${b.a?`<span>${dur(b.du)}</span>`:""}<span>${new Set(U.map(u=>u.pn)).size} paragraphes</span></div><p class="rh">${RS("dn")}Faites défiler</p></section>`
  +`</div>`
  +`<button class="rx rdbs" aria-label="Rechercher">${RS("search")}</button>`
- +`<div class="rdb" data-s="c"><div class="rdbn"><button data-a="mo" aria-label="Plus">${RS("more")}</button><button data-a="ts" aria-label="Sélectionner le texte">${RS("tsel")}</button><button class="rdbp" data-a="pl" aria-label="Écouter la bande">${RS("play")}</button><button data-a="sh" aria-label="Partager">${RS("share")}</button><button data-a="lk" class="lk" disabled aria-label="J'aime cette section">${RS("heart")}</button></div>`
+ +`<div class="rdb" data-s="c"><div class="rdbn"><div class="rdbg"><button data-a="go" aria-label="Aller à un paragraphe"><b>§</b></button><button data-a="x" aria-label="Bientôt">${RS("spark")}</button></div><div class="rdbg"><button data-a="mo" aria-label="Plus">${RS("more")}</button><button data-a="ts" aria-label="Sélectionner le texte">${RS("tsel")}</button><button data-a="sh" aria-label="Partager">${RS("share")}</button></div><button class="rdbp rdbo" data-a="pl" aria-label="Écouter la bande">${RS("play")}</button><button data-a="lk" class="lk rdbo" disabled aria-label="J'aime cette section">${RS("heart")}</button></div>`
+ +`<div class="rdbg2"><header><output></output><button class="rdbx" aria-label="Fermer">${RS("cl")}</button></header><p></p><input type="range" min="0" step="1" aria-label="Parcourir les paragraphes"><div class="rdbk">${[1,2,3,4,5,6,7,8,9,"⌫",0,"Aller"].map(k=>`<button data-k="${k}">${k}</button>`).join("")}</div></div>`
  +`<div class="rdbm"><header>Plus<button class="rdbx" aria-label="Fermer">${RS("cl")}</button></header><button data-a="rf">${RS("bk")}Références bibliques</button><button data-a="ln">${RS("link")}Passages liés</button><button data-a="cp">${RS("copy")}Copier la section</button>${auUrl(b,hs)?`<button data-a="dl">${RS("dl")}<span>Télécharger l'audio</span></button>`:""}<button class="rgl" data-a="rg">${RS("gear")}Réglages de la bande</button></div>`
  +`<div class="rdbr"><header>Réglages<button class="rdbx" aria-label="Fermer">${RS("cl")}</button></header>${rglHtml(b)}</div>`
  +`<div class="rdbf">${RS("search")}<input id="rI" type="search" placeholder="Rechercher" enterkeyhint="search"><span class="rcn"></span><button class="rdbu" aria-label="Précédent">${RS("up")}</button><button class="rdbd" aria-label="Suivant">${RS("dn")}</button><button class="rdbc" aria-label="Fermer la recherche">${RS("cl")}</button></div>`
@@ -637,12 +655,12 @@ function openReader(b,hs,U,o){
  const mh=d.querySelector(".rmh.m");if(mh)mh.onclick=()=>trSheet(b,h=>swapHouse(h));
  rs.addEventListener("click",e=>{if(e.target.closest(".rn"))goNext()});
  if(R.nx){const nc=cover(R.nx.b);domCol(nc,()=>{});(new Image).src=nc;setTimeout(()=>R&&R.d===d&&getUnits(R.nx.b,R.nx.hs),1500)}
- const less=()=>{if(R&&(d.dataset.b==="m"||d.dataset.b==="r"))setMode("c")};rs.addEventListener("scroll",less,{passive:true});rs.addEventListener("click",less);
+ const less=()=>{if(R&&("mrg".includes(d.dataset.b)&&d.dataset.b!=="c"))setMode("c")};rs.addEventListener("scroll",less,{passive:true});rs.addEventListener("click",less);
  // double toucher : j'aime la section (sans jamais retirer le j'aime), avec cœur et paillettes
  let tap=null;rs.addEventListener("click",e=>{if(d.dataset.b!=="c"||!e.target.closest(".rp.cur"))return tap=null;const p=tap;tap={t:Date.now(),x:e.clientX,y:e.clientY};if(!p||tap.t-p.t>320||Math.hypot(tap.x-p.x,tap.y-p.y)>40)return;tap=null;
   const h=d.querySelector(".rdbn .lk");if(!h.classList.contains("on"))h.click();else{h.classList.remove("pop");h.offsetWidth;h.classList.add("pop")}burst(d,e.clientX,e.clientY)});
  rs.addEventListener("click",e=>{const x=e.target.closest(".tx");if(!x||d.dataset.b!=="t"||getSel()||(R.ls&&Date.now()-R.lt<400))return;R.ls=null;R.lt=0;togglePick(x,e.clientX,e.clientY)});
- const act=e=>{const a=e.target.closest("button");if(!a)return;const t=a.dataset.a;if(t==="mo")return setMode("m");if(a.classList.contains("rdbx"))return setMode("c");if(t==="rg"){d.querySelector(".rdb").style.setProperty("--rh",d.querySelector(".rdbr").scrollHeight+"px");return setMode("r")}if(t==="rf")return toast("Références bibliques bientôt disponibles");if(t==="ln")return toast("Passages liés bientôt disponibles");if(t==="cp")setMode("c");const s=R.secs[R.i],on=!!d.querySelector(".rp.cur"),txt=()=>"« "+s.t+" »\n— "+b.t+" ("+code(b,hs)+"), §"+s.pn;
+ const act=e=>{const a=e.target.closest("button");if(!a)return;const t=a.dataset.a;if(t==="mo")return setMode("m");if(t==="go")return openGo();if(t==="x")return toast("Bientôt disponible");if(a.classList.contains("rdbx"))return setMode("c");if(t==="rg"){d.querySelector(".rdb").style.setProperty("--rh",d.querySelector(".rdbr").scrollHeight+"px");return setMode("r")}if(t==="rf")return toast("Références bibliques bientôt disponibles");if(t==="ln")return toast("Passages liés bientôt disponibles");if(t==="cp")setMode("c");const s=R.secs[R.i],on=!!d.querySelector(".rp.cur"),txt=()=>"« "+s.t+" »\n— "+b.t+" ("+code(b,hs)+"), §"+s.pn;
   if(t==="lk"&&!on)return;if(t==="cp"&&!on)return toast("Faites défiler jusqu'à une section");
   if(t==="lk"){const m=ls.g("rd.lk",{}),l=(m[key]||[]).filter(k=>!inSec(s,k));if(l.length===(m[key]||[]).length)l.push(s.u+":"+s.o);l.length?m[key]=l:delete m[key];ls.s("rd.lk",m);paintLk();a.classList.remove("pop");a.offsetWidth;a.classList.add("pop")}
   else if(t==="cp")copyTxt(txt()).then(()=>toast("Section copiée"));
@@ -659,6 +677,16 @@ function openReader(b,hs,U,o){
  rr.oninput=e=>rgSet(e.target.name,+e.target.value);
  const dlState=on=>{const x=d.querySelector('[data-a="dl"]');if(!x)return;x.innerHTML=RS(on?"ok":"dl")+"<span>"+(on?"Supprimer l'audio téléchargé":"Télécharger l'audio")+"</span>"};
  if(auUrl(b,hs))auGet(auUrl(b,hs)).then(bl=>dlState(!!bl));
+ // aller au paragraphe : saisie directe ou règle à glisser
+ const gp=d.querySelector(".rdbg2"),go_=gp.querySelector('[data-k="Aller"]'),gr=gp.querySelector("input");let gl=[],typed="";
+ const show=()=>{const k=typed?gl.findIndex(s=>String(s.pn)===typed):+gr.value,s=gl[k];if(typed&&s)gr.value=k;
+  gp.querySelector("output").innerHTML=`§ ${esc(typed||(s&&s.pn)||"")}<small>sur ${esc(gl.length?gl[gl.length-1].pn:"")}</small>`;
+  gp.querySelector("p").textContent=s?s.t:"Ce paragraphe n'existe pas";go_.disabled=!s};
+ const openGo=()=>{gl=R.secs.filter((s,i,a)=>!i||s.pn!==a[i-1].pn);typed="";gr.max=gl.length-1;const cur=R.secs[R.i];gr.value=Math.max(0,gl.findIndex(s=>cur&&s.pn===cur.pn));show();setMode("g")};
+ gr.oninput=()=>{typed="";show();if(!(+gr.value%10))navigator.vibrate&&navigator.vibrate(5)};
+ gp.onclick=e=>{const a=e.target.closest("button");if(!a)return;if(a.classList.contains("rdbx"))return setMode("c");const k=a.dataset.k;
+  if(k==="Aller"){const s=gl[+gr.value];setMode("c");const el=rs.querySelector('.rp[data-i="'+R.secs.indexOf(s)+'"]');el&&el.scrollIntoView({behavior:"instant"});return}
+  typed=k==="⌫"?typed.slice(0,-1):(typed+k).slice(0,4);show()};
  const rb=d.querySelector(".rdb"),inp=q("rI");
  d.querySelector(".rdbs").onclick=()=>{setMode("s");setTimeout(()=>inp.focus(),60)};
  rb.querySelector(".rdbp").addEventListener("click",()=>{const u=auUrl(b,hs);if(u)auPlay(u);else toast("Lecture audio bientôt disponible")});

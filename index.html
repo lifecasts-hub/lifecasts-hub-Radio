@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.51";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.52";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -213,7 +213,7 @@ select.ab{appearance:auto}
 .tx mark{background:rgba(255,255,255,.9);color:#000;border-radius:6px;padding:0 2px}
 .tx .hl{background:color-mix(in srgb,var(--hc) 42%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--hc) 42%,transparent);border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .rx.rdbs{left:auto;right:14px}.rd[data-b=t] .rdbs,.rd[data-b=s] .rdbs{display:none}
-.rdbm{position:absolute;inset:0;padding:14px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:36px 1fr 1fr 48px;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.rdbm{position:absolute;inset:0;padding:14px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:36px 48px;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s}
 .rdbm>button.rgl{grid-column:1/-1;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px}
 .rdbr{position:absolute;left:0;right:0;bottom:0;max-height:100%;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transition:opacity .2s}
 .rdb[data-s=r]{height:min(var(--rh,200px),72vh);border-radius:34px}.rdb[data-s=r] .rdbr{opacity:1;pointer-events:auto;transition:opacity .35s .16s}
@@ -223,7 +223,7 @@ select.ab{appearance:auto}
 .rsg{display:flex;gap:4px;padding:4px;border-radius:18px;background:rgba(255,255,255,.08);flex:none}.rsg button{flex:1;height:36px;border-radius:14px;font-size:13px;font-weight:600}.rsg button.on{background:#fff;color:#000}
 .rdbr label{display:flex;align-items:center;gap:12px;padding:0 6px;font-size:13px;font-weight:600}.rdbr label span{width:104px;flex:none}.rdbr input{flex:1;min-width:0;accent-color:#fff}
 .rdbr small{padding:0 6px;font-size:12px;color:rgba(255,255,255,.5);flex:none}
-.rdb[data-s=m]{height:282px;border-radius:34px}.rdb[data-s=m] .rdbm{opacity:1;pointer-events:auto;transition:opacity .35s .16s}
+.rdb[data-s=m]{height:124px;border-radius:34px}.rdb[data-s=m] .rdbm{opacity:1;pointer-events:auto;transition:opacity .35s .16s}
 .rdbm header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding-left:6px;font-size:15px;font-weight:700}
 .rdbm header button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
 .rdbm>button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:0 14px;border-radius:20px;background:rgba(255,255,255,.1);font-size:13px;font-weight:600;text-align:left;line-height:1.2}.rdbm>button:active{background:rgba(255,255,255,.2)}
@@ -289,11 +289,10 @@ select.ab{appearance:auto}
 /* barre en blocs séparés : [§ ·] [plus · texte · partage] (lecture) (j'aime) */
 .rdb[data-s=c]{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .rdbn{padding:0;gap:6px}
-.rdbg,.rdbn .rdbo{height:52px;background:rgba(40,40,46,.72);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.rdbg,.rdbn .rdbo{height:52px;background:rgba(40,40,46,.62);-webkit-backdrop-filter:blur(30px) saturate(2);backdrop-filter:blur(30px) saturate(2);box-shadow:0 8px 30px rgba(0,0,0,.4),inset 0 .5px 0 rgba(255,255,255,.2)}
 .rdbg{display:flex;align-items:center;justify-content:space-evenly;border-radius:26px;flex:2;padding:0 2px}.rdbg+.rdbg{flex:3}
 .rdbg button{width:40px!important;height:44px!important;min-width:0;flex:1 1 0}.rdbg b{font-size:22px;font-weight:600}
-.rdbn .rdbo{width:52px;flex:none}.rdbn .rdbp{background:#fff;color:#000}
-.rdbg2{position:absolute;inset:0;padding:12px 14px;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.rdbn .rdbo{width:52px;flex:none}.rdbg2{position:absolute;inset:0;padding:12px 14px;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s}
 .rdb[data-s=g]{height:min(390px,78vh);border-radius:34px}.rdb[data-s=g] .rdbg2{opacity:1;pointer-events:auto;transition:opacity .35s .16s}
 .rdbg2 header{display:flex;align-items:center;justify-content:space-between;padding-left:6px}.rdbg2 output{font-size:28px;font-weight:700}.rdbg2 output small{font-size:13px;font-weight:500;opacity:.55;margin-left:8px}
 .rdbg2 header button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
@@ -622,7 +621,7 @@ function openReader(b,hs,U,o){
  +`<button class="rx rdbs" aria-label="Rechercher">${RS("search")}</button>`
  +`<div class="rdb" data-s="c"><div class="rdbn"><div class="rdbg"><button data-a="go" aria-label="Aller à un paragraphe"><b>§</b></button><button data-a="x" aria-label="Bientôt">${RS("spark")}</button></div><div class="rdbg"><button data-a="mo" aria-label="Plus">${RS("more")}</button><button data-a="ts" aria-label="Sélectionner le texte">${RS("tsel")}</button><button data-a="sh" aria-label="Partager">${RS("share")}</button></div><button class="rdbp rdbo" data-a="pl" aria-label="Écouter la bande">${RS("play")}</button><button data-a="lk" class="lk rdbo" disabled aria-label="J'aime cette section">${RS("heart")}</button></div>`
  +`<div class="rdbg2"><header><output></output><button class="rdbx" aria-label="Fermer">${RS("cl")}</button></header><p></p><input type="range" min="0" step="1" aria-label="Parcourir les paragraphes"><div class="rdbk">${[1,2,3,4,5,6,7,8,9,"⌫",0,"Aller"].map(k=>`<button data-k="${k}">${k}</button>`).join("")}</div></div>`
- +`<div class="rdbm"><header>Plus<button class="rdbx" aria-label="Fermer">${RS("cl")}</button></header><button data-a="rf">${RS("bk")}Références bibliques</button><button data-a="ln">${RS("link")}Passages liés</button><button data-a="cp">${RS("copy")}Copier la section</button>${auUrl(b,hs)?`<button data-a="dl">${RS("dl")}<span>Télécharger l'audio</span></button>`:""}<button class="rgl" data-a="rg">${RS("gear")}Réglages de la bande</button></div>`
+ +`<div class="rdbm"><header>Plus<button class="rdbx" aria-label="Fermer">${RS("cl")}</button></header><button class="rgl" data-a="rg">${RS("gear")}Réglages de la bande</button></div>`
  +`<div class="rdbr"><header>Réglages<button class="rdbx" aria-label="Fermer">${RS("cl")}</button></header>${rglHtml(b)}</div>`
  +`<div class="rdbf">${RS("search")}<input id="rI" type="search" placeholder="Rechercher" enterkeyhint="search"><span class="rcn"></span><button class="rdbu" aria-label="Précédent">${RS("up")}</button><button class="rdbd" aria-label="Suivant">${RS("dn")}</button><button class="rdbc" aria-label="Fermer la recherche">${RS("cl")}</button></div>`
  +`<div class="rdbt"><div class="rpv">Touchez une phrase ou sélectionnez du texte</div><div class="rcl">${swatches()}</div><div class="rac"><button data-a="c2">${RS("copy")}Copier</button><button data-a="nt">${RS("note")}Note</button><button data-a="ln">${RS("link")}Lier</button><button class="fin" data-a="fi">${RS("ok")}Terminé</button></div></div></div>`;

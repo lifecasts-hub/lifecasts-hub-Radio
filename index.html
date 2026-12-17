@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.45";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.46";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -28,6 +28,8 @@ g.onsuccess=function(){var h=g.result;if(!h||h.indexOf("/*LC-OTA*/")<0)return fa
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Figtree:wght@500&family=Geist:wght@500&family=Manrope:wght@500&family=Outfit:wght@400&family=Onest:wght@500&display=swap" rel="stylesheet">
 <style>
 /* LifeCasts Casts : barre du bas extensible (façon Bible) + Compte (structure commune). */
+@property --acc{syntax:'<color>';inherits:true;initial-value:#DDA05A}@property --accs{syntax:'<color>';inherits:true;initial-value:rgba(221,160,90,.16)}@property --accp{syntax:'<color>';inherits:true;initial-value:#fff}@property --onacc{syntax:'<color>';inherits:true;initial-value:#170C06}
+html{accent-color:var(--acc);transition:--acc 1.4s,--accs 1.4s,--accp 1.4s,--onacc 1.4s}
 :root{--bg:#f2f2f7;--card:#fff;--fill:#e5e5ea;--ink:#121214;--mut:#6e6e76;--line:rgba(0,0,0,.08);--acc:#A0581A;--accs:rgba(160,88,26,.14);--onacc:#fff;--glass:rgba(255,255,255,.72);--sh:0 6px 24px rgba(0,0,0,.10);--cof:#2a2520}
 :root[data-theme="dark"],:root[data-theme="abstract"]{--bg:#000;--card:#1c1c1e;--fill:#2c2c2e;--ink:#f5f5f7;--mut:#98989f;--line:rgba(255,255,255,.09);--acc:#DDA05A;--accs:rgba(221,160,90,.16);--onacc:#170C06;--glass:rgba(28,28,30,.72);--sh:0 8px 30px rgba(0,0,0,.5);--cof:#2a2520;color-scheme:dark}
 :root[data-theme="abstract"]{--bg:#0b0816;--card:rgba(255,255,255,.06);--fill:rgba(255,255,255,.09)}
@@ -202,7 +204,7 @@ select.ab{appearance:auto}
 .fx.eg u{width:var(--w);height:var(--h);background:var(--c);border-radius:var(--r);text-decoration:none}.fx.eg b{width:115px;height:115px;border-radius:50%;border:2px solid var(--rg)}
 .rd .tx .pk{text-decoration:underline dotted rgba(255,255,255,.9);text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-skip-ink:none}
 .rd.sel .tx{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
-.tx ::selection,.tx::selection{background:rgba(255,255,255,.32)}
+.tx ::selection,.tx::selection{background:color-mix(in srgb,var(--acc) 40%,transparent)}
 .tx mark{background:rgba(255,255,255,.9);color:#000;border-radius:6px;padding:0 2px}
 .tx .hl{background:color-mix(in srgb,var(--hc) 42%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--hc) 42%,transparent);border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .rx.rdbs{left:auto;right:14px}.rd[data-b=t] .rdbs,.rd[data-b=s] .rdbs{display:none}
@@ -250,7 +252,7 @@ select.ab{appearance:auto}
 #vRadio{position:fixed;inset:0;display:flex;flex-direction:column;background:hsl(var(--h,28) 24% 11%);color:#fff;overflow:hidden;--pale:hsl(var(--h,28) 40% 72%);--deep:hsl(var(--h,28) 50% 14%)}
 #vRadio[hidden]{display:none}
 #sr[hidden]{display:none}
-.tbw.onR{--glass:rgba(255,255,255,.10);--ink:#fff;--acc:#fff}
+.tbw.onR{--glass:rgba(255,255,255,.10);--ink:#fff;--acc:var(--accp,#fff)}
 .rdA{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rdA::-webkit-scrollbar{display:none}
 .rdA>div{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
 .rdCv{background:center/cover;filter:brightness(.7) saturate(.85);-webkit-mask:linear-gradient(transparent,#000 18%,#000 70%,transparent);mask:linear-gradient(transparent,#000 18%,#000 70%,transparent)}
@@ -340,13 +342,21 @@ const key=()=>"rd.d"+(CUR?"."+CUR:"");
 let S=ls.g(key(),{});
 const save=()=>{S.m=Date.now();ls.s(key(),S);window.fbPush&&fbPush()};
 let TH=localStorage.getItem("rd.theme")||"auto";
+// Ambiance de la bande : l'accent de toute l'app (textes, sélection, boutons, onglet actif) prend la teinte de la bande choisie
+let BH=null;
+function bandTint(h){if(h!=null)BH=h;const s=document.documentElement.style;
+ if(BH==null){["--acc","--accs","--onacc","--accp"].forEach(k=>s.removeProperty(k));return}
+ const lt=document.documentElement.dataset.theme==="light",H=Math.round(((BH%360)+360)%360);
+ s.setProperty("--acc",lt?`hsl(${H} 62% 36%)`:`hsl(${H} 78% 68%)`);s.setProperty("--accs",lt?`hsl(${H} 62% 40% / .14)`:`hsl(${H} 78% 64% / .18)`);
+ s.setProperty("--onacc",lt?"#fff":`hsl(${H} 50% 9%)`);s.setProperty("--accp",`hsl(${H} 90% 86%)`)}
+function bandOf(b){if(!b)return;domCol(cover(b),v=>{const m=/hsl\((\d+)/.exec(v);if(m)bandTint(+m[1])})}
 const FONTS=["Figtree","Geist","Inter","Manrope","Outfit","Onest"];
 let RF=localStorage.getItem("rd.font");if(!FONTS.includes(RF))RF=FONTS[0];
 const setFont=()=>document.documentElement.style.setProperty("--rf",'"'+RF+'"');setFont();
 // précharge pour l'usage hors connexion
 document.fonts&&FONTS.forEach(f=>document.fonts.load('500 1em "'+f+'"').catch(()=>{}));
 function theme(){const d=TH==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):TH;document.documentElement.dataset.theme=d;
- document.querySelector('meta[name=theme-color]').content=d==="light"?"#f2f2f7":d==="abstract"?"#0b0816":"#000000"}
+ document.querySelector('meta[name=theme-color]').content=d==="light"?"#f2f2f7":d==="abstract"?"#0b0816":"#000000";bandTint()}
 theme();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",theme);
 
 // ---------- Navigation : barre extensible ----------
@@ -486,7 +496,7 @@ function drawLib(){
 document.addEventListener("pointerdown",e=>{if(fmo&&!e.target.closest("#fm,#fb")){fmo=false;const m=q("fm");if(m){m.hidden=true;q("fb").setAttribute("aria-expanded","false")}}});
 // ---------- Lecteur de transcription ----------
 // Ouvre une bande : plusieurs transcriptions → feuille de choix d'abord ; une seule → directement.
-function openBande(b){if(!b)return;if(b.tr.length>1)trSheet(b,h=>openReader(b,h));else openReader(b,b.tr[0][0])}
+function openBande(b){if(!b)return;bandOf(b);if(b.tr.length>1)trSheet(b,h=>openReader(b,h));else openReader(b,b.tr[0][0])}
 // TEXTE DE DÉMONSTRATION (fictif) tant que la vraie source n'est pas branchée
 const POOL=["Il y a des moments où le silence en dit plus que les mots.","Ce que l'on reçoit dans le calme, on le garde pour les jours difficiles.","Une promesse n'est pas un souvenir : elle regarde devant.","La patience n'est pas une attente vide, c'est une confiance qui travaille.","Chaque lumière commence par un petit point dans la nuit.","Celui qui écoute vraiment entend aussi ce qui n'est pas dit.","On ne mesure pas la foi à la force de la voix, mais à la fidélité des pas.","Rien de ce qui est semé avec droiture ne reste sans moisson.","Le chemin paraît long, mais il se parcourt un pas après l'autre.","Ce qui semblait contradictoire se rejoint quand on prend du recul.","Il suffit parfois d'une seule phrase pour changer une journée entière.","La vérité n'a pas besoin d'être criée pour être entendue.","Nous avons tous besoin de revenir à l'essentiel.","Ce jour-là, tout fut simple, et c'est cela qui marqua les esprits."];
 function seed(s){let a=2166136261;for(const c of s)a=Math.imul(a^c.charCodeAt(0),16777619);return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -730,7 +740,7 @@ function stepHit(dir,first){const n=R.hit.length,c=R.d.querySelector(".rcn");c.t
 // lueurs ambiantes : teinte de la pochette, qui dérive et change de section en section
 function amb(i){if(!R)return;if(!R.pi){let c=-1,l=null;R.pi=R.secs.map(x=>(x.pn!==l&&(c++,l=x.pn),c))}i=R.pi[i]!=null?R.pi[i]:i;
  // intro = teinte de la pochette ; ensuite pas de 24° toujours dans le même sens (couleurs voisines, fondu harmonieux)
- const hue=(R.h+(R.in?0:(i+1)*24))%360;R.bh=R.bh==null?hue:R.bh+((hue-R.bh)%360+540)%360-180;R.d.style.setProperty("--bh",R.bh.toFixed(1));R.d.style.setProperty("--bl",R.in?"10%":"2.5%");
+ const hue=(R.h+(R.in?0:(i+1)*24))%360;R.bh=R.bh==null?hue:R.bh+((hue-R.bh)%360+540)%360-180;R.d.style.setProperty("--bh",R.bh.toFixed(1));bandTint(R.bh);R.d.style.setProperty("--bl",R.in?"10%":"2.5%");
  const a=R.d.querySelector(".amb"),P=[0,-22,24];[0,1,2].forEach(k=>{const e=a.children[k],h=(Math.round(hue+P[k]+Math.sin(i*2.1+k*1.7)*8)+720)%360;
  // teinte « déroulée » : on prend toujours le chemin le plus court sur le cercle (pas de tour complet de 350° à 10°) ; --hu est animée en CSS (@property)
  if(e._h==null){e._h=h;e.style.transition="none";e.style.setProperty("--hu",h);e.offsetWidth;e.style.transition=""}
@@ -796,7 +806,7 @@ q("ob").onclick=async()=>{try{
  if(OUT.webkitShowPlaybackTargetPicker)return OUT.webkitShowPlaybackTargetPicker();
  const m=navigator.mediaDevices;if(m&&m.selectAudioOutput){const d=await m.selectAudioOutput();if(OUT.setSinkId)await OUT.setSinkId(d.deviceId);return toast("Sortie : "+(d.label||"sélectionnée"))}
  toast("Changez la sortie dans le volet média du téléphone")}catch(e){if(e.name!=="NotAllowedError"&&e.name!=="AbortError")toast("Sortie indisponible")}};
-function drawRadio(){if(!RD)rdLoad(BANDES.find(x=>x.tx)||BANDES[0]);const b=RD.b,v=q("vRadio"),c=cover(b),m=/hsl\((\d+)/.exec(DC[c]||"");v.style.setProperty("--h",m?m[1]:28);if(!m)domCol(c,()=>{if(RD&&RD.b===b)drawRadio()});
+function drawRadio(){if(!RD)rdLoad(BANDES.find(x=>x.tx)||BANDES[0]);const b=RD.b;bandOf(b);const v=q("vRadio"),c=cover(b),m=/hsl\((\d+)/.exec(DC[c]||"");v.style.setProperty("--h",m?m[1]:28);if(!m)domCol(c,()=>{if(RD&&RD.b===b)drawRadio()});
  v.innerHTML=`<div class="rdA" id="rdPg"><div class="rdCv" style="background-image:url(${esc(c)})"></div><div class="rdI"><h2>${esc(b.t)}</h2><p>${code(b,RD.hs)} · ${dfr(b.d)}<br>${esc(b.lf||b.lieu)}</p><p>${esc(b.sm)}</p><button id="rdRd">Ouvrir en mode lecture</button></div></div><div class="rdDots" aria-hidden="true"><i class="on"></i><i></i></div>
 <button class="rdL" id="rdL" aria-label="Agrandir la transcription"></button>
 <div class="rdC"><button class="rdT" id="rdT"><small>William Marrion Branham · ${code(b,RD.hs)}</small><b>${esc(b.t)}</b></button>

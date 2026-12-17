@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.44";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.45";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -791,7 +791,7 @@ async function rdToLib(b){if(rdGo)return;rdGo=true;const wait=t=>new Promise(r=>
 function rdSeek(d){RD.t=Math.min(RD.du,Math.max(0,RD.t+d));rdPaint()}
 // Sortie audio : sélecteur du système (AirPlay/Bluetooth sur iOS, choix de sortie ailleurs si le navigateur le permet)
 const OUT=new Audio("data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==");OUT.setAttribute("x-webkit-airplay","allow");
-q("ob").innerHTML=SV('<path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><path d="m12 15 5 6H7z"/>');
+q("ob").innerHTML=SV('<path d="M7.6 15.4a6.2 6.2 0 1 1 8.8 0"/><path d="M4.9 18.1a10 10 0 1 1 14.2 0"/><path d="m12 13.5 5 7H7z" fill="currentColor" stroke-width="1.5"/>');
 q("ob").onclick=async()=>{try{
  if(OUT.webkitShowPlaybackTargetPicker)return OUT.webkitShowPlaybackTargetPicker();
  const m=navigator.mediaDevices;if(m&&m.selectAudioOutput){const d=await m.selectAudioOutput();if(OUT.setSinkId)await OUT.setSinkId(d.deviceId);return toast("Sortie : "+(d.label||"sélectionnée"))}

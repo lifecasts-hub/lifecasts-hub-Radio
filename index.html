@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.48";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.49";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -59,7 +59,7 @@ svg.f{fill:currentColor;stroke:none}
 .tbw[data-s=s] #tabs button span{opacity:0;max-height:0;margin-top:0}
 #sr{position:relative;width:66px;overflow:hidden}
 .tbw[data-s=s] #sr{width:calc(100% - 76px)}
-#ob{width:66px;display:grid;place-items:center;color:var(--ink)}#ob[hidden]{display:none}#ob svg{width:27px;height:27px}
+#ob{width:66px;display:grid;place-items:center;color:var(--ink)}#ob[hidden]{display:none}#ob{position:relative}.swg{position:absolute;left:50%;top:50%;margin:-13.5px;width:27px;height:27px;pointer-events:none}#ob svg{width:27px;height:27px}
 #srB{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .2s}
 #srB .i{width:27px;height:27px}
 .tbw[data-s=s] #srB{opacity:0;pointer-events:none}
@@ -380,12 +380,20 @@ q("srM").onclick=()=>toast("Recherche vocale bientôt disponible");
 q("srI").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
 document.addEventListener("pointerdown",e=>{if(bar.dataset.s==="o"&&!e.target.closest("#tabs"))setBar("c")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&bar.dataset.s!=="c")setBar("c")});
+// Bouton rond : la sortie audio et la recherche se relaient en fondu tournant
+let onR=null;
+function swapBtn(r){const sr=q("sr"),ob=q("ob"),anim=onR!==null&&onR!==r&&!RM.matches&&!!sr.animate;onR=r;sr.hidden=r;ob.hidden=!r;
+ bar.querySelectorAll(".swg").forEach(g=>g.remove());if(!anim)return;
+ const inB=r?ob:sr,inI=inB.querySelector(r?"svg":"#srB"),g=(r?sr:ob).querySelector(r?"#srB svg":"svg").cloneNode(true),o={duration:420,easing:"cubic-bezier(.32,.72,0,1)"};
+ g.classList.add("swg");inB.append(g);
+ g.animate([{opacity:1,transform:"none"},{opacity:0,transform:"rotate(90deg) scale(.3)"}],{...o,fill:"forwards"}).onfinish=()=>g.remove();
+ inI.animate([{opacity:0,transform:"rotate(-90deg) scale(.3)"},{opacity:1,transform:"none"}],o)}
 function go(t){tab=t;ls.s("rd.tab",t);render();scrollTo(0,0)}
 function render(){
  q("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));
  ["radio","lib","acc"].forEach(t=>{const v=q(t==="acc"?"vAcc":t==="lib"?"vLib":"vRadio");v.hidden=t!==tab});
  q("srI").placeholder=PH[tab];q("srI").value="";
- q("sr").hidden=tab==="radio";q("ob").hidden=tab!=="radio";bar.classList.toggle("onR",tab==="radio");
+ swapBtn(tab==="radio");bar.classList.toggle("onR",tab==="radio");
  if(tab==="radio")drawRadio();else theme();
  if(tab==="lib")drawLib();
  if(tab==="acc"){drawAcct();drawSet()}}

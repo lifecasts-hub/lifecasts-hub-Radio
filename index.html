@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.46";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.47";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -187,7 +187,10 @@ select.ab{appearance:auto}
 .rnt{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 22px);text-align:center;font-size:12px;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.55)}
 .rn .rh{animation:none}.rn.arm .rc{animation:rnp 2.2s ease-in forwards}@keyframes rnp{to{transform:scale(1.06);box-shadow:0 30px 90px var(--rg,rgba(255,77,106,.5))}}
 .rgo{display:inline-flex;align-items:center;gap:8px}.rgo svg{width:18px;height:18px;transform:rotate(-90deg);fill:none;stroke-width:3;stroke-linecap:round}.rgo .bg{stroke:rgba(255,255,255,.25)}.rgo .fg{stroke:#fff;stroke-dasharray:50.3;stroke-dashoffset:50.3}.rn.arm .fg{animation:rnr 2.2s linear forwards}@keyframes rnr{to{stroke-dashoffset:0}}
-.iris{position:fixed;z-index:901;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,transparent 96%,hsla(var(--h),95%,72%,.85) 99%,transparent 100%);will-change:transform}
+.iris{position:fixed;z-index:901;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,transparent 78%,hsla(var(--h),90%,60%,.05) 86%,hsla(var(--h),92%,64%,.22) 93%,hsla(var(--h),95%,72%,.6) 98.5%,transparent 100%);filter:blur(5px);will-change:transform}
+@property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
+.rim{position:fixed;z-index:900;pointer-events:none;box-sizing:border-box;padding:2px;border-radius:var(--rr,24px);background:conic-gradient(from var(--ra),hsla(var(--h1),90%,62%,0),hsl(var(--h2) 95% 70%),hsl(var(--h3) 90% 62%),hsla(var(--h1),90%,62%,0));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude}
+.rim.g{padding:7px;filter:blur(13px)}
 .rl{margin:12px 0 0;font-size:15px;font-style:italic;line-height:1.35;color:rgba(255,255,255,.7)}
 .rk{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.rk span{padding:6px 13px;border-radius:99px;background:rgba(255,255,255,.12);font-size:13.5px;font-weight:600}
 .rh{margin:34px 0 0;font-size:13.5px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:8px;animation:bob 2s ease-in-out infinite}.rh svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -344,11 +347,12 @@ const save=()=>{S.m=Date.now();ls.s(key(),S);window.fbPush&&fbPush()};
 let TH=localStorage.getItem("rd.theme")||"auto";
 // Ambiance de la bande : l'accent de toute l'app (textes, sélection, boutons, onglet actif) prend la teinte de la bande choisie
 let BH=null;
-function bandTint(h){if(h!=null)BH=h;const s=document.documentElement.style;
+function bandTint(h,sm){if(h!=null)BH=h;const s=document.documentElement.style;s.transition=sm?"":"none";
  if(BH==null){["--acc","--accs","--onacc","--accp"].forEach(k=>s.removeProperty(k));return}
  const lt=document.documentElement.dataset.theme==="light",H=Math.round(((BH%360)+360)%360);
  s.setProperty("--acc",lt?`hsl(${H} 62% 36%)`:`hsl(${H} 78% 68%)`);s.setProperty("--accs",lt?`hsl(${H} 62% 40% / .14)`:`hsl(${H} 78% 64% / .18)`);
- s.setProperty("--onacc",lt?"#fff":`hsl(${H} 50% 9%)`);s.setProperty("--accp",`hsl(${H} 90% 86%)`)}
+ s.setProperty("--onacc",lt?"#fff":`hsl(${H} 50% 9%)`);s.setProperty("--accp",`hsl(${H} 90% 86%)`);if(!sm)document.documentElement.offsetWidth}
+function bandWarm(){setTimeout(()=>{try{BANDES.forEach(b=>domCol(cover(b),()=>{}))}catch(e){}},1500)}
 function bandOf(b){if(!b)return;domCol(cover(b),v=>{const m=/hsl\((\d+)/.exec(v);if(m)bandTint(+m[1])})}
 const FONTS=["Figtree","Geist","Inter","Manrope","Outfit","Onest"];
 let RF=localStorage.getItem("rd.font");if(!FONTS.includes(RF))RF=FONTS[0];
@@ -413,6 +417,7 @@ function domCol(u,cb){if(DC[u])return cb(DC[u]);const im=new Image();im.crossOri
   if(dl){s=dl/(1-Math.abs(2*l-1));h=mx*255===r?((g-b)/255/dl)%6:mx*255===g?(b-r)/255/dl+2:(r-g)/255/dl+4;h=Math.round((h*60+360)%360)}
   const v=`hsl(${h} ${Math.round(Math.min(s,.62)*100)}% ${Math.round(Math.min(Math.max(l*.6,.15),.29)*100)}%)`;DC[u]=v;ls.s("rd.col",DC);cb(v)}catch(e){}};
  im.src=u}
+bandWarm();
 function paint(root){root.querySelectorAll(".rw[data-id],.bc[data-id]").forEach(e=>{const b=BANDES.find(x=>x.id===e.dataset.id);if(b)domCol(cover(b),v=>e.style.setProperty("--rc",v))})}
 const playI=b=>b.a?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>':SV('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/>');
 function bCard(b,op){const hs=trOf(b),multi=b.tr.length>1,bg=`background-image:url(${esc(cover(b))})`;
@@ -740,7 +745,7 @@ function stepHit(dir,first){const n=R.hit.length,c=R.d.querySelector(".rcn");c.t
 // lueurs ambiantes : teinte de la pochette, qui dérive et change de section en section
 function amb(i){if(!R)return;if(!R.pi){let c=-1,l=null;R.pi=R.secs.map(x=>(x.pn!==l&&(c++,l=x.pn),c))}i=R.pi[i]!=null?R.pi[i]:i;
  // intro = teinte de la pochette ; ensuite pas de 24° toujours dans le même sens (couleurs voisines, fondu harmonieux)
- const hue=(R.h+(R.in?0:(i+1)*24))%360;R.bh=R.bh==null?hue:R.bh+((hue-R.bh)%360+540)%360-180;R.d.style.setProperty("--bh",R.bh.toFixed(1));bandTint(R.bh);R.d.style.setProperty("--bl",R.in?"10%":"2.5%");
+ const hue=(R.h+(R.in?0:(i+1)*24))%360;R.bh=R.bh==null?hue:R.bh+((hue-R.bh)%360+540)%360-180;R.d.style.setProperty("--bh",R.bh.toFixed(1));bandTint(R.bh,1);R.d.style.setProperty("--bl",R.in?"10%":"2.5%");
  const a=R.d.querySelector(".amb"),P=[0,-22,24];[0,1,2].forEach(k=>{const e=a.children[k],h=(Math.round(hue+P[k]+Math.sin(i*2.1+k*1.7)*8)+720)%360;
  // teinte « déroulée » : on prend toujours le chemin le plus court sur le cercle (pas de tour complet de 350° à 10°) ; --hu est animée en CSS (@property)
  if(e._h==null){e._h=h;e.style.transition="none";e.style.setProperty("--hu",h);e.offsetWidth;e.style.transition=""}
@@ -784,6 +789,10 @@ function rdSlide(){const old=q("vRadio"),sel=()=>q("tabs").querySelector('[aria-
  old.hidden=false;document.documentElement.style.overflowX="clip";
  lib.animate([{transform:`translateX(${innerWidth}px)`},{transform:"translateX(0)"}],o);
  return old.animate([{transform:"translateX(0)"},{transform:"translateX(-100%)"}],o).finished.then(()=>{old.hidden=tab!=="radio";document.documentElement.style.overflowX=""})}
+// liseré lumineux doux autour d'une carte : anneau fin + halo flou, dégradé conique voisin de la teinte de la bande qui tourne lentement
+function rim(el,h,T){if(RM.matches||!el.animate)return;const r=el.getBoundingClientRect(),br=getComputedStyle(el).borderRadius||"24px";
+ [0,1].forEach(k=>{const g=document.createElement("div"),o=k?.7:1;g.className="rim"+(k?" g":"");g.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;--rr:${br};--h1:${h};--h2:${(h+18)%360};--h3:${(h+342)%360}`;document.body.append(g);
+  g.animate([{opacity:0,"--ra":"0deg"},{opacity:o,offset:.35},{opacity:o,offset:.7},{opacity:0,"--ra":"220deg"}],{duration:T,easing:"ease-in-out"}).onfinish=()=>g.remove()})}
 async function rdToLib(b){if(rdGo)return;rdGo=true;const wait=t=>new Promise(r=>setTimeout(r,t));
  try{vf="";const slid=rdSlide();const el=q("vLib").querySelector(`[data-id="${b.id}"]`);if(!el)return openReader(b,trOf(b));
   const lines=VW==="l",y=Math.max(0,el.getBoundingClientRect().top+scrollY-(innerHeight-el.offsetHeight)/2);
@@ -794,9 +803,8 @@ async function rdToLib(b){if(rdGo)return;rdGo=true;const wait=t=>new Promise(r=>
    await new Promise(ok=>{const step=t=>{if(tab!=="lib")return ok();const k=Math.min(1,Math.max(0,(t-t0)/d));scrollTo(0,y*(k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2));k<1?requestAnimationFrame(step):ok()};requestAnimationFrame(step)})}
   else scrollTo(0,y);
   if(tab!=="lib")return;
-  const off={boxShadow:"0 0 0 0 rgba(244,238,228,0)",filter:"brightness(1)",transform:"scale(1)"},on={boxShadow:"0 0 18px 1px rgba(244,238,228,.3)",filter:"brightness(1.2)",transform:"scale(1.01)"};
-  el.animate([off,{...on,offset:.35},{...on,offset:.75},off],{duration:600});
-  await wait(360);if(tab!=="lib")return;
+  rim(el,BH!=null?BH:340,900);
+  await wait(480);if(tab!=="lib")return;
   const r=el.getBoundingClientRect();openReader(b,trOf(b),null,RM.matches?{fade:1}:{sw:{x:r.left+r.width/2,y:r.top+r.height/2,t:520}})}finally{rdGo=false}}
 function rdSeek(d){RD.t=Math.min(RD.du,Math.max(0,RD.t+d));rdPaint()}
 // Sortie audio : sélecteur du système (AirPlay/Bluetooth sur iOS, choix de sortie ailleurs si le navigateur le permet)
@@ -850,7 +858,7 @@ function goNext(){const r=R;if(!r||!r.nx||r.go)return;disarm();r.go=1;const n=r.
 function irisIn(d,p){d.classList.add("on");if(RM.matches||!d.animate)return;
  const W=innerWidth,H=innerHeight,Rr=Math.hypot(Math.max(p.x,W-p.x),Math.max(p.y,H-p.y)),T=p.t||1000,E="cubic-bezier(.7,0,.2,1)";
  d.animate([{clipPath:`circle(0px at ${p.x}px ${p.y}px)`},{clipPath:`circle(${Rr}px at ${p.x}px ${p.y}px)`}],{duration:T,easing:E});
- const g=document.createElement("div");g.className="iris";g.style.cssText=`left:${p.x-Rr}px;top:${p.y-Rr}px;width:${2*Rr}px;height:${2*Rr}px;--h:${R?R.h:340}`;document.body.append(g);
+ const g=document.createElement("div");g.className="iris";g.style.cssText=`left:${p.x-Rr}px;top:${p.y-Rr}px;width:${2*Rr}px;height:${2*Rr}px;--h:${R?R.h:BH!=null?BH:340}`;document.body.append(g);
  g.animate([{transform:"scale(0)",opacity:1},{transform:"scale(1)",opacity:.15}],{duration:T,easing:E}).onfinish=()=>g.remove()}
 // changer de transcription (SHP / VGR) depuis l'intro : le lecteur est rouvert sur l'autre maison
 function swapHouse(h){const r=R;if(!r||h===r.hs)return;getUnits(r.b,h).then(u=>{if(R!==r)return;if(!u)return toast("Texte indisponible");const hist=r.hist.slice(0,-1);closeReader({fade:1});openReader(r.b,h,u,{fade:1,hist})})}

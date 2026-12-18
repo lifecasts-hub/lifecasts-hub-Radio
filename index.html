@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
-<script>/*LC-OTA*/(function(){var B="0.9.56";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.57";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -619,6 +619,7 @@ function openReader(b,hs,U,o){
  const tr=b.tr.find(x=>x[0]===hs)||b.tr[0],cv=tr[1],secs=[],key=b.id+"."+hs,d=document.createElement("div");
  R={b,hs,secs,key,d,q:"",hit:[],hi:-1,i:0,in:1,h:345,hist:[...(o&&o.hist||[]),b.id]};R.nx=protocole(b,R.hist);
  d.className="rd";d.dataset.b="c";
+ {const tm=document.querySelector("meta[name=theme-color]");R.tc=tm.content;R.ti=setInterval(()=>{try{tm.content=getComputedStyle(d).backgroundColor}catch(e){}},200)}
  d.innerHTML=`<div class="amb"><i></i><i></i><i></i></div><button class="rx" aria-label="Fermer">${RS("x")}</button>`
  +`<div class="rs"><section class="r0"><div class="rc" style="background-image:url(${esc(cv)})"></div><h1>${esc(b.t)}</h1><div class="rm"><button class="th logo rmh${b.tr.length>1?" m":""}" style="${logoCss(hs)}" aria-label="${b.tr.length>1?"Changer de transcription":HOUSES[hs].n}"></button><span>${HOUSES[hs].n} · ${code(b,hs)}<small>${dfr(b.d)}</small></span></div><p class="rl">${esc(b.lf||b.lieu)}</p><div class="rk">${b.a?`<span>${dur(b.du)}</span>`:""}<span>${new Set(U.map(u=>u.pn)).size} paragraphes</span></div><p class="rh">${RS("dn")}Faites défiler</p></section>`
  +`</div>`
@@ -799,7 +800,7 @@ function rdResume(fade){const p=ls.g("rd.pos",null),b=p&&BANDES.find(x=>x.id===p
  getUnits(b,hs).then(u=>{if(!u||R)return toast("Texte indisponible");openReader(b,hs,u,fade?{fade:1}:undefined);if(R){R.hold=1;setTimeout(()=>{if(R)R.hold=0},900);rdJump(p);q("rsm").hidden=true}})}
 function rsmDraw(){let e=q("rsm");if(!e){e=document.createElement("div");e.id="rsm";e.innerHTML=`<button class="rsb"><b>Reprendre la lecture</b><span></span></button><button class="rsd" aria-label="Ignorer">${RS("x")}</button>`;document.body.append(e);e.querySelector(".rsb").onclick=()=>rdResume(0);e.querySelector(".rsd").onclick=()=>{try{localStorage.removeItem("rd.pos")}catch(x){}e.hidden=true}}
  const p=ls.g("rd.pos",null),b=p&&BANDES.find(x=>x.id===p.id);e.hidden=!b||!!R||tab==="acc";if(b)e.querySelector("span").textContent=b.t+" · "+(HOUSES[p.hs]?HOUSES[p.hs].n:"")}
-function closeReader(o){if(!R)return;disarm();auStop();const r=R;clearSel();document.removeEventListener("selectionchange",r.sc);r.vv&&visualViewport.removeEventListener("resize",r.vv);r.io&&r.io.disconnect();removeEventListener("resize",r.rz);
+function closeReader(o){if(!R)return;clearInterval(R.ti);document.querySelector("meta[name=theme-color]").content=R.tc;disarm();auStop();const r=R;clearSel();document.removeEventListener("selectionchange",r.sc);r.vv&&visualViewport.removeEventListener("resize",r.vv);r.io&&r.io.disconnect();removeEventListener("resize",r.rz);
  q("rI")&&q("rI").blur();if(o&&(o.sw||o.fade)){const x=r.d.querySelector("#rI");x&&x.removeAttribute("id");R=null;setTimeout(()=>r.d.remove(),o.sw?1100:520);return}r.d.classList.remove("on");R=null;setTimeout(()=>r.d.remove(),640)}
 // ---------- Défilement sans fin : bande suivante (LE PROTOCOLE) ----------
 // PROVISOIRE : proximité (même lieu, années voisines, même type) + tirage pondéré. À remplacer par l'algorithme de diffusion de la Radio.

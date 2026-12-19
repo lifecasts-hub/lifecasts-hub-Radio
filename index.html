@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
 <script>["gesturestart","gesturechange","gestureend"].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));document.addEventListener("touchmove",x=>{if(x.touches.length>1)x.preventDefault()},{passive:false})</script>
-<script>/*LC-OTA*/(function(){var B="0.9.64";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.65";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -74,7 +74,7 @@ svg.f{fill:currentColor;stroke:none}
 #srI::placeholder{color:var(--mut)}#srI::-webkit-search-cancel-button{display:none}
 #srM{display:grid;place-items:center;width:38px;height:38px;color:var(--ink)}#srM .i{width:20px;height:20px;color:var(--ink)}
 /* ---- Compte ---- */
-.rsm{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 6px;padding:11px 16px;border-radius:16px;background:var(--fill);color:var(--ink);text-align:left}.rsm div{min-width:0;flex:1}.rsm b{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}.rsm span{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rsm svg{width:18px;height:18px;flex:none;opacity:.6}
+.rsm{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 6px;padding:11px 20px;border-radius:999px;background:var(--fill);background:color-mix(in srgb,var(--acc) 15%,transparent);border:1px solid color-mix(in srgb,var(--acc) 34%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 22px color-mix(in srgb,var(--acc) 16%,transparent);color:var(--ink);text-align:left;-webkit-tap-highlight-color:transparent;transition:transform .15s}.rsm:active{transform:scale(.98)}.rsm div{min-width:0;flex:1}.rsm b{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}.rsm span{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rsm svg{width:18px;height:18px;flex:none;opacity:.6}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);z-index:2147483600;background:rgba(30,30,32,.92);color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;max-width:88vw}
 #vAcc{padding:6px 16px 0}
 #vAcc>*{max-width:640px;margin-left:auto;margin-right:auto}
@@ -800,7 +800,7 @@ function amb(i){if(!R)return;if(!R.pi){let c=-1,l=null;R.pi=R.secs.map(x=>(x.pn!
  e.style.translate=`${Math.round(Math.sin(i*1.7+k*2.3)*7)}vmax ${Math.round(Math.cos(i*1.3+k*1.9)*7)}vmax`})}
 // ---------- Reprise de lecture : position mémorisée (rd.pos), réouverture au lancement, pastille « Reprendre » ----------
 const savePos=(open,force)=>{if(!R||(R.hold&&!force))return;const s=R.in?null:R.secs[R.i];ls.s("rd.pos",{id:R.b.id,hs:R.hs,u:s?s.u:null,o:s?s.o:0,open:open?1:0})};
-const rdJump=at=>{if(!R||!at||at.u==null)return;const rs=R.d.querySelector(".rs"),i=R.secs.findIndex(s=>s.u===at.u&&s.o+s.t.length>at.o),el=i>=0&&rs.querySelector('.rp[data-i="'+i+'"]');if(el)el.scrollIntoView({behavior:"instant"})};
+const rdJump=at=>{if(!R||!at||at.u==null)return;const rs=R.d.querySelector(".rs"),i=R.secs.findIndex(s=>s.u===at.u&&s.o+s.t.length>at.o),el=i>=0&&rs.querySelector('.rp[data-i="'+i+'"]');if(el){rs.scrollTo({top:rs.scrollTop+el.getBoundingClientRect().top-rs.getBoundingClientRect().top,behavior:"instant"});scrollTo(0,0);R.d.scrollTop=0}};
 function rdResume(fade){const p=ls.g("rd.pos",null),b=p&&BANDES.find(x=>x.id===p.id);if(!b||R||RL)return;const hs=b.tr.some(x=>x[0]===p.hs)?p.hs:b.tr[0][0];bandOf(b);
  getUnits(b,hs).then(u=>{if(!u||R)return (hap("err"),toast("Texte indisponible"));openReader(b,hs,u,fade?{fade:1}:undefined);if(R){R.hold=1;setTimeout(()=>{if(R)R.hold=0},900);rdJump(p);}})}
 function closeReader(o){if(!R)return;if(!(o&&(o.sw||o.fade)))hap("close");clearInterval(R.ti);document.querySelector("meta[name=theme-color]").content=R.tc;document.documentElement.style.background="";disarm();auStop();const r=R;clearSel();document.removeEventListener("selectionchange",r.sc);r.vv&&visualViewport.removeEventListener("resize",r.vv);r.io&&r.io.disconnect();removeEventListener("resize",r.rz);

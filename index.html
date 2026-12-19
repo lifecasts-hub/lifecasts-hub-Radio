@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
 <script>["gesturestart","gesturechange","gestureend"].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));document.addEventListener("touchmove",x=>{if(x.touches.length>1)x.preventDefault()},{passive:false})</script>
-<script>/*LC-OTA*/(function(){var B="0.9.66";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.67";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -74,7 +74,7 @@ svg.f{fill:currentColor;stroke:none}
 #srI::placeholder{color:var(--mut)}#srI::-webkit-search-cancel-button{display:none}
 #srM{display:grid;place-items:center;width:38px;height:38px;color:var(--ink)}#srM .i{width:20px;height:20px;color:var(--ink)}
 /* ---- Compte ---- */
-.rsm{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 4px;padding:6px 18px;border-radius:999px;background:var(--fill);background:color-mix(in srgb,var(--ink) 8%,transparent);border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);text-align:left;-webkit-tap-highlight-color:transparent;transition:transform .15s}.rsm:active{transform:scale(.98)}.rsm div{min-width:0;flex:1}.rsm b{display:block;font-size:10px;line-height:1.3;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);opacity:.55}.rsm span{display:block;font-size:14px;line-height:1.3;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rsm svg{width:16px;height:16px;flex:none;opacity:.5}
+.rsm{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 0;padding:8px 20px;border-radius:999px;background:var(--fill);background:color-mix(in srgb,var(--ink) 8%,transparent);border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);text-align:left;-webkit-tap-highlight-color:transparent;transition:transform .15s}.rsm:active{transform:scale(.98)}.rsm div{min-width:0;flex:1}.rsm b{display:block;font-size:10px;line-height:1.3;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);opacity:.55}.rsm span{display:block;font-size:14px;line-height:1.3;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rsm svg{width:16px;height:16px;flex:none;opacity:.5}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);z-index:2147483600;background:rgba(30,30,32,.92);color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;max-width:88vw}
 #vAcc{padding:6px 16px 0}
 #vAcc>*{max-width:640px;margin-left:auto;margin-right:auto}
@@ -104,10 +104,10 @@ select.ab{appearance:auto}
 /* ---- Librairie : cartes pleine largeur façon App Store (une carte = une bande) ---- */
 #vLib{padding:6px 16px 0}#vLib>*{max-width:640px;margin-left:auto;margin-right:auto}
 #vLib h1{font-size:34px;font-weight:800;letter-spacing:-.025em;margin:6px 0 12px}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 auto 4px}.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 auto}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border-radius:999px;padding:7px 15px;font-size:14px;font-weight:500;background:var(--fill);color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.ls{margin:28px 4px 14px}.ls h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.015em}.ls p{margin:2px 0 0;font-size:15px;color:var(--mut)}
+.ls{margin:24px 0 16px}.ls h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.015em}.ls p{margin:2px 0 0;font-size:15px;color:var(--mut)}
 #vLib{position:relative}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 12px}.hd h1{margin:0!important}
 .rb{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--fill);color:var(--ink);flex:none}.rb .i{width:20px;height:20px}.rb[aria-expanded=true]{background:var(--ink);color:var(--bg)}

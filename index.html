@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
 <script>["gesturestart","gesturechange","gestureend"].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));document.addEventListener("touchmove",x=>{if(x.touches.length>1)x.preventDefault()},{passive:false})</script>
-<script>/*LC-OTA*/(function(){var B="0.9.78";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.79";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -668,6 +668,15 @@ function openReader(b,hs,U,o){if(!o||(!o.sw&&!o.fade))hap("open");
  rs.addEventListener("click",e=>{if(e.target.closest(".rn"))goNext()});
  if(R.nx){const nc=cover(R.nx.b);domCol(nc,()=>{});(new Image).src=nc;setTimeout(()=>R&&R.d===d&&getUnits(R.nx.b,R.nx.hs),1500)}
  const less=()=>{if(R&&("mrg".includes(d.dataset.b)&&d.dataset.b!=="c"))setMode("c")};rs.addEventListener("scroll",less,{passive:true});rs.addEventListener("click",less);
+ // appui maintenu sur le texte : mode sélection, avec la phrase visée déjà choisie
+ let lt=0,lxy,held=0;const stop=()=>{clearTimeout(lt);lt=0;if(held===1)held=Date.now()};
+ rs.addEventListener("pointerdown",e=>{stop();held=0;const x=e.target.closest(".rp.cur .tx");if(!x||d.dataset.b!=="c"||!e.isPrimary||e.button)return;lxy=[e.clientX,e.clientY];
+  lt=setTimeout(()=>{if(!R||R.d!==d||d.dataset.b!=="c")return;held=1;tap=null;setMode("t");togglePick(x,lxy[0],lxy[1])},450)});
+ rs.addEventListener("pointermove",e=>{if(lt&&Math.hypot(e.clientX-lxy[0],e.clientY-lxy[1])>10)stop()});
+ ["pointerup","pointercancel","scroll"].forEach(t=>rs.addEventListener(t,stop,{passive:true}));
+ rs.addEventListener("contextmenu",e=>{if(held)e.preventDefault()});
+ // le clic qui suit le relâchement ne doit pas désélectionner la phrase
+ rs.addEventListener("click",e=>{if(held===1||Date.now()-held<400){held=0;e.stopImmediatePropagation()}},true);
  // double toucher : j'aime la section (sans jamais retirer le j'aime), avec cœur et paillettes
  let tap=null;rs.addEventListener("click",e=>{if(d.dataset.b!=="c"||!e.target.closest(".rp.cur"))return tap=null;const p=tap;tap={t:Date.now(),x:e.clientX,y:e.clientY};if(!p||tap.t-p.t>320||Math.hypot(tap.x-p.x,tap.y-p.y)>40)return;tap=null;
   const h=d.querySelector(".rdbn .lk");if(!h.classList.contains("on"))h.click();else{hap("like");h.classList.remove("pop");h.offsetWidth;h.classList.add("pop")}burst(d,e.clientX,e.clientY)});

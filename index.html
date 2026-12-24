@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
 <script>["gesturestart","gesturechange","gestureend"].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));document.addEventListener("touchmove",x=>{if(x.touches.length>1)x.preventDefault()},{passive:false})</script>
-<script>/*LC-OTA*/(function(){var B="0.9.73";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.74";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -735,7 +735,7 @@ const EGGS=[{f:"#ff4d6a",g:"rgba(255,77,106,.6)",rg:"#ff8da0",s:112,st:34,sc:ROS
  {f:"#ff4d6a",g:"rgba(255,77,106,.6)",rg:"#ff8da0",s:112,st:34,sc:ROSE,n:70,cc:VIF,k:1},
  {book:1,f:"#fff",g:"rgba(0,0,0,.45)",rg:"#e9c46a",s:104,st:12,sc:GOLD,n:22,cc:GOLD,k:.7}];
 let egN=0,egAt=3,egI=+localStorage.getItem("rd.eg")||0;
-function nextEgg(){if(++egN<egAt)return null;egN=0;egAt=3+Math.floor(Math.random()*4);localStorage.setItem("rd.eg",++egI);return egI%9?EGGS[(egI-Math.floor(egI/9)-1)%EGGS.length]:{amen:1}}
+function nextEgg(){if(++egN<egAt)return null;egN=0;egAt=3+Math.floor(Math.random()*4);localStorage.setItem("rd.eg",++egI);return egI%5?EGGS[egI%5-1]:{amen:1}}
 function egg(d,x,y,v){if(v.amen){hap(navigator.vibrate?MASSAGE:"like");return amen(d)}const f=document.createElement("div"),r=d.getBoundingClientRect(),calm=RM.matches,R2=Math.random;f.className="fx eg";f.style.cssText=`left:${x-r.left}px;top:${y-r.top}px;--f:${v.f};--g:${v.g};--rg:${v.rg};--s:${v.s}px`;
  f.innerHTML=v.book?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 7.600C9 5.900 5.800 5.400 2.400 6a.8.8 0 0 0-.7.800v11.300c0 .5.4.9.9.8 3.300-.5 6.200.1 8.800 1.800Z"/><path d="M12.600 7.600C15 5.900 18.200 5.400 21.600 6a.8.8 0 0 1 .7.800v11.300c0 .5-.4.9-.9.8-3.300-.5-6.2.1-8.800 1.800Z"/><path style="fill:#e9c46a" d="M15.400 5.700h2.800v8l-1.400-1.300-1.4 1.300Z"/></svg>':RS("heart");
  d.append(f);const tilt=R2()*30-15,h=(s,r)=>`scale(${s}) rotate(${r}deg)`;

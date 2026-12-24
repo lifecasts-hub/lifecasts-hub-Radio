@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
 <script>["gesturestart","gesturechange","gestureend"].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));document.addEventListener("touchmove",x=>{if(x.touches.length>1)x.preventDefault()},{passive:false})</script>
-<script>/*LC-OTA*/(function(){var B="0.9.76";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.77";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -934,7 +934,7 @@ function nextHtml(n){const b=n.b,hs=n.hs;
  return `<section class="r0 rn"><small class="rnt">À SUIVRE</small><div class="rc" style="background-image:url(${esc(cover(b))})"></div><h1>${esc(b.t)}</h1><div class="rm"><i class="th logo" style="${logoCss(hs)}"></i><span>${HOUSES[hs].n} · ${code(b,hs)}<small>${dfr(b.d)}</small></span></div><p class="rl">${esc(b.lf||b.lieu)}</p><div class="rk">${b.a?`<span>${dur(b.du)}</span>`:""}<span class="rgo"><svg viewBox="0 0 20 20"><circle class="bg" cx="10" cy="10" r="8"/><circle class="fg" cx="10" cy="10" r="8"/></svg>Bande suivante</span></div><p class="rh">${RS("dn")}Touchez pour continuer</p></section>`}
 function armNext(){if(!R||!R.nx||R.go||R.at)return;const rn=R.d.querySelector(".rn");if(!rn)return;
  const m=/hsl\((\d+)/.exec(DC[cover(R.nx.b)]||"");if(m){R.h0=R.h;R.h=+m[1];R.in=1;amb(R.i);rn.style.setProperty("--rg",`hsl(${m[1]} 70% 45% / .55)`)}
- rn.classList.add("arm");R.ah=[0,750,1500].map((t,i)=>setTimeout(()=>hap([5,9,14][i]),t));R.at=setTimeout(goNext,2250)}
+ rn.classList.add("arm");R.ah=[];R.at=setTimeout(goNext,2250)}
 function disarm(){if(!R||!R.at)return;clearTimeout(R.at);R.at=0;(R.ah||[]).forEach(clearTimeout);R.ah=0;if(R.h0!=null){R.h=R.h0;R.h0=null;R.in=0;amb(R.i)}const rn=R.d.querySelector(".rn");rn&&rn.classList.remove("arm")}
 function goNext(){const r=R;if(!r||!r.nx||r.go)return;disarm();r.go=1;hap("next");const n=r.nx,el=r.d.querySelector(".rn .rc");if(!el){r.go=0;return}const bb=el.getBoundingClientRect(),p={x:bb.left+bb.width/2,y:bb.top+bb.height/2};
  getUnits(n.b,n.hs).then(u=>{if(R!==r)return;if(!u){r.go=0;return (hap("err"),toast("Texte indisponible"))}
@@ -961,7 +961,7 @@ const HP={tick:10,sec:5,tab:6,mode:6,tap:8,sheet:8,pick:10,long:12,close:8,open:
  hl:[8,28,14],unhl:16,note:[10,30,10,30,18],copy:[10,30,10],like:35,unlike:8,
  err:[28,50,28],warn:[20,40,20],ok:[10,40,10,40,22],
  play:25,pause:8,seek:[6,30,6],seekF:[6,30,6,30,6],speed:6,sleep:[10,40,10],slide:20,
- next:[10,90,14,90,18,90,24,90,32,90,44]};
+ next:25};
 // « massage » : trois vagues d'impulsions qui montent puis redescendent (≈ 3 s), suivies de deux battements
 const MASSAGE=(()=>{const p=[],w=[10,16,24,34,48,64,48,34,24,16];for(let n=0;n<3;n++)w.forEach(on=>p.push(on,Math.max(18,70-on)));p.push(90,90,140);return p})();
 // iOS (Safari 17.4+) : pas de vibrate ; un interrupteur natif <input switch> cliqué donne un tick haptique

@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
 <script>["gesturestart","gesturechange","gestureend"].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));document.addEventListener("touchmove",x=>{if(x.touches.length>1)x.preventDefault()},{passive:false})</script>
-<script>/*LC-OTA*/(function(){var B="0.9.83";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.84";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -168,9 +168,11 @@ select.ab{appearance:auto}
 .shp .tr .chv{width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 /* ---- Lecteur : défilement vertical façon Reels, texte en très grand ---- */
 @property --bh{syntax:"<number>";inherits:false;initial-value:345}@property --bl{syntax:"<percentage>";inherits:false;initial-value:10%}
-.rd{position:absolute;top:0;left:0;width:100%;height:100lvh;z-index:900;background:hsl(var(--bh) var(--bs,0%) var(--bl));color:#fff;overflow:hidden;--e:cubic-bezier(.32,.72,0,1);border-radius:34px 34px 0 0;transform:translateY(100%);transition:transform .62s var(--e),border-radius .62s var(--e),--bh 3.2s ease-in-out,--bl 2s ease-in-out}
+.rd{position:absolute;top:0;left:0;width:100%;height:100lvh;z-index:900;background:hsl(var(--bh) var(--bs,0%) var(--bl));color:#fff;overflow:hidden;--e:cubic-bezier(.32,.72,0,1);border-radius:34px 34px 0 0;transform:translateY(100%);transition:transform .62s var(--e),border-radius .62s var(--e),--bh 3.2s ease-in-out,--bs 3.2s ease-in-out,--sk 3.2s ease-in-out,--bl 2s ease-in-out}
 .rd.on{transform:none;border-radius:0}
 .amb{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+@property --bs{syntax:"<percentage>";inherits:false;initial-value:0%}
+@property --sk{syntax:"<number>";inherits:true;initial-value:1}
 @property --hu{syntax:"<number>";inherits:false;initial-value:340}
 .amb i{--hu:340;--sa:40%;--li:46%;position:absolute;width:95vmax;height:95vmax;border-radius:50%;opacity:.12;background:radial-gradient(closest-side,hsl(var(--hu) calc(var(--sa) * var(--sk,1)) var(--li)),transparent);
  transition:--hu 4.2s ease-in-out,translate 5.5s ease-in-out;animation:drift 21s ease-in-out infinite alternate}
@@ -460,7 +462,7 @@ function domCol(u,cb){if(DC[u])return cb(DC[u]);const im=new Image();im.crossOri
   const v=capCol(x.getImageData(0,0,48,48).data);DC[u]=v;ls.s("rd.col2",DC);cb(v)}catch(e){}};
  im.src=u}
 // teinte + force de la couleur (0 = gris, 1 = couleur franche)
-const hsk=v=>{const m=/hsl\((\d+) (\d+)%/.exec(v||"");return m?[+m[1],Math.min(m[2]/55,1)]:null};
+const hsk=v=>{const m=/hsl\((\d+) (\d+)%/.exec(v||"");return m?[+m[2]?+m[1]:200,Math.min(m[2]/55,1)]:null};
 bandWarm();
 function paint(root){root.querySelectorAll(".rw[data-id],.bc[data-id]").forEach(e=>{const b=BANDES.find(x=>x.id===e.dataset.id);if(b)domCol(cover(b),v=>e.style.setProperty("--rc",v))})}
 const playI=b=>b.a?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>':SV('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/>');
@@ -844,7 +846,7 @@ function stepHit(dir,first){const n=R.hit.length,c=R.d.querySelector(".rcn");c.t
 // lueurs ambiantes : teinte de la pochette, qui dérive et change de section en section
 function amb(i){if(!R)return;if(!R.pi){let c=-1,l=null;R.pi=R.secs.map(x=>(x.pn!==l&&(c++,l=x.pn),c))}i=R.pi[i]!=null?R.pi[i]:i;
  // intro = teinte de la pochette ; ensuite pas de 24° toujours dans le même sens (couleurs voisines, fondu harmonieux)
- const hue=(R.h+(R.in?0:(i+1)*24))%360;R.bh=R.bh==null?hue:R.bh+((hue-R.bh)%360+540)%360-180;R.d.style.setProperty("--bh",R.bh.toFixed(1));const K=R.k==null?1:R.k;bandTint(R.bh,1,K);R.d.style.setProperty("--bs",Math.round(R.in?K*42:K*30)+"%");R.d.style.setProperty("--sk",K.toFixed(2));R.d.style.setProperty("--bl",R.in?"10%":"2.5%");
+ const hue=(R.h+(R.in?0:(i+1)*24))%360;R.bh=R.bh==null?hue:R.bh+((hue-R.bh)%360+540)%360-180;R.d.style.setProperty("--bh",R.bh.toFixed(1));const K=R.in?(R.k==null?1:R.k):Math.max(R.k==null?1:R.k,.8);bandTint(R.bh,1,K);R.d.style.setProperty("--bs",Math.round(R.in?K*42:K*30)+"%");R.d.style.setProperty("--sk",K.toFixed(2));R.d.style.setProperty("--bl",R.in?"10%":"2.5%");
  const a=R.d.querySelector(".amb"),P=[0,-22,24];[0,1,2].forEach(k=>{const e=a.children[k],h=(Math.round(hue+P[k]+Math.sin(i*2.1+k*1.7)*8)+720)%360;
  // teinte « déroulée » : on prend toujours le chemin le plus court sur le cercle (pas de tour complet de 350° à 10°) ; --hu est animée en CSS (@property)
  if(e._h==null){e._h=h;e.style.transition="none";e.style.setProperty("--hu",h);e.offsetWidth;e.style.transition=""}

@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
 <script>["gesturestart","gesturechange","gestureend"].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));document.addEventListener("touchmove",x=>{if(x.touches.length>1)x.preventDefault()},{passive:false})</script>
-<script>/*LC-OTA*/(function(){var B="0.9.90";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.91";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -239,8 +239,9 @@ body.lire>#pg,body.lire>#dock{display:none!important}
 .rdb{position:absolute;z-index:6;left:16px;right:16px;max-width:560px;margin:0 auto;bottom:calc(max(6px,env(safe-area-inset-bottom) - 12px) + var(--kb,0px));height:60px;border-radius:30px;overflow:hidden;color:#fff;
  background:rgba(40,40,46,.62);-webkit-backdrop-filter:blur(30px) saturate(2);backdrop-filter:blur(30px) saturate(2);box-shadow:0 8px 30px rgba(0,0,0,.4),inset 0 .5px 0 rgba(255,255,255,.2);
  transition:height .52s var(--e),border-radius .52s var(--e),bottom .25s}
-/* recherche en haut : le clavier ne cache pas le champ, iOS n'a pas à pousser la page */
-.rd[data-b=s] .rdb{top:calc(env(safe-area-inset-top) + 8px);bottom:auto}.rd[data-b=s] .rx{opacity:0;pointer-events:none}
+/* recherche : au focus le champ est en haut (iOS ne soulève pas la page), puis la barre descend juste au-dessus du clavier */
+.rd.kbw[data-b=s] .rdb{top:calc(env(safe-area-inset-top) + 8px);bottom:auto;opacity:0}.rd.kbw.kbt[data-b=s] .rdb{opacity:1}.rd.kbw.kbt[data-b=s] .rx{opacity:0;pointer-events:none}
+.rd.kbup .rdb{bottom:calc(var(--kb) + 10px)}
 .rdb[data-s=t]{height:212px;border-radius:34px}
 .rdbn{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;transition:opacity .2s,transform .45s var(--e)}
 .rdbn button{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;transition:transform .2s var(--e),background .2s}.rdbn button:active{transform:scale(.88);background:rgba(255,255,255,.12)}
@@ -754,7 +755,9 @@ function openReader(b,hs,U,o){if(!o||(!o.sw&&!o.fade))hap("open");
   else if(t==="nt"){const n=prompt("Note sur ce passage");if(n){hlSel(0,n)}}
   else if(t==="ln")toast("Liens bientôt disponibles")};
  // le clavier ne doit pas masquer la barre
- if(window.visualViewport){R.vv=()=>{const v=visualViewport;d.style.setProperty("--kb",Math.max(0,innerHeight-v.height-v.offsetTop)+"px")};visualViewport.addEventListener("resize",R.vv);R.vv()}
+ if(window.visualViewport){const H=innerHeight,ri=d.querySelector("#rI");let tk;R.vv=()=>{const v=visualViewport,k=Math.max(0,Math.max(H,innerHeight)-v.height-v.offsetTop);d.style.setProperty("--kb",k+"px");d.classList.toggle("kbup",k>150);if(k>150)d.classList.remove("kbw","kbt")};
+  ri.addEventListener("focus",()=>{if(d.classList.contains("kbup"))return;d.classList.add("kbw");clearTimeout(tk);tk=setTimeout(()=>d.classList.add("kbt"),900)});ri.addEventListener("blur",()=>{clearTimeout(tk);d.classList.remove("kbw","kbt")});
+  visualViewport.addEventListener("resize",R.vv);visualViewport.addEventListener("scroll",R.vv);R.vv()}
  R.sc=()=>{const g0=getSel();if(g0){R.ls=g0;R.lt=0}else if(R.ls&&!R.lt)R.lt=Date.now();if(R.d.dataset.b==="t"){const g=curSel(),p=R.d.querySelector(".rpv");const n=picked().length;p.textContent=g?g.t:n?n+(n>1?" phrases sélectionnées":" phrase sélectionnée"):"Touchez une phrase ou sélectionnez du texte";p.classList.toggle("on",!!(g||n))}};
  document.addEventListener("selectionchange",R.sc)}
 // phrases touchées (soulignées en pointillé) : R.pk = [{i,s,e}], dans l'ordre de lecture
@@ -861,12 +864,12 @@ function amb(i){if(!R)return;if(!R.pi){let c=-1,l=null;R.pi=R.secs.map(x=>(x.pn!
 const savePos=(open,force)=>{if(!R||(R.hold&&!force))return;const s=R.in?null:R.secs[R.i];ls.s("rd.pos",{id:R.b.id,hs:R.hs,u:s?s.u:null,o:s?s.o:0,open:open?1:0})};
 const rdJump=at=>{if(!R||!at||at.u==null)return;const rs=R.d.querySelector(".rs"),i=R.secs.findIndex(s=>s.u===at.u&&s.o+s.t.length>at.o),el=i>=0&&rs.querySelector('.rp[data-i="'+i+'"]');if(el){rs.scrollTo({top:rs.scrollTop+el.getBoundingClientRect().top-rs.getBoundingClientRect().top,behavior:"instant"});scrollTo(0,0);R.d.scrollTop=0}};
 // iOS : clavier ou double toucher peuvent laisser la page décalée sous le lecteur → on la ramène à 0 (sauf pendant la saisie)
-const rdPin=()=>{if(!R)return;const a=document.activeElement;if(a&&a.matches("textarea,input:not([type=checkbox]):not([type=range])"))return;const v=window.visualViewport;if(scrollY||(v&&v.offsetTop>0))scrollTo(0,0);if(R.d.scrollTop)R.d.scrollTop=0};
+const rdPin=()=>{if(!R)return;const a=document.activeElement;if(a&&a.id!=="rI"&&a.matches("textarea,input:not([type=checkbox]):not([type=range])"))return;const v=window.visualViewport;if(scrollY||(v&&v.offsetTop>0))scrollTo(0,0);if(R.d.scrollTop)R.d.scrollTop=0};
 addEventListener("scroll",rdPin,{passive:true});addEventListener("focusout",()=>setTimeout(rdPin,350));addEventListener("click",()=>setTimeout(rdPin,80),true);
 window.visualViewport&&["resize","scroll"].forEach(t=>visualViewport.addEventListener(t,()=>setTimeout(rdPin,80)));
 function rdResume(fade){const p=ls.g("rd.pos",null),b=p&&BANDES.find(x=>x.id===p.id);if(!b||R||RL)return;const hs=b.tr.some(x=>x[0]===p.hs)?p.hs:b.tr[0][0];bandOf(b);
  getUnits(b,hs).then(u=>{if(!u||R)return (hap("err"),toast("Texte indisponible"));openReader(b,hs,u,fade?{fade:1}:undefined);if(R){R.hold=1;setTimeout(()=>{if(R)R.hold=0},900);rdJump(p);}})}
-function closeReader(o){if(!R)return;if(!(o&&(o.sw||o.fade)))hap("close");clearInterval(R.ti);document.querySelector("meta[name=theme-color]").content=R.tc;document.documentElement.style.background="";disarm();auStop();const r=R;clearSel();document.removeEventListener("selectionchange",r.sc);r.vv&&visualViewport.removeEventListener("resize",r.vv);r.io&&r.io.disconnect();removeEventListener("resize",r.rz);
+function closeReader(o){if(!R)return;if(!(o&&(o.sw||o.fade)))hap("close");clearInterval(R.ti);document.querySelector("meta[name=theme-color]").content=R.tc;document.documentElement.style.background="";disarm();auStop();const r=R;clearSel();document.removeEventListener("selectionchange",r.sc);r.vv&&visualViewport.removeEventListener("resize",r.vv);r.vv&&visualViewport.removeEventListener("scroll",r.vv);r.io&&r.io.disconnect();removeEventListener("resize",r.rz);
  q("rI")&&q("rI").blur();if(o&&(o.sw||o.fade)){const x=r.d.querySelector("#rI");x&&x.removeAttribute("id");R=null;setTimeout(()=>r.d.remove(),o.sw?1100:520);return}document.body.classList.remove("lire");r.d.classList.remove("on");R=null;setTimeout(()=>r.d.remove(),640);document.documentElement.style.overflow=tab==="radio"?"hidden":"";if(RSY!==null){scrollTo(0,tab==="radio"?0:RSY);RSY=null}}
 // ---------- Défilement sans fin : bande suivante (LE PROTOCOLE) ----------
 // PROVISOIRE : proximité (même lieu, années voisines, même type) + tirage pondéré. À remplacer par l'algorithme de diffusion de la Radio.

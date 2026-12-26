@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
 <script>["gesturestart","gesturechange","gestureend"].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));document.addEventListener("touchmove",x=>{if(x.touches.length>1)x.preventDefault()},{passive:false})</script>
-<script>/*LC-OTA*/(function(){var B="0.9.85";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.86";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -856,6 +856,10 @@ function amb(i){if(!R)return;if(!R.pi){let c=-1,l=null;R.pi=R.secs.map(x=>(x.pn!
 // ---------- Reprise de lecture : position mémorisée (rd.pos), réouverture au lancement, pastille « Reprendre » ----------
 const savePos=(open,force)=>{if(!R||(R.hold&&!force))return;const s=R.in?null:R.secs[R.i];ls.s("rd.pos",{id:R.b.id,hs:R.hs,u:s?s.u:null,o:s?s.o:0,open:open?1:0})};
 const rdJump=at=>{if(!R||!at||at.u==null)return;const rs=R.d.querySelector(".rs"),i=R.secs.findIndex(s=>s.u===at.u&&s.o+s.t.length>at.o),el=i>=0&&rs.querySelector('.rp[data-i="'+i+'"]');if(el){rs.scrollTo({top:rs.scrollTop+el.getBoundingClientRect().top-rs.getBoundingClientRect().top,behavior:"instant"});scrollTo(0,0);R.d.scrollTop=0}};
+// iOS : clavier ou double toucher peuvent laisser la page décalée sous le lecteur → on la ramène à 0 (sauf pendant la saisie)
+const rdPin=()=>{if(!R)return;const a=document.activeElement;if(a&&a.matches("textarea,input:not([type=checkbox]):not([type=range])"))return;const v=window.visualViewport;if(scrollY||(v&&v.offsetTop>0))scrollTo(0,0);if(R.d.scrollTop)R.d.scrollTop=0};
+addEventListener("scroll",rdPin,{passive:true});addEventListener("focusout",()=>setTimeout(rdPin,350));addEventListener("click",()=>setTimeout(rdPin,80),true);
+window.visualViewport&&["resize","scroll"].forEach(t=>visualViewport.addEventListener(t,()=>setTimeout(rdPin,80)));
 function rdResume(fade){const p=ls.g("rd.pos",null),b=p&&BANDES.find(x=>x.id===p.id);if(!b||R||RL)return;const hs=b.tr.some(x=>x[0]===p.hs)?p.hs:b.tr[0][0];bandOf(b);
  getUnits(b,hs).then(u=>{if(!u||R)return (hap("err"),toast("Texte indisponible"));openReader(b,hs,u,fade?{fade:1}:undefined);if(R){R.hold=1;setTimeout(()=>{if(R)R.hold=0},900);rdJump(p);}})}
 function closeReader(o){if(!R)return;if(!(o&&(o.sw||o.fade)))hap("close");clearInterval(R.ti);document.querySelector("meta[name=theme-color]").content=R.tc;document.documentElement.style.background="";disarm();auStop();const r=R;clearSel();document.removeEventListener("selectionchange",r.sc);r.vv&&visualViewport.removeEventListener("resize",r.vv);r.io&&r.io.disconnect();removeEventListener("resize",r.rz);

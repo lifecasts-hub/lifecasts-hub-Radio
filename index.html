@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Casts</title>
 <script>["gesturestart","gesturechange","gestureend"].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));document.addEventListener("touchmove",x=>{if(x.touches.length>1)x.preventDefault()},{passive:false})</script>
-<script>/*LC-OTA*/(function(){var B="0.9.87";window.LC_BUILT=B;
+<script>/*LC-OTA*/(function(){var B="0.9.88";window.LC_BUILT=B;
 function c(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}window.LC_CMP=c;
 if(window.LC_OTA_VER){window.LC_VER=window.LC_OTA_VER;return}window.LC_VER=B;
 if(location.protocol!=="file:")return;
@@ -170,6 +170,8 @@ select.ab{appearance:auto}
 @property --bh{syntax:"<number>";inherits:false;initial-value:345}@property --bl{syntax:"<percentage>";inherits:false;initial-value:10%}
 .rd{position:absolute;top:0;left:0;width:100%;height:100lvh;z-index:900;background:hsl(var(--bh) var(--bs,0%) var(--bl));color:#fff;overflow:hidden;--e:cubic-bezier(.32,.72,0,1);border-radius:34px 34px 0 0;transform:translateY(100%);transition:transform .62s var(--e),border-radius .62s var(--e),--bh 3.2s ease-in-out,--bs 3.2s ease-in-out,--sk 3.2s ease-in-out,--bl 2s ease-in-out}
 .rd.on{transform:none;border-radius:0}
+/* lecteur = page à part entière : les autres pages et la barre ne sont plus affichées dessous */
+body.lire>#pg,body.lire>#dock{display:none!important}
 .amb{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 @property --bs{syntax:"<percentage>";inherits:false;initial-value:0%}
 @property --sk{syntax:"<number>";inherits:true;initial-value:1}
@@ -652,7 +654,7 @@ function openReader(b,hs,U,o){if(!o||(!o.sw&&!o.fade))hap("open");
  +`<div class="rdbr"><header>Réglages<button class="rdbx" aria-label="Fermer">${RS("cl")}</button></header>${rglHtml(b)}</div>`
  +`<div class="rdbf">${RS("search")}<input id="rI" type="search" placeholder="Rechercher" enterkeyhint="search"><span class="rcn"></span><button class="rdbu" aria-label="Précédent">${RS("up")}</button><button class="rdbd" aria-label="Suivant">${RS("dn")}</button><button class="rdbc" aria-label="Fermer la recherche">${RS("cl")}</button></div>`
  +`<div class="rdbt"><div class="rpv">Touchez une phrase ou sélectionnez du texte</div><div class="rcl">${swatches()}</div><div class="rac"><button data-a="c2">${RS("copy")}Copier</button><button data-a="nt">${RS("note")}Note</button><button data-a="ln">${RS("link")}Lier</button><button class="fin" data-a="fi">${RS("ok")}Terminé</button></div></div></div>`;
- if(RSY===null)RSY=scrollY;document.documentElement.style.overflow="hidden";scrollTo(0,0);document.body.append(d);
+ if(RSY===null)RSY=scrollY;document.documentElement.style.overflow="hidden";scrollTo(0,0);document.body.append(d);setTimeout(()=>{if(R&&R.d===d)document.body.classList.add("lire")},o&&o.sw?1150:660);
  if(S.hl&&S.hl[key])S.hl[key]=oldHl(U,S.hl[key]);
  const dc=hsk(DC[cv]);if(dc){R.h=dc[0];R.k=dc[1]}else domCol(cv,v=>{const c=hsk(v);if(c&&R){R.h=c[0];R.k=c[1];amb(R.i)}});
  amb(0);d.offsetHeight;
@@ -865,7 +867,7 @@ window.visualViewport&&["resize","scroll"].forEach(t=>visualViewport.addEventLis
 function rdResume(fade){const p=ls.g("rd.pos",null),b=p&&BANDES.find(x=>x.id===p.id);if(!b||R||RL)return;const hs=b.tr.some(x=>x[0]===p.hs)?p.hs:b.tr[0][0];bandOf(b);
  getUnits(b,hs).then(u=>{if(!u||R)return (hap("err"),toast("Texte indisponible"));openReader(b,hs,u,fade?{fade:1}:undefined);if(R){R.hold=1;setTimeout(()=>{if(R)R.hold=0},900);rdJump(p);}})}
 function closeReader(o){if(!R)return;if(!(o&&(o.sw||o.fade)))hap("close");clearInterval(R.ti);document.querySelector("meta[name=theme-color]").content=R.tc;document.documentElement.style.background="";disarm();auStop();const r=R;clearSel();document.removeEventListener("selectionchange",r.sc);r.vv&&visualViewport.removeEventListener("resize",r.vv);r.io&&r.io.disconnect();removeEventListener("resize",r.rz);
- q("rI")&&q("rI").blur();if(o&&(o.sw||o.fade)){const x=r.d.querySelector("#rI");x&&x.removeAttribute("id");R=null;setTimeout(()=>r.d.remove(),o.sw?1100:520);return}r.d.classList.remove("on");R=null;setTimeout(()=>r.d.remove(),640);document.documentElement.style.overflow=tab==="radio"?"hidden":"";if(RSY!==null){scrollTo(0,tab==="radio"?0:RSY);RSY=null}}
+ q("rI")&&q("rI").blur();if(o&&(o.sw||o.fade)){const x=r.d.querySelector("#rI");x&&x.removeAttribute("id");R=null;setTimeout(()=>r.d.remove(),o.sw?1100:520);return}document.body.classList.remove("lire");r.d.classList.remove("on");R=null;setTimeout(()=>r.d.remove(),640);document.documentElement.style.overflow=tab==="radio"?"hidden":"";if(RSY!==null){scrollTo(0,tab==="radio"?0:RSY);RSY=null}}
 // ---------- Défilement sans fin : bande suivante (LE PROTOCOLE) ----------
 // PROVISOIRE : proximité (même lieu, années voisines, même type) + tirage pondéré. À remplacer par l'algorithme de diffusion de la Radio.
 // ---------- Radio : STRUCTURE (lecture simulée ; audio et vrai Protocole à brancher) ----------
